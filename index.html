@@ -149,6 +149,7 @@
     <link rel="stylesheet" href="./assets/css/hero-lens.css">
     <link rel="stylesheet" href="./assets/css/expertise.css">
     <link rel="stylesheet" href="./assets/css/stack.css">
+    <link rel="stylesheet" href="./assets/css/process.css">
     <!-- ===== Lenis Smooth Scroll ===== -->
     <link href="https://cdn.jsdelivr.net/npm/lenis@1.3.23/dist/lenis.min.css" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://cdn.jsdelivr.net/npm/lenis@1.3.23/dist/lenis.min.css" rel="stylesheet"></noscript>
 </head>
@@ -521,67 +522,47 @@
                 </div>
                 <p class="process-header-desc js-fade-up">A way of working built on discipline,<br>not templates.</p>
             </div>
-            <div class="process-steps">
-                <div class="process-step js-process-step">
-                    <div class="process-step-top">
-                        <span class="process-step-number">01</span>
-                        <div class="process-step-arrow">→</div>
+            <div class="pd" id="pd">
+                <div class="pd-map">
+                    <div class="pd-modes" aria-hidden="true"><span>Diverge</span><span>Converge</span><span>Diverge</span><span>Converge</span></div>
+                    <div class="pd-stage">
+                        <svg class="pd-svg" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+                            <polygon class="pd-half" points="0,150 300,10 300,290" />
+                            <polygon class="pd-half" points="300,10 600,150 300,290" />
+                            <polygon class="pd-half" points="600,150 900,10 900,290" />
+                            <polygon class="pd-half" points="900,10 1200,150 900,290" />
+                            <line class="pd-head" x1="0" x2="0" y1="0" y2="300" />
+                            <g class="pd-dots"></g>
+                        </svg>
                     </div>
-                    <div class="process-step-mid">
-                        <h3 class="process-step-title">DISCOVER</h3>
-                    </div>
-                    <div class="process-step-bottom">
-                        <p>The brief is not the problem. I dig into user behaviour, business goals, and the gaps between
-                            them. Research is not overhead here. It is the foundation everything else is built on.</p>
-                        <div class="process-step-tags">
-                            <span>RESEARCH</span><span>INTERVIEWS</span><span>ANALYTICS</span></div>
-                    </div>
+                    <div class="pd-marks"><span>The brief</span><span>The real problem</span><span>Shipped</span></div>
+                    <input type="range" class="pd-scrub" min="0" max="1000" value="125" aria-label="Move through the process">
+                    <p class="pd-hint">Drag to move through the process</p>
                 </div>
-                <div class="process-step js-process-step">
-                    <div class="process-step-top">
-                        <span class="process-step-number">02</span>
-                        <div class="process-step-arrow">→</div>
+                <div class="pd-phases">
+                    <div class="pd-phase">
+                        <span class="pd-num">01</span>
+                        <h3><button type="button" aria-pressed="false">DISCOVER</button></h3>
+                        <p>The brief is not the problem. I dig into user behaviour, business goals, and the gaps between them. Research is not overhead here. It is the foundation everything else is built on.</p>
+                        <div class="pd-tags"><span>RESEARCH</span><span>INTERVIEWS</span><span>ANALYTICS</span></div>
                     </div>
-                    <div class="process-step-mid">
-                        <h3 class="process-step-title">DEFINE</h3>
+                    <div class="pd-phase">
+                        <span class="pd-num">02</span>
+                        <h3><button type="button" aria-pressed="false">DEFINE</button></h3>
+                        <p>Insights become structure. Problem statements, user journeys, and information architecture that give the design phase something real to work from. This is where ambiguity ends and direction begins.</p>
+                        <div class="pd-tags"><span>PERSONAS</span><span>USER FLOWS</span><span>IA</span></div>
                     </div>
-                    <div class="process-step-bottom">
-                        <p>Insights become structure. Problem statements, user journeys, and information architecture
-                            that give the design phase something real to work from. This is where ambiguity ends and
-                            direction begins.</p>
-                        <div class="process-step-tags"><span>PERSONAS</span><span>USER FLOWS</span><span>IA</span></div>
+                    <div class="pd-phase">
+                        <span class="pd-num">03</span>
+                        <h3><button type="button" aria-pressed="false">DESIGN</button></h3>
+                        <p>Wireframes earn their way to high fidelity. Every screen, every state, every interaction is deliberate. Nothing ships that has not been questioned, tested, and refined against what the user actually needs.</p>
+                        <div class="pd-tags"><span>FIGMA</span><span>PROTOTYPING</span><span>UI SYSTEMS</span></div>
                     </div>
-                </div>
-                <div class="process-step js-process-step">
-                    <div class="process-step-top">
-                        <span class="process-step-number">03</span>
-                        <div class="process-step-arrow">→</div>
-                    </div>
-                    <div class="process-step-mid">
-                        <h3 class="process-step-title">DESIGN</h3>
-                    </div>
-                    <div class="process-step-bottom">
-                        <p>Wireframes earn their way to high fidelity. Every screen, every state, every interaction is
-                            deliberate. Nothing ships that has not been questioned, tested, and refined against what the
-                            user actually needs.</p>
-                        <div class="process-step-tags"><span>FIGMA</span><span>PROTOTYPING</span><span>UI SYSTEMS</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="process-step js-process-step">
-                    <div class="process-step-top">
-                        <span class="process-step-number">04</span>
-                        <div class="process-step-arrow">→</div>
-                    </div>
-                    <div class="process-step-mid">
-                        <h3 class="process-step-title">DELIVER</h3>
-                    </div>
-                    <div class="process-step-bottom">
-                        <p>Handoff is not the end. I document thoroughly, implement where needed, and stay close
-                            post-launch because good design reveals its edge cases in the wild and gets better for it.
-                        </p>
-                        <div class="process-step-tags"><span>HANDOFF</span><span>FRONTEND</span><span>TESTING</span>
-                        </div>
+                    <div class="pd-phase">
+                        <span class="pd-num">04</span>
+                        <h3><button type="button" aria-pressed="false">DELIVER</button></h3>
+                        <p>Handoff is not the end. I document thoroughly, implement where needed, and stay close post-launch because good design reveals its edge cases in the wild and gets better for it.</p>
+                        <div class="pd-tags"><span>HANDOFF</span><span>FRONTEND</span><span>TESTING</span></div>
                     </div>
                 </div>
             </div>
@@ -1064,6 +1045,7 @@
     <script src="./assets/js/hero-lens.js"></script>
     <script src="./assets/js/expertise.js"></script>
     <script src="./assets/js/stack.js"></script>
+    <script src="./assets/js/process.js"></script>
     <script src="./assets/js/themescroll.js"></script>
 
 </body>
