@@ -98,31 +98,10 @@
     }
 
     /* Process */
-    .process-steps {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .process-step:nth-child(2) {
-        border-right: none;
-    }
-
-    .process-step:nth-child(3) {
-        border-top: 2px solid var(--dark);
-    }
-
-    .process-step:nth-child(4) {
-        border-top: 2px solid var(--dark);
-        border-right: none;
-    }
 
     .process-title {
         font-size: 100px;
         line-height: 86px;
-    }
-
-    .process-step-title {
-        font-size: 54px;
-        line-height: 48px;
     }
 
     /* Stats */
@@ -137,10 +116,6 @@
     }
 
     /* Expertise */
-    .experience-lists2,
-    .experience-lists {
-        grid-template-columns: repeat(1, 1fr);
-    }
 
     /* Sidebar sections — Bootstrap col overrides */
     .sec-sticky-heading {
@@ -152,8 +127,7 @@
         padding-left: 30px;
     }
 
-    .experience2-sec .col-lg-7,
-    .favourite-stack-sec .col-lg-7 {
+    .experience2-sec .col-lg-7 {
         padding: 0 30px;
     }
 
@@ -207,60 +181,15 @@
     }
 
     /* Contact / Work */
-    .contact-sec {
-        flex-direction: column;
-        height: auto;
-    }
-
-    .contact-sec .contact-form-wrap {
-        width: 100%;
-    }
-
-    .contact-sec .contact-img {
-        width: 100%;
-    }
 
     .contact-infos-wrap {
         padding-left: 40px;
         padding-right: 40px;
     }
 
-    .work-detail2-content-box,
-    .work-detail-header-infos,
     .contact-info-box ul li {
         flex-direction: column;
         align-items: flex-start;
-    }
-
-    .work-detail-header-infos {
-        gap: 60px;
-    }
-
-    .work-detail-header-infos .work-detail-header-left p {
-        max-width: 100%;
-    }
-
-    .work-detail-header-infos .work-detail-header-right {
-        width: 100%;
-    }
-
-    .work-detail2-content-box {
-        gap: 24px;
-    }
-
-    .work-detail2-content-box p {
-        color: rgba(29, 29, 31, 0.7);
-        width: 100%;
-    }
-
-    .work-detail2-content-box h4 {
-        font-size: 28px;
-        line-height: 32px;
-        color: var(--dark);
-    }
-
-    .work-detail2-content-wrap {
-        padding-top: 70px;
     }
 
     .work-detail-text-anim-wrap {
@@ -272,19 +201,6 @@
     }
 
     /* Pricing */
-    .pricing-sec {
-        padding: 110px 0 0;
-    }
-
-    .pricing-sec .tab-content {
-        width: 100%;
-        padding-left: 40px;
-        padding-right: 40px;
-    }
-
-    .pricing-list-wrap {
-        grid-template-columns: repeat(1, 1fr);
-    }
 
     /* Work detail page */
     .wd-hero {
@@ -400,27 +316,9 @@
         letter-spacing: -1px;
     }
 
-    .available-status {
-        font-size: 11px;
-        letter-spacing: 2.5px;
-    }
-
-    .hero-sec .hero-sec-content {
-        gap: 14px;
-        margin-bottom: auto;
-    }
-
-    .hero-descriptor {
-        display: none;
-    }
-
     .hero-sec {
         height: 60vh;
         gap: 80px;
-    }
-
-    .hero-sec .hero-footer-wrap {
-        display: none;
     }
 
     /* Marquee */
@@ -551,39 +449,7 @@
         max-width: 100%;
     }
 
-    .process-steps {
-        grid-template-columns: repeat(1, 1fr);
-    }
-
-    .process-step {
-        border-right: none;
-        border-bottom: 2px solid var(--dark);
-        padding: 32px 24px 28px;
-    }
-
-    .process-step:last-child {
-        border-bottom: none;
-    }
-
-    .process-step:nth-child(3),
-    .process-step:nth-child(4) {
-        border-top: none;
-    }
-
-    .process-step-title {
-        font-size: 50px;
-        line-height: 44px;
-    }
-
     /* Expertise */
-    .experience-sec {
-        padding: 30px 20px 0;
-        gap: 40px;
-    }
-
-    .experience-lists {
-        grid-template-columns: repeat(1, 1fr);
-    }
 
     /* Motivation */
     .motivation-sec {
@@ -611,16 +477,11 @@
         padding-left: 20px;
     }
 
-    .experience2-sec .col-lg-7,
-    .favourite-stack-sec .col-lg-7 {
+    .experience2-sec .col-lg-7 {
         padding: 24px 20px 0;
     }
 
     .experience2-sec {
-        padding: 60px 0 60px;
-    }
-
-    .favourite-stack-sec {
         padding: 60px 0 60px;
     }
 
@@ -634,24 +495,6 @@
     }
 
     /* Favourite Stack */
-    .favourite-stack-sec {
-        padding: 60px 20px 60px;
-    }
-
-    .favourite-stack-box {
-        flex-direction: column;
-        padding: 20px;
-        gap: 20px;
-    }
-
-    .favourite-stack-box .favourite-stack-box-left {
-        width: 100%;
-    }
-
-    .favourite-stack-box .content {
-        gap: 20px;
-        padding: 20px;
-    }
 
     /* FAQ */
     .faq-wrap {
@@ -722,58 +565,13 @@
     }
 
     /* Photography */
-    .photography-col.photography-col2 {
-        grid-template-columns: repeat(1, 1fr);
-    }
-
-    .photography-inner-col,
-    .photography-col.photography-col2 {
-        height: auto;
-    }
-
-    .photography-col.photography-col2 .photography-box {
-        height: 309px;
-    }
-
-    .photography-sec {
-        padding: 40px 20px 0;
-    }
 
     /* Pricing */
-    .pricing-sec {
-        padding-top: 80px;
-    }
-
-    .pricing-sec .tab-content {
-        padding-left: 20px;
-        padding-right: 20px;
-    }
-
-    .pricing-sec .pricing-nav {
-        flex-wrap: nowrap;
-    }
-
-    .pricing-sec .pricing-nav li .nav-link {
-        white-space: nowrap;
-    }
 
     /* Contact */
     .contact-infos-wrap .contact-infos {
         grid-template-columns: repeat(1, 1fr);
         gap: 50px;
-    }
-
-    .hero-sec3 {
-        height: auto;
-    }
-
-    .contact-sec {
-        padding: 60px 20px 40px;
-    }
-
-    .contact-sec .contact-form-wrap .contact-header h2 {
-        font-size: 48px;
-        line-height: 52px;
     }
 
     .contact-infos-wrap {
@@ -992,82 +790,9 @@
         animation: workdetailsAnim2 30s infinite linear;
     }
 
-    .work-detail2-content-wrap {
-        padding-left: 20px;
-        padding-right: 20px;
-        padding-bottom: 0;
-    }
-
-    .work-detail2-content-box {
-        margin-bottom: 50px;
-        padding-bottom: 50px;
-    }
-
-    .work-detail-full-img {
-        height: 340px;
-    }
-
-    .work-detail-full-img-wrap {
-        padding-left: 15px;
-        padding-right: 15px;
-        padding-top: 50px;
-    }
-
-    .work-detail2-content-wrap.work-detail2-content-wrap2,
-    .work-detail-header-infos {
-        padding-left: 20px;
-        padding-right: 20px;
-    }
-
     /* Landing page */
-    .landing-page .header-wrap .header-local-time-box .logo span {
-        display: block;
-    }
-
-    .landing-page .header-wrap .header-local-time-box {
-        width: auto;
-    }
-
-    .demo-sec {
-        grid-template-columns: repeat(1, 1fr);
-    }
-
-    .demo-box .img-box {
-        height: 300px;
-    }
 
     /* Hero SVGs */
-    .hero-svg.position-absolute:nth-child(1) {
-        top: -30px;
-        left: -40px;
-        width: 4rem;
-    }
-
-    .hero-svg.position-absolute:nth-child(2) {
-        top: -100px;
-        right: -60px;
-        width: 6rem;
-    }
-
-    .hero-svg.position-absolute:nth-child(3) {
-        bottom: -50px;
-        right: -40px;
-        width: 4.5rem;
-    }
-
-    .hero-svg.position-absolute:nth-child(4) {
-        bottom: -100px;
-        left: -50px;
-        width: 6rem;
-        z-index: -1;
-    }
-
-    .hero-svg.position-absolute:nth-child(5) {
-        bottom: 40px;
-        left: 40%;
-        width: 2.5rem;
-        z-index: -1;
-    }
 }
 
 
@@ -1100,7 +825,6 @@
         grid-template-columns: repeat(1, 1fr);
     }
 
-    .contact-sec .contact-img,
     .cta-content.about-bottom-content-wrap .img-box,
     .about-bottom-content-wrap .img-box {
         height: 480px;
@@ -1117,10 +841,6 @@
     }
 
     /* Process */
-    .process-step-title {
-        font-size: 44px;
-        line-height: 40px;
-    }
 
     .process-title {
         font-size: 60px;
@@ -1146,17 +866,8 @@
     }
 
     /* Favourite stack */
-    .favourite-stack-box .content .content-body>h4 {
-        flex-direction: column;
-        gap: 8px;
-        align-items: flex-start;
-    }
 
     /* Experience */
-    .experience-box h4>span:last-child,
-.experience-box h3>span:last-child {
-        font-size: 30px;
-    }
 
     /* Footer */
     .footer-area .footer-big-text {
