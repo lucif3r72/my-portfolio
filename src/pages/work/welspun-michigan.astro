@@ -1,0 +1,363 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { bySlug } from "../../data/projects.js";
+const meta = {
+  "title": "Welspun Michigan - Immersive Infrastructure Experience",
+  "description": "Welspun Michigan: an interactive 3D web experience showing how Welspun World's infrastructure solutions operate across a city ecosystem.",
+  "ogType": "article",
+  "ogDescription": "How Nadir Shaikh designed Welspun Michigan's interactive 3D city experience, translating complex infrastructure operations into an intuitive, visually compelling story.",
+  "ogImage": "/assets/imgs/dark-mode/about.png",
+  "twDescription": "An interactive 3D web experience for Welspun Michigan, translating city-scale infrastructure into an intuitive visual story, designed by Nadir Shaikh.",
+  "twImage": "/assets/imgs/dark-mode/about.png",
+  "jsonLd": [
+    "{\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"CreativeWork\",\n          \"@id\": \"https://uxraw.vercel.app/work/welspun-michigan/#project\",\n          \"url\": \"https://uxraw.vercel.app/work/welspun-michigan/\",\n          \"name\": \"Welspun Michigan - Immersive Infrastructure Experience\",\n          \"description\": \"UI/UX design for Welspun Michigan, a vertical of Welspun World. An interactive 3D city environment that visualizes how infrastructure solutions operate at city scale.\",\n          \"image\": \"https://uxraw.vercel.app/assets/imgs/dark-mode/about.png\",\n          \"dateCreated\": \"2024\",\n          \"genre\": \"UX/UI Design Case Study\",\n          \"keywords\": \"UI Design, Web Design, 3D Experience, Infrastructure, Enterprise Storytelling\",\n          \"creator\": {\n            \"@type\": \"Person\",\n            \"@id\": \"https://uxraw.vercel.app/#nadir\",\n            \"name\": \"Nadir Shaikh\",\n            \"url\": \"https://uxraw.vercel.app/\",\n            \"jobTitle\": \"UI/UX & Product Designer\"\n          },\n          \"contributor\": {\n            \"@type\": \"Organization\",\n            \"name\": \"Welspun World (Welspun Michigan)\",\n            \"description\": \"Global conglomerate operating across infrastructure and manufacturing.\"\n          },\n          \"isPartOf\": {\n            \"@type\": \"CollectionPage\",\n            \"@id\": \"https://uxraw.vercel.app/work/#collectionpage\",\n            \"url\": \"https://uxraw.vercel.app/work/\",\n            \"name\": \"Work - UI/UX Design Portfolio of Nadir Shaikh\"\n          },\n          \"about\": [\n            \"3D Web Experience\",\n            \"Enterprise Storytelling\",\n            \"Infrastructure Visualization\"\n          ]\n        }\n      ]\n    }"
+  ]
+};
+const nextSlugs = ["werqlabs-v3", "woodland-river"];
+const scriptsPre = "";
+const scriptsPost = "<script>\n        (function () {\n            const nav = document.getElementById('wdInpageNav');\n            if (!nav) return;\n            const links = nav.querySelectorAll('.wd-inpage-link');\n            const sectionIds = ['wd-overview', 'wd-research', 'wd-process', 'wd-design', 'wd-results', 'wd-reflection'];\n            const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);\n\n            function onScroll() {\n                const scrollY = window.scrollY + 80;\n                let current = sections[0];\n                sections.forEach(sec => {\n                    if (sec && sec.offsetTop <= scrollY) current = sec;\n                });\n                links.forEach(link => {\n                    link.classList.toggle('is-active', link.getAttribute('href') === '#' + (current && current.id));\n                });\n            }\n\n            window.addEventListener('scroll', onScroll, { passive: true });\n            onScroll();\n        })();\n    </script>";
+---
+<Base {...meta} mainClass="work-detail-page" active="work" scriptsPre={scriptsPre} scriptsPost={scriptsPost}>
+        
+        <Header />
+
+        
+        <section class="wd-hero">
+
+            <div class="wd-hero-grid">
+
+                <div class="wd-hero-left">
+                    <div class="wd-breadcrumb hero-anim-item">
+                        <a href="/work/">WORK</a>
+                        <span>/</span>
+                        <span>WELSPUN MICHIGAN</span>
+                    </div>
+                    <div class="wd-hero-title-wrap">
+                        <h1 class="wd-hero-title">
+                            <span class="hero-line"><span class="hero-line-inner">WELSPUN</span></span>
+                        </h1>
+                        <p class="wd-hero-subtitle hero-anim-item">Immersive Infrastructure Experience</p>
+                    </div>
+                </div>
+
+                <div class="wd-hero-right hero-anim-item">
+                    <p class="wd-hero-summary">A modern digital experience for Welspun Michigan, a vertical of
+                        Welspun World, centered on an interactive 3D city that visually demonstrates how its
+                        infrastructure solutions operate across an urban ecosystem.</p>
+                    <div class="wd-hero-tags">
+                        <span class="wd-hero-tag">UI Design</span>
+                        <span class="wd-hero-tag">3D Experience Design</span>
+                        <span class="wd-hero-tag">Web Design</span>
+                        <span class="wd-hero-tag">Enterprise Storytelling</span>
+                    </div>
+                    <a class="theme-btn wd-hero-cta" href="https://www.welspunmichigan.com/" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
+                </div>
+
+            </div>
+
+            <div class="wd-meta-strip hero-anim-item">
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">CLIENT</span>
+                    <span class="wd-meta-value">Welspun World (Welspun Michigan)</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">ROLE</span>
+                    <span class="wd-meta-value">UI/UX Designer</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">PLATFORM</span>
+                    <span class="wd-meta-value">Website</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">STATUS</span>
+                    <span class="wd-meta-value">In Production</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">YEAR</span>
+                    <span class="wd-meta-value">2024</span>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="wd-hero-rule"></div>
+
+        
+        <div class="wd-cover-wrap">
+            <div class="wd-cover"><div class="logo-cover"><img class="logo-cover-logo" src="/assets/imgs/logos/projects/welspun-michigan.png" alt="Welspun Michigan logo" width="1100" height="156"></div></div>
+        </div>
+
+        
+        <nav class="wd-inpage-nav" id="wdInpageNav" aria-label="Case study sections">
+            <div class="wd-inpage-nav-inner">
+                <a class="wd-inpage-link is-active" href="#wd-overview">Overview</a>
+                <a class="wd-inpage-link" href="#wd-research">Research</a>
+                <a class="wd-inpage-link" href="#wd-process">Process</a>
+                <a class="wd-inpage-link" href="#wd-design">Design</a>
+                <a class="wd-inpage-link" href="#wd-results">Results</a>
+                <a class="wd-inpage-link" href="#wd-reflection">Reflection</a>
+            </div>
+        </nav>
+
+        
+        <section class="wd-body" id="wd-overview">
+
+            
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">01 · OVERVIEW</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">The Problem</h2>
+                                <p>Infrastructure and industrial operations are complex and difficult to communicate
+                                    through traditional websites. Stakeholders often struggle to understand how
+                                    systems function at a city scale.</p>
+                                <p>The challenge was to translate technical processes into an experience that's
+                                    intuitive, visually compelling, and accessible to decision-makers, partners, and
+                                    the general audience alike.</p>
+
+                                <div class="wd-role-callout">
+                                    <span class="wd-role-callout-label">My Contribution</span>
+                                    <div class="wd-role-callout-items">
+                                        <span class="wd-role-callout-item">UI Design</span>
+                                        <span class="wd-role-callout-item">3D Experience Design</span>
+                                        <span class="wd-role-callout-item">Storytelling & Animation Direction</span>
+                                        <span class="wd-role-callout-item">Brand Consistency</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">02 · APPROACH</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">How We Solved It</h2>
+                                <p>The primary goal was a digital platform that clearly explains Welspun Michigan's
+                                    operations while reinforcing Welspun World's scale and innovation leadership,
+                                    using immersive 3D visuals to make complex concepts easy to grasp without
+                                    technical jargon.</p>
+                                <p>A custom-built 3D city environment animates how the infrastructure solutions
+                                    operate in real-world scenarios, with users exploring different parts of the
+                                    city through guided animations and storytelling.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        
+        <div class="wd-insights-strip js-fade-up" id="wd-research">
+            <div class="wd-insights-header">
+                <span class="wd-insights-eyebrow">Key Research Findings</span>
+            </div>
+            <div class="wd-insights-grid">
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">01</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Complexity Doesn't Translate to Text</h3>
+                        <p class="wd-insight-text">Infrastructure and industrial operations proved genuinely
+                            difficult to communicate through traditional, text-heavy corporate websites.</p>
+                    </div>
+                </div>
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">02</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Scale Is Hard to Picture</h3>
+                        <p class="wd-insight-text">Stakeholders struggled to understand how systems function at
+                            city scale when presented as static pages rather than a spatial, explorable story.</p>
+                    </div>
+                </div>
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">03</span>
+                    <div>
+                        <h3 class="wd-insight-heading">A Brand Signal, Not Just Info</h3>
+                        <p class="wd-insight-text">The platform needed to explain operations while also reinforcing
+                            Welspun World's scale and innovation leadership to partners and decision-makers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <section class="wd-process-strip js-fade-up" id="wd-process">
+            <div class="wd-process-label">UX PROCESS</div>
+            <div class="wd-process-steps">
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">01</span>
+                    <span class="wd-ps-name">Discovery</span>
+                    <span class="wd-ps-detail">Understanding Welspun Michigan's infrastructure operations & audiences</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">02</span>
+                    <span class="wd-ps-name">Definition</span>
+                    <span class="wd-ps-detail">City-scale narrative structure, guided exploration flow</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">03</span>
+                    <span class="wd-ps-name">Design</span>
+                    <span class="wd-ps-detail">Custom 3D city environment, guided animations, minimal UI</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">04</span>
+                    <span class="wd-ps-name">Delivery</span>
+                    <span class="wd-ps-detail">Dev handoff, performance tuning, production launch</span>
+                </div>
+            </div>
+        </section>
+
+                
+        <div class="wd-features js-fade-up" id="wd-design">
+            <div class="wd-features-header">
+                <span class="wd-section-label">KEY DESIGN DECISIONS</span>
+            </div>
+            <div class="wd-features-grid">
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Core Experience</span>
+                    <h3 class="wd-feature-title">Custom 3D City Environment</h3>
+                    <p>A custom-built 3D city animates how Welspun Michigan's infrastructure solutions operate in
+                        real-world scenarios, replacing static diagrams with an explorable environment.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Narrative</span>
+                    <h3 class="wd-feature-title">Guided Animations & Storytelling</h3>
+                    <p>Users explore different parts of the city and understand system flow through guided
+                        animations, turning a technical explanation into a story that unfolds spatially.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Interface</span>
+                    <h3 class="wd-feature-title">Clean, Minimal UI</h3>
+                    <p>The UI stays clean and minimal to keep focus on the 3D experience, while maintaining brand
+                        consistency across every screen.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Engineering</span>
+                    <h3 class="wd-feature-title">Performance-Conscious 3D</h3>
+                    <p>The immersive 3D experience was built with performance in mind, keeping the site usable
+                        across devices instead of trading usability for spectacle.</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <section class="wd-body" id="wd-results">
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">03 · RESULTS</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">Outcome</h2>
+                                <p>The 3D-driven experience significantly improved engagement and understanding of
+                                    Welspun Michigan's operations. Stakeholders were able to visualize infrastructure
+                                    impact at a city level, leading to clearer communication during presentations.</p>
+
+                                <div class="wd-outcomes">
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">Higher</span>
+                                        <span class="wd-outcome-label">Stakeholder engagement & understanding</span>
+                                    </div>
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">Clearer</span>
+                                        <span class="wd-outcome-label">Communication in presentations & discussions</span>
+                                    </div>
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">Live</span>
+                                        <span class="wd-outcome-label">In production</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="wd-body" id="wd-reflection">
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">04 · REFLECTION</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">What I Learned</h2>
+                                <p>This project highlighted how immersive design can transform enterprise
+                                    storytelling. By combining UX principles with 3D visualization, the platform
+                                    bridges the gap between technical complexity and human understanding.</p>
+                                <p>It strengthened my experience designing high-impact digital experiences for
+                                    large-scale organizations, where the story has to work for engineers and
+                                    executives alike.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <div class="work-detail-text-anim-wrap">
+            <ul>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+            </ul>
+        </div>
+
+        
+        <div class="wd-next-projects">
+            <div class="wd-next-label">
+                <span class="wd-section-label">NEXT PROJECTS</span>
+            </div>
+            <div class="featured-work-lists wd-next-grid">
+                {nextSlugs.map((slug) => <ProjectCard project={bySlug[slug]} href={`/work/${slug}/`} />)}
+            </div>
+        </div>
+
+        
+        
+</Base>

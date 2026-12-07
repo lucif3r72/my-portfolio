@@ -1,0 +1,366 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { bySlug } from "../../data/projects.js";
+const meta = {
+  "title": "Global Shipping DXB - Logistics Company Website Case Study",
+  "description": "Global Shipping DXB: a logistics company's first website, built to establish trust and present services through a conversion-focused funnel.",
+  "ogType": "article",
+  "ogDescription": "How Nadir Shaikh built Global Shipping DXB's first-ever website, a logistics company's digital presence, designed to build trust and drive inquiries from zero.",
+  "ogImage": "/assets/imgs/dark-mode/about.png",
+  "twDescription": "Global Shipping DXB's first-ever website, designed and built by Nadir Shaikh to establish trust for a logistics company with no prior digital presence.",
+  "twImage": "/assets/imgs/dark-mode/about.png",
+  "jsonLd": [
+    "{\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"CreativeWork\",\n          \"@id\": \"https://uxraw.vercel.app/work/global-shipping-dxb/#project\",\n          \"url\": \"https://uxraw.vercel.app/work/global-shipping-dxb/\",\n          \"name\": \"Global Shipping DXB - Logistics Company Website\",\n          \"description\": \"Design and development of Global Shipping DXB's first-ever website, a logistics company with no prior digital presence. Built a conversion-focused funnel to establish trust and present services clearly.\",\n          \"image\": \"https://uxraw.vercel.app/assets/imgs/dark-mode/about.png\",\n          \"dateCreated\": \"2026\",\n          \"genre\": \"UX/UI Design Case Study\",\n          \"keywords\": \"UI Design, Web Design, Frontend Development, Logistics, Freight, Brand Identity, Website\",\n          \"creator\": {\n            \"@type\": \"Person\",\n            \"@id\": \"https://uxraw.vercel.app/#nadir\",\n            \"name\": \"Nadir Shaikh\",\n            \"url\": \"https://uxraw.vercel.app/\",\n            \"jobTitle\": \"UI/UX & Product Designer\"\n          },\n          \"contributor\": {\n            \"@type\": \"Organization\",\n            \"name\": \"Global Shipping DXB\",\n            \"description\": \"Logistics and freight company based in Dubai.\"\n          },\n          \"isPartOf\": {\n            \"@type\": \"CollectionPage\",\n            \"@id\": \"https://uxraw.vercel.app/work/#collectionpage\",\n            \"url\": \"https://uxraw.vercel.app/work/\",\n            \"name\": \"Work - UI/UX Design Portfolio of Nadir Shaikh\"\n          },\n          \"about\": [\n            \"Web Design\",\n            \"Frontend Development\",\n            \"Logistics Industry\",\n            \"Brand-New Digital Presence\",\n            \"Conversion Design\"\n          ]\n        }\n      ]\n    }"
+  ]
+};
+const nextSlugs = ["hind-janitorial", "ignite"];
+const scriptsPre = "";
+const scriptsPost = "<script>\n        (function () {\n            const nav = document.getElementById('wdInpageNav');\n            if (!nav) return;\n            const links = nav.querySelectorAll('.wd-inpage-link');\n            const sectionIds = ['wd-overview', 'wd-research', 'wd-process', 'wd-design', 'wd-results', 'wd-reflection'];\n            const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);\n\n            function onScroll() {\n                const scrollY = window.scrollY + 80;\n                let current = sections[0];\n                sections.forEach(sec => {\n                    if (sec && sec.offsetTop <= scrollY) current = sec;\n                });\n                links.forEach(link => {\n                    link.classList.toggle('is-active', link.getAttribute('href') === '#' + (current && current.id));\n                });\n            }\n\n            window.addEventListener('scroll', onScroll, { passive: true });\n            onScroll();\n        })();\n    </script>";
+---
+<Base {...meta} mainClass="work-detail-page" active="work" scriptsPre={scriptsPre} scriptsPost={scriptsPost}>
+        
+        <Header />
+
+        
+        <section class="wd-hero">
+
+            <div class="wd-hero-grid">
+
+                <div class="wd-hero-left">
+                    <div class="wd-breadcrumb hero-anim-item">
+                        <a href="/work/">WORK</a>
+                        <span>/</span>
+                        <span>GLOBAL SHIPPING DXB</span>
+                    </div>
+                    <div class="wd-hero-title-wrap">
+                        <h1 class="wd-hero-title">
+                            <span class="hero-line"><span class="hero-line-inner">GLOBAL SHIPPING</span></span>
+                        </h1>
+                        <p class="wd-hero-subtitle hero-anim-item">Logistics & Freight Company Website</p>
+                    </div>
+                </div>
+
+                <div class="wd-hero-right hero-anim-item">
+                    <p class="wd-hero-summary">The first-ever website for Global Shipping DXB, a logistics company
+                        with no prior digital presence, built to establish trust and clearly present their services
+                        through a conversion-focused funnel that drives visitors toward getting in touch.</p>
+                    <div class="wd-hero-tags">
+                        <span class="wd-hero-tag">UI/UX Design</span>
+                        <span class="wd-hero-tag">Web Design</span>
+                        <span class="wd-hero-tag">Frontend Development</span>
+                        <span class="wd-hero-tag">Brand Identity</span>
+                    </div>
+                    <a class="theme-btn wd-hero-cta" href="https://globalshippingdxb.com/" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
+                </div>
+
+            </div>
+
+            <div class="wd-meta-strip hero-anim-item">
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">CLIENT</span>
+                    <span class="wd-meta-value">Global Shipping DXB</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">ROLE</span>
+                    <span class="wd-meta-value">UI/UX Designer & Frontend Developer</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">PLATFORM</span>
+                    <span class="wd-meta-value">Website</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">STATUS</span>
+                    <span class="wd-meta-value"><a href="https://globalshippingdxb.com/" target="_blank"
+                            rel="noopener noreferrer">Live at globalshippingdxb.com</a></span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">YEAR</span>
+                    <span class="wd-meta-value">2026</span>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="wd-hero-rule"></div>
+
+        
+        <div class="wd-cover-wrap">
+            <div class="wd-cover"><div class="logo-cover"><img class="logo-cover-logo" src="/assets/imgs/logos/projects/global-shipping-dxb.webp" alt="Global Shipping DXB logo" width="700" height="240"></div></div>
+        </div>
+
+        
+        <nav class="wd-inpage-nav" id="wdInpageNav" aria-label="Case study sections">
+            <div class="wd-inpage-nav-inner">
+                <a class="wd-inpage-link is-active" href="#wd-overview">Overview</a>
+                <a class="wd-inpage-link" href="#wd-research">Research</a>
+                <a class="wd-inpage-link" href="#wd-process">Process</a>
+                <a class="wd-inpage-link" href="#wd-design">Design</a>
+                <a class="wd-inpage-link" href="#wd-results">Results</a>
+                <a class="wd-inpage-link" href="#wd-reflection">Reflection</a>
+            </div>
+        </nav>
+
+        
+        <section class="wd-body" id="wd-overview">
+
+            
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">01 · OVERVIEW</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">The Problem</h2>
+                                <p>Global Shipping DXB, a logistics company, had no digital presence before this project: no website, no online way for potential clients to discover or trust
+                                    them. The core challenge was building that trust from zero while clearly
+                                    presenting a logistics business's services to visitors who may know nothing
+                                    about the company going in.</p>
+                                <p>Logistics is a trust-driven industry: clients are handing over freight, timelines,
+                                    and operations to a company they need to believe can deliver, so the site had to
+                                    do more than just look presentable.</p>
+
+                                <div class="wd-role-callout">
+                                    <span class="wd-role-callout-label">My Contribution</span>
+                                    <div class="wd-role-callout-items">
+                                        <span class="wd-role-callout-item">UI/UX Design</span>
+                                        <span class="wd-role-callout-item">Frontend Development</span>
+                                        <span class="wd-role-callout-item">Competitive Research</span>
+                                        <span class="wd-role-callout-item">Conversion Funnel Design</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">02 · APPROACH</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">How We Solved It</h2>
+                                <p>I researched how competing logistics and freight websites present themselves,
+                                    then designed Global Shipping DXB's site to improve on that baseline rather than
+                                    follow it directly.</p>
+                                <p>The whole site is structured as a funnel: every section is built to move a
+                                    visitor from "just looking" toward reaching out, so services, credibility
+                                    signals, and the contact path all work together instead of sitting as
+                                    disconnected pages.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        
+        <div class="wd-insights-strip js-fade-up" id="wd-research">
+            <div class="wd-insights-header">
+                <span class="wd-insights-eyebrow">Key Research Findings</span>
+            </div>
+            <div class="wd-insights-grid">
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">01</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Starting From Zero</h3>
+                        <p class="wd-insight-text">Global Shipping DXB had no website or online presence at all,
+                            meaning every visitor's first impression of the company had to be built from this one
+                            site.</p>
+                    </div>
+                </div>
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">02</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Trust Is the Product, Too</h3>
+                        <p class="wd-insight-text">In logistics, clients are trusting a company with real freight and timelines: the site needed to signal reliability, not just describe services.</p>
+                    </div>
+                </div>
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">03</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Competitors Set the Bar Low</h3>
+                        <p class="wd-insight-text">Existing logistics websites in the space were often generic or
+                            hard to navigate, leaving real room to stand out with a clearer, more considered
+                            experience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <section class="wd-process-strip js-fade-up" id="wd-process">
+            <div class="wd-process-label">UX PROCESS</div>
+            <div class="wd-process-steps">
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">01</span>
+                    <span class="wd-ps-name">Discovery</span>
+                    <span class="wd-ps-detail">Competitive research across logistics & freight company websites</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">02</span>
+                    <span class="wd-ps-name">Definition</span>
+                    <span class="wd-ps-detail">Service structure, credibility signals, funnel flow toward contact</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">03</span>
+                    <span class="wd-ps-name">Design</span>
+                    <span class="wd-ps-detail">Visual identity, service pages, conversion-focused layout</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">04</span>
+                    <span class="wd-ps-name">Delivery</span>
+                    <span class="wd-ps-detail">Frontend build, live launch at globalshippingdxb.com</span>
+                </div>
+            </div>
+        </section>
+
+                
+        <div class="wd-features js-fade-up" id="wd-design">
+            <div class="wd-features-header">
+                <span class="wd-section-label">KEY DESIGN DECISIONS</span>
+            </div>
+            <div class="wd-features-grid">
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Trust</span>
+                    <h3 class="wd-feature-title">Credibility Built Into Every Section</h3>
+                    <p>Rather than a single "About" page, trust and credibility signals are woven throughout the
+                        site so a visitor doesn't have to hunt for reasons to believe in the company.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Conversion</span>
+                    <h3 class="wd-feature-title">A Funnel, Not a Brochure</h3>
+                    <p>Every section moves a visitor a step closer to making contact, instead of just listing
+                        services and leaving the next step up to them.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Services</span>
+                    <h3 class="wd-feature-title">Clear Service Presentation</h3>
+                    <p>Logistics offerings are presented clearly and directly, so a first-time visitor with no
+                        industry background can understand what the company actually does.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Positioning</span>
+                    <h3 class="wd-feature-title">Built to Outperform the Category</h3>
+                    <p>Designed against a direct read of competing logistics websites, aiming to be clearer and more
+                        considered than the category norm.</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <section class="wd-body" id="wd-results">
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">03 · RESULTS</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">Outcome</h2>
+                                <p>Global Shipping DXB just launched, so there's no performance data to report yet.
+                                    What the site does give the company, for the first time, is a real digital foundation: every future inquiry and every piece of feedback will be the first
+                                    the business has ever had online.</p>
+
+                                <div class="wd-outcomes">
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">First-Ever</span>
+                                        <span class="wd-outcome-label">Digital presence for Global Shipping DXB</span>
+                                    </div>
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">Live</span>
+                                        <span class="wd-outcome-label">Launched at globalshippingdxb.com</span>
+                                    </div>
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">Foundation</span>
+                                        <span class="wd-outcome-label">Ready for growth, inquiries, and feedback going forward</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="wd-body" id="wd-reflection">
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">04 · REFLECTION</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">What I Learned</h2>
+                                <p>Building a logistics company's first website from zero reinforced how much weight
+                                    "trust" carries in an industry where the product itself is invisible until
+                                    something goes right, or wrong.</p>
+                                <p>Designing against a direct read of competitors, rather than working in a vacuum,
+                                    made every decision sharper. I could see exactly where the category fell short
+                                    and design specifically against those gaps.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <div class="work-detail-text-anim-wrap">
+            <ul>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+            </ul>
+        </div>
+
+        
+        <div class="wd-next-projects">
+            <div class="wd-next-label">
+                <span class="wd-section-label">NEXT PROJECTS</span>
+            </div>
+            <div class="featured-work-lists wd-next-grid">
+                {nextSlugs.map((slug) => <ProjectCard project={bySlug[slug]} href={`/work/${slug}/`} />)}
+            </div>
+        </div>
+
+        
+        
+</Base>

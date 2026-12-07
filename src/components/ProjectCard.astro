@@ -1,0 +1,15 @@
+---
+// One project card, used on the Work grid, the home page rail and the "Next projects" blocks.
+const { project, href, category = false, subtitle } = Astro.props;
+---
+<div class="featured-card js-card-reveal" data-category={category ? project.category : undefined}>
+    <a class="link-overlay" href={href} aria-label={project.ariaLabel}></a>
+    <div class="img-box" set:html={project.cover}></div>
+    <div class="content">
+        <div class="left">
+            <p class="title">{project.title}</p>
+            <p class="subtitle">{subtitle ?? project.subtitle}</p>
+        </div>
+        <div class="right"><span class="date">{project.date}</span></div>
+    </div>
+</div>

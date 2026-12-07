@@ -1,0 +1,363 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { bySlug } from "../../data/projects.js";
+const meta = {
+  "title": "Al-Tayar - Rubber & Plastics Manufacturer Website Case Study",
+  "description": "Al-Tayar: first digital identity for a KSA rubber and plastics manufacturer, extended from its offline brochure with a mega-menu catalog.",
+  "ogType": "article",
+  "ogDescription": "How Nadir Shaikh built Al-Tayar's first-ever digital identity, a top rubber and plastics manufacturer in KSA, extending their offline brochure into a mega-menu-driven product catalog website.",
+  "ogImage": "/assets/imgs/dark-mode/about.png",
+  "twDescription": "Al-Tayar's first-ever digital identity and product catalog website, designed and built by Nadir Shaikh for a top rubber and plastics manufacturer in KSA.",
+  "twImage": "/assets/imgs/dark-mode/about.png",
+  "jsonLd": [
+    "{\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"CreativeWork\",\n          \"@id\": \"https://uxraw.vercel.app/work/al-tayar/#project\",\n          \"url\": \"https://uxraw.vercel.app/work/al-tayar/\",\n          \"name\": \"Al-Tayar - Rubber & Plastics Manufacturer Website\",\n          \"description\": \"Design and development of Al-Tayar's first-ever website, a top rubber and plastics manufacturer based in KSA. Extended their existing offline brochure identity into a digital design system with a mega-menu product catalog.\",\n          \"image\": \"https://uxraw.vercel.app/assets/imgs/dark-mode/about.png\",\n          \"dateCreated\": \"2025\",\n          \"genre\": \"UX/UI Design Case Study\",\n          \"keywords\": \"UI Design, Web Design, Frontend Development, Manufacturing, B2B, Brand Identity, Product Catalog, Website\",\n          \"creator\": {\n            \"@type\": \"Person\",\n            \"@id\": \"https://uxraw.vercel.app/#nadir\",\n            \"name\": \"Nadir Shaikh\",\n            \"url\": \"https://uxraw.vercel.app/\",\n            \"jobTitle\": \"UI/UX & Product Designer\"\n          },\n          \"contributor\": {\n            \"@type\": \"Organization\",\n            \"name\": \"Al-Tayar\",\n            \"description\": \"Top rubber and plastics manufacturer based in the Kingdom of Saudi Arabia.\"\n          },\n          \"isPartOf\": {\n            \"@type\": \"CollectionPage\",\n            \"@id\": \"https://uxraw.vercel.app/work/#collectionpage\",\n            \"url\": \"https://uxraw.vercel.app/work/\",\n            \"name\": \"Work - UI/UX Design Portfolio of Nadir Shaikh\"\n          },\n          \"about\": [\n            \"Web Design\",\n            \"Frontend Development\",\n            \"Manufacturing Industry\",\n            \"B2B Website\",\n            \"Brand Identity Extension\"\n          ]\n        }\n      ]\n    }"
+  ]
+};
+const nextSlugs = ["botxpert", "daystar-childcare"];
+const scriptsPre = "";
+const scriptsPost = "<script>\n        (function () {\n            const nav = document.getElementById('wdInpageNav');\n            if (!nav) return;\n            const links = nav.querySelectorAll('.wd-inpage-link');\n            const sectionIds = ['wd-overview', 'wd-research', 'wd-process', 'wd-design', 'wd-results', 'wd-reflection'];\n            const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);\n\n            function onScroll() {\n                const scrollY = window.scrollY + 80;\n                let current = sections[0];\n                sections.forEach(sec => {\n                    if (sec && sec.offsetTop <= scrollY) current = sec;\n                });\n                links.forEach(link => {\n                    link.classList.toggle('is-active', link.getAttribute('href') === '#' + (current && current.id));\n                });\n            }\n\n            window.addEventListener('scroll', onScroll, { passive: true });\n            onScroll();\n        })();\n    </script>";
+---
+<Base {...meta} mainClass="work-detail-page" active="work" scriptsPre={scriptsPre} scriptsPost={scriptsPost}>
+        
+        <Header />
+
+        
+        <section class="wd-hero">
+
+            <div class="wd-hero-grid">
+
+                <div class="wd-hero-left">
+                    <div class="wd-breadcrumb hero-anim-item">
+                        <a href="/work/">WORK</a>
+                        <span>/</span>
+                        <span>AL-TAYAR</span>
+                    </div>
+                    <div class="wd-hero-title-wrap">
+                        <h1 class="wd-hero-title">
+                            <span class="hero-line"><span class="hero-line-inner">AL-TAYAR</span></span>
+                        </h1>
+                        <p class="wd-hero-subtitle hero-anim-item">Rubber & Plastics Manufacturer Website</p>
+                    </div>
+                </div>
+
+                <div class="wd-hero-right hero-anim-item">
+                    <p class="wd-hero-summary">The first-ever digital identity and website for Al-Tayar, a top
+                        rubber and plastics manufacturer based in KSA, extending their existing offline brochure
+                        into a coherent digital presence built around a mega-menu product catalog.</p>
+                    <div class="wd-hero-tags">
+                        <span class="wd-hero-tag">UI/UX Design</span>
+                        <span class="wd-hero-tag">Web Design</span>
+                        <span class="wd-hero-tag">Frontend Development</span>
+                        <span class="wd-hero-tag">Brand Identity</span>
+                    </div>
+                    <a class="theme-btn wd-hero-cta" href="https://altayar.com.sa/" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
+                </div>
+
+            </div>
+
+            <div class="wd-meta-strip hero-anim-item">
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">CLIENT</span>
+                    <span class="wd-meta-value">Al-Tayar</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">ROLE</span>
+                    <span class="wd-meta-value">UI/UX Designer & Frontend Developer</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">PLATFORM</span>
+                    <span class="wd-meta-value">Website</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">STATUS</span>
+                    <span class="wd-meta-value">In Production</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">YEAR</span>
+                    <span class="wd-meta-value">2025</span>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="wd-hero-rule"></div>
+
+        
+        <div class="wd-cover-wrap">
+            <div class="wd-cover"><div class="logo-cover"><img class="logo-cover-logo" src="/assets/imgs/logos/projects/al-tayar.webp" alt="Al-Tayar logo" width="280" height="62" style="--logo-max:340px;--logo-max-hero:340px"></div></div>
+        </div>
+
+        
+        <nav class="wd-inpage-nav" id="wdInpageNav" aria-label="Case study sections">
+            <div class="wd-inpage-nav-inner">
+                <a class="wd-inpage-link is-active" href="#wd-overview">Overview</a>
+                <a class="wd-inpage-link" href="#wd-research">Research</a>
+                <a class="wd-inpage-link" href="#wd-process">Process</a>
+                <a class="wd-inpage-link" href="#wd-design">Design</a>
+                <a class="wd-inpage-link" href="#wd-results">Results</a>
+                <a class="wd-inpage-link" href="#wd-reflection">Reflection</a>
+            </div>
+        </nav>
+
+        
+        <section class="wd-body" id="wd-overview">
+
+            
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">01 · OVERVIEW</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">The Problem</h2>
+                                <p>Al-Tayar, one of the top rubber and plastics manufacturers in KSA, had no digital
+                                    presence in the market at all. Beyond simply lacking a website, the business
+                                    didn't have a clear vision of how it wanted to be represented online. There was no digital brand direction to build from.</p>
+                                <p>The starting point was an offline brochure: an established logo and a defined
+                                    color palette, but nothing translated into a working digital identity or a way to
+                                    actually showcase their product range to B2B buyers.</p>
+
+                                <div class="wd-role-callout">
+                                    <span class="wd-role-callout-label">My Contribution</span>
+                                    <div class="wd-role-callout-items">
+                                        <span class="wd-role-callout-item">UI/UX Design</span>
+                                        <span class="wd-role-callout-item">Frontend Development</span>
+                                        <span class="wd-role-callout-item">Brand Identity Extension</span>
+                                        <span class="wd-role-callout-item">Product Catalog Design</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">02 · APPROACH</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">How We Solved It</h2>
+                                <p>Rather than starting from a blank slate, I took direct inspiration from Al-Tayar's
+                                    existing offline brochure (their established logo and color palette) and
+                                    extended it into a proper digital design identity, instead of introducing a
+                                    disconnected new look.</p>
+                                <p>The core of the site is a dedicated product catalog page built around a mega menu,
+                                    letting a wide manufacturing catalog stay organized and browsable instead of
+                                    forcing buyers to hunt through flat lists or generic category pages.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        
+        <div class="wd-insights-strip js-fade-up" id="wd-research">
+            <div class="wd-insights-header">
+                <span class="wd-insights-eyebrow">Key Research Findings</span>
+            </div>
+            <div class="wd-insights-grid">
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">01</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Zero Digital Footprint</h3>
+                        <p class="wd-insight-text">Al-Tayar had no website or online presence of any kind, making
+                            the business effectively invisible to buyers researching manufacturers online.</p>
+                    </div>
+                </div>
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">02</span>
+                    <div>
+                        <h3 class="wd-insight-heading">No Defined Digital Identity</h3>
+                        <p class="wd-insight-text">A logo and color palette existed in an offline brochure, but
+                            neither had ever been translated into a working digital design system.</p>
+                    </div>
+                </div>
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">03</span>
+                    <div>
+                        <h3 class="wd-insight-heading">A Catalog Too Wide for a Simple Menu</h3>
+                        <p class="wd-insight-text">As a manufacturer with a broad product range, a flat navigation
+                            structure wasn't going to hold up: buyers needed a faster way to find specific
+                            categories.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <section class="wd-process-strip js-fade-up" id="wd-process">
+            <div class="wd-process-label">UX PROCESS</div>
+            <div class="wd-process-steps">
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">01</span>
+                    <span class="wd-ps-name">Discovery</span>
+                    <span class="wd-ps-detail">Offline brochure & brand-asset audit, product range mapping</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">02</span>
+                    <span class="wd-ps-name">Definition</span>
+                    <span class="wd-ps-detail">Digital identity extension, product catalog information architecture</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">03</span>
+                    <span class="wd-ps-name">Design</span>
+                    <span class="wd-ps-detail">Mega-menu catalog navigation, B2B-focused visual system</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">04</span>
+                    <span class="wd-ps-name">Delivery</span>
+                    <span class="wd-ps-detail">Frontend build, live launch</span>
+                </div>
+            </div>
+        </section>
+
+                
+        <div class="wd-features js-fade-up" id="wd-design">
+            <div class="wd-features-header">
+                <span class="wd-section-label">KEY DESIGN DECISIONS</span>
+            </div>
+            <div class="wd-features-grid">
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Brand Identity</span>
+                    <h3 class="wd-feature-title">Brochure-to-Digital Extension</h3>
+                    <p>Built the site's visual system directly from Al-Tayar's existing offline brochure rather than
+                        inventing a disconnected new identity, so the brand felt consistent the moment it went
+                        online.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Navigation</span>
+                    <h3 class="wd-feature-title">Mega Menu Product Catalog</h3>
+                    <p>A dedicated catalog page with a mega menu lets buyers navigate the full manufacturing range by
+                        category, instead of scrolling through an undifferentiated list.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Positioning</span>
+                    <h3 class="wd-feature-title">B2B-First Presentation</h3>
+                    <p>Every section was designed with a manufacturing buyer's decision process in mind: the site
+                        needed to read as credible and inquiry-ready, not just a digital brochure.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Growth</span>
+                    <h3 class="wd-feature-title">Built for Two Kinds of Inquiry</h3>
+                    <p>The site had to convert both order inquiries and vendorship/partnership interest, not just
+                        one type of lead.</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <section class="wd-body" id="wd-results">
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">03 · RESULTS</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">Outcome</h2>
+                                <p>Since launch, the website has become Al-Tayar's first real digital front door, generating a steady stream of enquiries for both product orders and vendorship
+                                    partnerships, alongside strong overall traffic growth.</p>
+
+                                <div class="wd-outcomes">
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">High</span>
+                                        <span class="wd-outcome-label">Volume of order & vendorship enquiries</span>
+                                    </div>
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">Strong</span>
+                                        <span class="wd-outcome-label">Traffic growth since launch</span>
+                                    </div>
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">Live</span>
+                                        <span class="wd-outcome-label">First-ever digital presence for Al-Tayar</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="wd-body" id="wd-reflection">
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">04 · REFLECTION</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">What I Learned</h2>
+                                <p>Al-Tayar reinforced how much a brand already has to offer even without a formal digital identity. The offline brochure held real equity, and the job wasn't to
+                                    reinvent it but to extend it properly into a digital context.</p>
+                                <p>Designing a mega-menu catalog for a manufacturer taught me to think about
+                                    navigation less as a design decision and more as an operational one: buyers need
+                                    to find their category fast, or they leave.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <div class="work-detail-text-anim-wrap">
+            <ul>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+            </ul>
+        </div>
+
+        
+        <div class="wd-next-projects">
+            <div class="wd-next-label">
+                <span class="wd-section-label">NEXT PROJECTS</span>
+            </div>
+            <div class="featured-work-lists wd-next-grid">
+                {nextSlugs.map((slug) => <ProjectCard project={bySlug[slug]} href={`/work/${slug}/`} />)}
+            </div>
+        </div>
+
+        
+        
+</Base>

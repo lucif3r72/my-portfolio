@@ -1,0 +1,102 @@
+---
+// Shared page shell: <head> (SEO, structured data, fonts, CSS), preloader, popup menu, footer and scripts.
+import Preloader from "../components/Preloader.astro";
+import PopupMenu from "../components/PopupMenu.astro";
+import Footer from "../components/Footer.astro";
+
+const {
+  title,
+  description,
+  ogType = "article",
+  ogDescription,
+  ogImage,
+  twDescription,
+  twImage,
+  jsonLd = [],
+  verification,
+  extraHeadCss = [],
+  pageCss = [],
+  pageScripts = [],
+  mainClass,
+  active = "",
+  scriptsPre = "",
+  scriptsPost = "",
+} = Astro.props;
+
+const site = "https://uxraw.vercel.app";
+const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : Astro.url.pathname + "/";
+const url = site + path;
+const fonts = "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Syne:wght@400..800&display=swap";
+const lenisCss = "https://cdn.jsdelivr.net/npm/lenis@1.3.23/dist/lenis.min.css";
+---
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/assets/imgs/favicon.png">
+    <title>{title}</title>
+
+    <meta name="description" content={description}>
+    <meta name="author" content="Nadir Shaikh">
+    <meta name="robots" content="index, follow">
+
+    <link rel="canonical" href={url}>
+
+    <meta property="og:type" content={ogType}>
+    <meta property="og:url" content={url}>
+    <meta property="og:title" content={title}>
+    <meta property="og:description" content={ogDescription}>
+    <meta property="og:image" content={site + ogImage}>
+    <meta property="og:site_name" content="UX//Raw">
+    <meta property="og:locale" content="en_IN">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content={title}>
+    <meta name="twitter:description" content={twDescription}>
+    <meta name="twitter:image" content={site + twImage}>
+
+    {verification && <meta name="google-site-verification" content={verification}>}
+
+    {jsonLd.map((block) => <script is:inline type="application/ld+json" set:html={block}></script>)}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href={fonts} rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href={fonts} rel="stylesheet"></noscript>
+    <link href={lenisCss} rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href={lenisCss} rel="stylesheet"></noscript>
+    {extraHeadCss.map((href) => <link rel="stylesheet" href={href}>)}
+    <link rel="stylesheet" href="/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/responsive.css">
+    {pageCss.map((href) => <link rel="stylesheet" href={href}>)}
+</head>
+
+<body>
+    <Preloader />
+    <main class={`bronx-main ${mainClass}`}>
+        <PopupMenu active={active} />
+        <slot />
+        <Footer />
+    </main>
+
+    <script is:inline src="https://cdn.jsdelivr.net/npm/lenis@1.3.23/dist/lenis.min.js"></script>
+    <script is:inline src="/assets/js/jquery.js"></script>
+    <script is:inline src="/assets/js/bootstrap.bundle.min.js"></script>
+    <script is:inline src="/assets/js/gsap.min.js"></script>
+    <script is:inline src="/assets/js/ScrollTrigger.min.js"></script>
+    <script is:inline src="/assets/js/ScrollToPlugin.min.js"></script>
+    <script is:inline src="/assets/js/SplitText.min.js"></script>
+    <script is:inline src="/assets/js/jarallax.js"></script>
+    <script is:inline src="/assets/js/jarallax-element.min.js"></script>
+    <Fragment set:html={scriptsPre} />
+    <script is:inline src="/assets/js/main.js"></script>
+    {pageScripts.map((src) => <script is:inline src={src}></script>)}
+    <script is:inline src="/assets/js/themescroll.js"></script>
+    <Fragment set:html={scriptsPost} />
+</body>
+
+</html>

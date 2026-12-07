@@ -1,0 +1,366 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { bySlug } from "../../data/projects.js";
+const meta = {
+  "title": "BotXpert - No-Code AI Chatbot Builder Case Study | UX//Raw",
+  "description": "BotXpert: a live no-code platform that turns a single prompt into an AI chatbot, with a test widget and tool integrations.",
+  "ogType": "article",
+  "ogDescription": "How Nadir Shaikh designed BotXpert, a no-code AI chatbot builder that turns a single prompt into a working, embeddable AI assistant with multiple agents and tool integrations.",
+  "ogImage": "/assets/imgs/dark-mode/about.png",
+  "twDescription": "BotXpert, a no-code AI chatbot builder platform, designed and built by Nadir Shaikh, that turns a single prompt into a working, embeddable AI assistant.",
+  "twImage": "/assets/imgs/dark-mode/about.png",
+  "jsonLd": [
+    "{\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"CreativeWork\",\n          \"@id\": \"https://uxraw.vercel.app/work/botxpert/#project\",\n          \"url\": \"https://uxraw.vercel.app/work/botxpert/\",\n          \"name\": \"BotXpert - No-Code AI Chatbot Builder\",\n          \"description\": \"A live web platform that lets non-technical users create an AI chatbot from a single prompt, test it via an embeddable widget, choose between multiple AI agents, and connect it to tools like databases and calendars.\",\n          \"image\": \"https://uxraw.vercel.app/assets/imgs/dark-mode/about.png\",\n          \"dateCreated\": \"2025\",\n          \"genre\": \"UX/UI Design Case Study\",\n          \"keywords\": \"UX Design, UI Design, AI Product Design, No-Code, Chatbot Builder, Web Application, Frontend Development\",\n          \"creator\": {\n            \"@type\": \"Person\",\n            \"@id\": \"https://uxraw.vercel.app/#nadir\",\n            \"name\": \"Nadir Shaikh\",\n            \"url\": \"https://uxraw.vercel.app/\",\n            \"jobTitle\": \"UI/UX & Product Designer\"\n          },\n          \"contributor\": {\n            \"@type\": \"Organization\",\n            \"name\": \"BotXpert\",\n            \"description\": \"No-code AI chatbot builder platform.\"\n          },\n          \"isPartOf\": {\n            \"@type\": \"CollectionPage\",\n            \"@id\": \"https://uxraw.vercel.app/work/#collectionpage\",\n            \"url\": \"https://uxraw.vercel.app/work/\",\n            \"name\": \"Work - UI/UX Design Portfolio of Nadir Shaikh\"\n          },\n          \"about\": [\n            \"AI Product Design\",\n            \"No-Code Tools\",\n            \"Chatbot Builder\",\n            \"Web Application Design\"\n          ]\n        }\n      ]\n    }"
+  ]
+};
+const nextSlugs = ["daystar-childcare", "finder"];
+const scriptsPre = "";
+const scriptsPost = "<script>\n        (function () {\n            const nav = document.getElementById('wdInpageNav');\n            if (!nav) return;\n            const links = nav.querySelectorAll('.wd-inpage-link');\n            const sectionIds = ['wd-overview', 'wd-research', 'wd-process', 'wd-design', 'wd-results', 'wd-reflection'];\n            const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);\n\n            function onScroll() {\n                const scrollY = window.scrollY + 80;\n                let current = sections[0];\n                sections.forEach(sec => {\n                    if (sec && sec.offsetTop <= scrollY) current = sec;\n                });\n                links.forEach(link => {\n                    link.classList.toggle('is-active', link.getAttribute('href') === '#' + (current && current.id));\n                });\n            }\n\n            window.addEventListener('scroll', onScroll, { passive: true });\n            onScroll();\n        })();\n    </script>";
+---
+<Base {...meta} mainClass="work-detail-page" active="work" scriptsPre={scriptsPre} scriptsPost={scriptsPost}>
+        
+        <Header />
+
+        
+        <section class="wd-hero">
+
+            <div class="wd-hero-grid">
+
+                <div class="wd-hero-left">
+                    <div class="wd-breadcrumb hero-anim-item">
+                        <a href="/work/">WORK</a>
+                        <span>/</span>
+                        <span>BOTXPERT</span>
+                    </div>
+                    <div class="wd-hero-title-wrap">
+                        <h1 class="wd-hero-title">
+                            <span class="hero-line"><span class="hero-line-inner">BOTXPERT</span></span>
+                        </h1>
+                        <p class="wd-hero-subtitle hero-anim-item">No-Code AI Chatbot Builder</p>
+                    </div>
+                </div>
+
+                <div class="wd-hero-right hero-anim-item">
+                    <p class="wd-hero-summary">A web platform that lets anyone create a working AI chatbot from a
+                        single prompt, test it through an embeddable widget, choose between multiple AI agents, and
+                        connect it to tools like databases and calendars, without relying on heavy tech.</p>
+                    <div class="wd-hero-tags">
+                        <span class="wd-hero-tag">UI/UX Design</span>
+                        <span class="wd-hero-tag">Web Design</span>
+                        <span class="wd-hero-tag">Frontend Development</span>
+                        <span class="wd-hero-tag">AI Product Design</span>
+                    </div>
+                    <a class="theme-btn wd-hero-cta" href="https://botxpert.ai/" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
+                </div>
+
+            </div>
+
+            <div class="wd-meta-strip hero-anim-item">
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">CLIENT</span>
+                    <span class="wd-meta-value">BotXpert</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">ROLE</span>
+                    <span class="wd-meta-value">UI/UX Designer & Frontend Developer</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">PLATFORM</span>
+                    <span class="wd-meta-value">Web Application</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">STATUS</span>
+                    <span class="wd-meta-value">In Production</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">YEAR</span>
+                    <span class="wd-meta-value">2025</span>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="wd-hero-rule"></div>
+
+        
+        <div class="wd-cover-wrap">
+            <div class="wd-cover"><div class="logo-cover"><img class="logo-cover-logo" src="/assets/imgs/logos/projects/botxpert.svg" alt="BotXpert logo" width="988" height="204"></div></div>
+        </div>
+
+        
+        <nav class="wd-inpage-nav" id="wdInpageNav" aria-label="Case study sections">
+            <div class="wd-inpage-nav-inner">
+                <a class="wd-inpage-link is-active" href="#wd-overview">Overview</a>
+                <a class="wd-inpage-link" href="#wd-research">Research</a>
+                <a class="wd-inpage-link" href="#wd-process">Process</a>
+                <a class="wd-inpage-link" href="#wd-design">Design</a>
+                <a class="wd-inpage-link" href="#wd-results">Results</a>
+                <a class="wd-inpage-link" href="#wd-reflection">Reflection</a>
+            </div>
+        </nav>
+
+        
+        <section class="wd-body" id="wd-overview">
+
+            
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">01 · OVERVIEW</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">The Problem</h2>
+                                <p>Building an AI chatbot typically means wiring together a language model, an agent
+                                    framework, and a handful of integrations before anything actually works. BotXpert
+                                    set out to remove that barrier entirely, letting someone with no technical
+                                    background create a working AI assistant from a single prompt.</p>
+                                <p>The challenge was designing a product that stays genuinely simple on the surface,
+                                    one prompt, one chatbot, while still supporting real complexity underneath:
+                                    multiple AI agents to choose from, and integrations ranging from databases to
+                                    calendar tools.</p>
+
+                                <div class="wd-role-callout">
+                                    <span class="wd-role-callout-label">My Contribution</span>
+                                    <div class="wd-role-callout-items">
+                                        <span class="wd-role-callout-item">UI/UX Design</span>
+                                        <span class="wd-role-callout-item">Frontend Development</span>
+                                        <span class="wd-role-callout-item">Competitive Research</span>
+                                        <span class="wd-role-callout-item">Widget & Integration UX</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">02 · APPROACH</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">How We Solved It</h2>
+                                <p>Before designing anything, I studied a range of existing chatbot-builder tools
+                                    already in the market to understand where their flows broke down for
+                                    non-technical users, then designed BotXpert to improve on that baseline rather
+                                    than simply matching it.</p>
+                                <p>Every module (chatbot creation, agent selection, widget testing, integrations) was designed as its own considered flow rather than a generic settings panel, so
+                                    a user never has to hold the whole system in their head to get one part working.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        
+        <div class="wd-insights-strip js-fade-up" id="wd-research">
+            <div class="wd-insights-header">
+                <span class="wd-insights-eyebrow">Key Research Findings</span>
+            </div>
+            <div class="wd-insights-grid">
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">01</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Built for Technical Users</h3>
+                        <p class="wd-insight-text">Most existing chatbot-builder tools still expect users to
+                            configure prompts, models, and integrations manually before a chatbot does anything
+                            useful.</p>
+                    </div>
+                </div>
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">02</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Testing Was an Afterthought</h3>
+                        <p class="wd-insight-text">Competing tools often buried the "does this actually work" step
+                            behind extra setup, instead of making preview and testing immediate.</p>
+                    </div>
+                </div>
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">03</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Integrations Meant Reading Documentation</h3>
+                        <p class="wd-insight-text">Connecting a chatbot to a database or calendar tool typically
+                            required technical setup rather than a guided, in-product flow.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <section class="wd-process-strip js-fade-up" id="wd-process">
+            <div class="wd-process-label">UX PROCESS</div>
+            <div class="wd-process-steps">
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">01</span>
+                    <span class="wd-ps-name">Discovery</span>
+                    <span class="wd-ps-detail">Competitive audit of existing AI chatbot-builder tools</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">02</span>
+                    <span class="wd-ps-name">Definition</span>
+                    <span class="wd-ps-detail">Single-prompt creation flow, agent selection model, integrations scope</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">03</span>
+                    <span class="wd-ps-name">Design</span>
+                    <span class="wd-ps-detail">Chatbot builder UI, widget/embed testing experience, integrations panel</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">04</span>
+                    <span class="wd-ps-name">Delivery</span>
+                    <span class="wd-ps-detail">Frontend build, live launch</span>
+                </div>
+            </div>
+        </section>
+
+                
+        <div class="wd-features js-fade-up" id="wd-design">
+            <div class="wd-features-header">
+                <span class="wd-section-label">KEY DESIGN DECISIONS</span>
+            </div>
+            <div class="wd-features-grid">
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Creation</span>
+                    <h3 class="wd-feature-title">One Prompt, One Chatbot</h3>
+                    <p>A user describes what they want in a single prompt and gets a working chatbot back, with no
+                        separate model, prompt-engineering, or setup steps required upfront.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Testing</span>
+                    <h3 class="wd-feature-title">Plug-and-Play Widget</h3>
+                    <p>Every chatbot can be tested immediately by grabbing its widget code and dropping it onto a
+                        website, so "does this work" gets answered in minutes, not after a deployment process.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Flexibility</span>
+                    <h3 class="wd-feature-title">Multiple Agents to Choose From</h3>
+                    <p>Users aren't locked into one AI agent. They can choose between multiple agents suited to
+                        different use cases, without needing to understand the underlying model differences.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Integrations</span>
+                    <h3 class="wd-feature-title">Connect to Any Tool</h3>
+                    <p>A guided integrations panel connects the chatbot to databases, calendar tools, and other
+                        systems, replacing manual API setup with an in-product flow.</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <section class="wd-body" id="wd-results">
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">03 · RESULTS</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">Outcome</h2>
+                                <p>Since launch, BotXpert has seen strong adoption from exactly the non-technical
+                                    users it was designed for, with positive feedback centred on how quickly a
+                                    working chatbot comes together, and steadily growing use of its tool
+                                    integrations.</p>
+
+                                <div class="wd-outcomes">
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">Strong</span>
+                                        <span class="wd-outcome-label">Adoption among non-technical users</span>
+                                    </div>
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">Positive</span>
+                                        <span class="wd-outcome-label">Feedback on the single-prompt creation flow</span>
+                                    </div>
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">Growing</span>
+                                        <span class="wd-outcome-label">Usage of third-party integrations</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="wd-body" id="wd-reflection">
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">04 · REFLECTION</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">What I Learned</h2>
+                                <p>Designing BotXpert reinforced that the hardest part of "AI for everyone" products
+                                    isn't the AI, it's making genuine complexity disappear behind a single, confident
+                                    action. Every extra decision surfaced to the user is a decision they didn't want
+                                    to make.</p>
+                                <p>Studying competitors before designing anything shaped the whole product for the better. I could see exactly where existing tools asked users to think like
+                                    engineers, and designed around each of those moments deliberately.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <div class="work-detail-text-anim-wrap">
+            <ul>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+            </ul>
+        </div>
+
+        
+        <div class="wd-next-projects">
+            <div class="wd-next-label">
+                <span class="wd-section-label">NEXT PROJECTS</span>
+            </div>
+            <div class="featured-work-lists wd-next-grid">
+                {nextSlugs.map((slug) => <ProjectCard project={bySlug[slug]} href={`/work/${slug}/`} />)}
+            </div>
+        </div>
+
+        
+        
+</Base>

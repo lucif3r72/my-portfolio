@@ -1,0 +1,206 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+const meta = {
+  "title": "Contact Nadir Shaikh (lucif3r72) | UI/UX & Product Designer",
+  "description": "Contact Nadir Shaikh (lucif3r72), a Mumbai UI/UX and product designer, for freelance projects and collaboration. Replies within 24 hours.",
+  "ogType": "website",
+  "ogDescription": "Available for freelance and long-term collaboration. Reach out to Nadir Shaikh, Mumbai-based UI/UX and product designer. Response within 24 hours.",
+  "ogImage": "/assets/imgs/dark-mode/about-4.png",
+  "twDescription": "Available for freelance and long-term collaboration. Reach out to Nadir Shaikh, Mumbai-based UI/UX and product designer.",
+  "twImage": "/assets/imgs/dark-mode/about-4.png",
+  "jsonLd": [
+    "{\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"Person\",\n          \"@id\": \"https://uxraw.vercel.app/#nadir\",\n          \"name\": \"Nadir Shaikh\",\n          \"alternateName\": [\"lucif3r72\", \"Lucif3r72\", \"nadiruxdesign\", \"Nadir UX Design\"],\n          \"identifier\": {\"@type\": \"PropertyValue\", \"propertyID\": \"username\", \"value\": \"lucif3r72\"},\n          \"url\": \"https://uxraw.vercel.app/\",\n          \"image\": \"https://uxraw.vercel.app/assets/imgs/dark-mode/about-4.png\",\n          \"jobTitle\": \"UI/UX & Product Designer\",\n          \"description\": \"Mumbai-based UI/UX and product designer with 5+ years of experience across the full product lifecycle: product design, design systems, UX strategy, branding, and prototyping. Designs mobile apps, websites and web apps, hands-on with HTML, CSS, JavaScript and jQuery and familiar with PHP, MySQL, React and Node.js.\",\n          \"email\": \"nadiruxdesign@gmail.com\",\n          \"telephone\": \"+918286607726\",\n          \"address\": {\n            \"@type\": \"PostalAddress\",\n            \"streetAddress\": \"Govandi\",\n            \"addressLocality\": \"Mumbai\",\n            \"postalCode\": \"400043\",\n            \"addressCountry\": \"IN\"\n          },\n          \"sameAs\": [\n            \"https://www.instagram.com/de_str0yed/\",\n            \"https://www.linkedin.com/in/lucif3r72/\",\n            \"https://github.com/lucif3r72\",\n            \"https://dribbble.com/Lucif3r72\",\n            \"https://in.pinterest.com/Lucif3r72/\"\n          ]\n        },\n        {\n          \"@type\": \"ContactPage\",\n          \"@id\": \"https://uxraw.vercel.app/contact/#contactpage\",\n          \"url\": \"https://uxraw.vercel.app/contact/\",\n          \"name\": \"Contact Nadir Shaikh\",\n          \"description\": \"Contact page for Nadir Shaikh, UI/UX and product designer based in Mumbai. Available for freelance and collaboration.\",\n          \"isPartOf\": {\n            \"@type\": \"WebSite\",\n            \"@id\": \"https://uxraw.vercel.app/#website\",\n            \"url\": \"https://uxraw.vercel.app/\",\n            \"name\": \"UX//Raw\",\n            \"author\": { \"@id\": \"https://uxraw.vercel.app/#nadir\" },\n            \"inLanguage\": \"en\"\n          }\n        }\n      ]\n    }"
+  ]
+};
+const scriptsPre = "<script src=\"/assets/js/ajaxform.js\"></script>";
+const scriptsPost = "";
+---
+<Base {...meta} mainClass="contact-page" active="contact" scriptsPre={scriptsPre} scriptsPost={scriptsPost}>
+        
+
+        
+        <Header />
+
+        
+        <section class="contact-hero">
+            <div class="contact-hero-inner">
+                <div class="contact-hero-left">
+                    <span class="contact-eyebrow js-fade-up">GET IN TOUCH</span>
+                    <h1 class="contact-hero-title">
+                        <span class="hero-line"><span class="hero-line-inner">SAY</span></span>
+                        <span class="hero-line"><span class="hero-line-inner">HELLO.</span></span>
+                    </h1>
+                </div>
+                <div class="contact-hero-right js-fade-up">
+                    <p>My creative spirit comes alive in the digital realm. With nimble fingers flying across the
+                        keyboard, I craft clear experiences out of nothing but ones and zeroes.</p>
+                    <div class="contact-hero-availability">
+                        <span class="avail-dot"></span>
+                        <span>Available for freelance, starting immediately</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-hero-rule"></div>
+        </section>
+
+        
+        <section class="contact-body-sec">
+            <div class="container-fluid px-0">
+                <div class="row g-0">
+
+                    
+                    <div class="col-lg-7">
+                        <div class="contact-form-panel">
+
+                            
+                            <span class="contact-form-label">SEND A MESSAGE</span>
+
+                            <div class="contact-form">
+                                <form id="ajax-form" action="https://api.web3forms.com/submit" method="POST">
+                                    <input type="hidden" name="access_key" value="0ea6f02e-35e1-4bc8-801a-f700e7c5a95c">
+                                    <input type="checkbox" name="botcheck" id="botcheck" style="display:none;">
+
+                                    <div class="cf-row">
+                                        <div class="cf-field">
+                                            <label for="name">NAME</label>
+                                            <input type="text" name="name" id="name" placeholder="Nadir Shaikh"
+                                                autocomplete="off">
+                                        </div>
+                                        <div class="cf-field">
+                                            <label for="email">EMAIL</label>
+                                            <input type="email" name="email" id="email" placeholder="hello@domain.com"
+                                                autocomplete="off">
+                                        </div>
+                                    </div>
+
+                                    <div class="cf-field cf-field--full">
+                                        <label for="subject">SUBJECT</label>
+                                        <input type="text" name="subject" id="subject"
+                                            placeholder="Project enquiry / Collaboration / Just saying hi"
+                                            autocomplete="off">
+                                    </div>
+
+                                    <div class="cf-field cf-field--full">
+                                        <label for="message">MESSAGE</label>
+                                        <textarea name="message" id="message"
+                                            placeholder="Tell me about your project, timeline, and budget…"></textarea>
+                                    </div>
+
+                                    <div class="cf-submit">
+                                        <button type="submit" class="cf-submit-btn">
+                                            <span class="cf-submit-text">SEND MESSAGE</span>
+                                            <span class="cf-submit-arrow">→</span>
+                                        </button>
+                                        <p id="result" style="display:none;"></p>
+                                    </div>
+                                </form>
+                            </div>
+
+                            
+                            <div class="contact-quick-info">
+                                <div class="cqi-item">
+                                    <span class="cqi-label">RESPONSE TIME</span>
+                                    <span class="cqi-value">Within 24 hours</span>
+                                </div>
+                                <div class="cqi-divider"></div>
+                                <div class="cqi-item">
+                                    <span class="cqi-label">TIMEZONE</span>
+                                    <span class="cqi-value">IST (GMT+5:30)</span>
+                                </div>
+                                <div class="cqi-divider"></div>
+                                <div class="cqi-item">
+                                    <span class="cqi-label">PREFERRED</span>
+                                    <span class="cqi-value">Email / Video call</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    
+                    <div class="col-lg-5">
+                        <div class="contact-aside">
+
+                            
+                            <div class="contact-aside-img js-parallax-img">
+                                <img src="/assets/imgs/dark-mode/about-4.webp" alt="Nadir Shaikh" width="1366" height="2048" loading="lazy" decoding="async">
+                            </div>
+
+                            
+                            <div class="contact-direct">
+                                <span class="contact-direct-label">DIRECT CHANNELS</span>
+                                <ul class="contact-direct-list">
+                                    <li>
+                                        <span class="cdl-icon">✉</span>
+                                        <div class="cdl-content">
+                                            <span class="cdl-label">EMAIL</span>
+                                            <a href="mailto:nadiruxdesign@gmail.com"
+                                                class="cdl-value">nadiruxdesign@gmail.com</a>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <span class="cdl-icon">☎</span>
+                                        <div class="cdl-content">
+                                            <span class="cdl-label">PHONE</span>
+                                            <a href="tel:+918286607726" class="cdl-value">+91 82866 07726</a>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <span class="cdl-icon">⌖</span>
+                                        <div class="cdl-content">
+                                            <span class="cdl-label">LOCATION</span>
+                                            <span class="cdl-value">Govandi, Mumbai 400043, IN</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        
+        <div class="contact-infos-wrap">
+            <div class="contact-infos">
+                <div class="contact-info-box js-fade-up">
+                    <h2>SOCIAL</h2>
+                    <ul>
+                        <li><a href="https://instagram.com/de_str0yed" target="_blank"
+                                rel="noopener noreferrer">Instagram</a></li>
+                        <li><a href="https://dribbble.com/Lucif3r72" target="_blank"
+                                rel="me noopener noreferrer">Dribbble</a></li>
+                        <li><a href="https://in.pinterest.com/Lucif3r72/" target="_blank"
+                                rel="me noopener noreferrer">Pinterest</a></li>
+                    </ul>
+                </div>
+                <div class="contact-info-box js-fade-up">
+                    <h2>CURRENT LOCATION</h2>
+                    <ul>
+                        <li>GOVANDI,</li>
+                        <li>MUMBAI (MH), 400043</li>
+                        <li>INDIA</li>
+                    </ul>
+                </div>
+                <div class="contact-info-box js-fade-up">
+                    <h2>PHONE</h2>
+                    <ul>
+                        <li><span>IND</span> <a href="tel:+918286607726">+91 82866 07726</a></li>
+                    </ul>
+                </div>
+                <div class="contact-info-box js-fade-up">
+                    <h2>EMAIL</h2>
+                    <ul>
+                        <li><a href="mailto:nadiruxdesign@gmail.com" aria-label="Email Nadir">nadiruxdesign@gmail.com</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        
+        
+</Base>

@@ -1,0 +1,362 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { bySlug } from "../../data/projects.js";
+const meta = {
+  "title": "Renttro - Unified Rental Platform Case Study | UX//Raw",
+  "description": "Renttro: a UAE rental platform for cars, yachts and water sports. End-to-end UX across web and mobile that simplifies complex rental rules.",
+  "ogType": "article",
+  "ogDescription": "How Nadir Shaikh designed Renttro's rental booking experience across cars, yachts, and water sports for tourists and residents in the UAE, with unified tools for rental partners and admins.",
+  "ogImage": "/assets/imgs/dark-mode/about.png",
+  "twDescription": "End-to-end UX design for Renttro, a UAE rental marketplace unifying cars, yachts, and water sports bookings across web and mobile.",
+  "twImage": "/assets/imgs/dark-mode/about.png",
+  "jsonLd": [
+    "{\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"CreativeWork\",\n          \"@id\": \"https://uxraw.vercel.app/work/renttro/#project\",\n          \"url\": \"https://uxraw.vercel.app/work/renttro/\",\n          \"name\": \"Renttro - Unified Rental Platform\",\n          \"description\": \"End-to-end UX design for Renttro, a UAE-based rental platform for cars, yachts, and water sports equipment. Unified complex rental rules, pricing, and partner tools into one scalable design system.\",\n          \"image\": \"https://uxraw.vercel.app/assets/imgs/dark-mode/about.png\",\n          \"dateCreated\": \"2025\",\n          \"genre\": \"UX/UI Design Case Study\",\n          \"keywords\": \"UX Design, UI Design, Marketplace, Rental Platform, Design System, Web App, Mobile App, UAE\",\n          \"creator\": {\n            \"@type\": \"Person\",\n            \"@id\": \"https://uxraw.vercel.app/#nadir\",\n            \"name\": \"Nadir Shaikh\",\n            \"url\": \"https://uxraw.vercel.app/\",\n            \"jobTitle\": \"UI/UX & Product Designer\"\n          },\n          \"contributor\": {\n            \"@type\": \"Organization\",\n            \"name\": \"Renttro\",\n            \"description\": \"UAE-based rental marketplace for cars, yachts, and water sports equipment.\"\n          },\n          \"isPartOf\": {\n            \"@type\": \"CollectionPage\",\n            \"@id\": \"https://uxraw.vercel.app/work/#collectionpage\",\n            \"url\": \"https://uxraw.vercel.app/work/\",\n            \"name\": \"Work - UI/UX Design Portfolio of Nadir Shaikh\"\n          },\n          \"about\": [\n            \"Marketplace UX Design\",\n            \"Rental Platform\",\n            \"Design System\",\n            \"Web & Mobile Design\",\n            \"UAE Market\"\n          ]\n        }\n      ]\n    }"
+  ]
+};
+const nextSlugs = ["siaa", "stellar-amc"];
+const scriptsPre = "";
+const scriptsPost = "<script>\n        (function () {\n            const nav = document.getElementById('wdInpageNav');\n            if (!nav) return;\n            const links = nav.querySelectorAll('.wd-inpage-link');\n            const sectionIds = ['wd-overview', 'wd-research', 'wd-process', 'wd-design', 'wd-results', 'wd-reflection'];\n            const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);\n\n            function onScroll() {\n                const scrollY = window.scrollY + 80;\n                let current = sections[0];\n                sections.forEach(sec => {\n                    if (sec && sec.offsetTop <= scrollY) current = sec;\n                });\n                links.forEach(link => {\n                    link.classList.toggle('is-active', link.getAttribute('href') === '#' + (current && current.id));\n                });\n            }\n\n            window.addEventListener('scroll', onScroll, { passive: true });\n            onScroll();\n        })();\n    </script>";
+---
+<Base {...meta} mainClass="work-detail-page" active="work" scriptsPre={scriptsPre} scriptsPost={scriptsPost}>
+        
+        <Header />
+
+        
+        <section class="wd-hero">
+
+            <div class="wd-hero-grid">
+
+                <div class="wd-hero-left">
+                    <div class="wd-breadcrumb hero-anim-item">
+                        <a href="/work/">WORK</a>
+                        <span>/</span>
+                        <span>RENTTRO</span>
+                    </div>
+                    <div class="wd-hero-title-wrap">
+                        <h1 class="wd-hero-title">
+                            <span class="hero-line"><span class="hero-line-inner">RENTTRO</span></span>
+                        </h1>
+                        <p class="wd-hero-subtitle hero-anim-item">Unified Rental Platform</p>
+                    </div>
+                </div>
+
+                <div class="wd-hero-right hero-anim-item">
+                    <p class="wd-hero-summary">A UAE-based rental platform for tourists and residents to rent cars,
+                        yachts, and water sports equipment from verified partners, simplifying complex rental rules
+                        into a secure, seamless booking experience.</p>
+                    <div class="wd-hero-tags">
+                        <span class="wd-hero-tag">UX Design</span>
+                        <span class="wd-hero-tag">UI Design</span>
+                        <span class="wd-hero-tag">Design System</span>
+                        <span class="wd-hero-tag">Role-Based Dashboards</span>
+                    </div>
+                    <a class="theme-btn wd-hero-cta" href="https://renttro.com/" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
+                </div>
+
+            </div>
+
+            <div class="wd-meta-strip hero-anim-item">
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">CLIENT</span>
+                    <span class="wd-meta-value">Renttro</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">ROLE</span>
+                    <span class="wd-meta-value">UI/UX Designer</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">PLATFORM</span>
+                    <span class="wd-meta-value">Web & Mobile (iOS & Android)</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">STATUS</span>
+                    <span class="wd-meta-value">Pilot Launch (UAE)</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">YEAR</span>
+                    <span class="wd-meta-value">2025</span>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="wd-hero-rule"></div>
+
+        
+        <div class="wd-cover-wrap">
+            <div class="wd-cover"><div class="logo-cover"><img class="logo-cover-logo" src="/assets/imgs/logos/projects/renttro.png" alt="Renttro logo" width="777" height="188"></div></div>
+        </div>
+
+        
+        <nav class="wd-inpage-nav" id="wdInpageNav" aria-label="Case study sections">
+            <div class="wd-inpage-nav-inner">
+                <a class="wd-inpage-link is-active" href="#wd-overview">Overview</a>
+                <a class="wd-inpage-link" href="#wd-research">Research</a>
+                <a class="wd-inpage-link" href="#wd-process">Process</a>
+                <a class="wd-inpage-link" href="#wd-design">Design</a>
+                <a class="wd-inpage-link" href="#wd-results">Results</a>
+                <a class="wd-inpage-link" href="#wd-reflection">Reflection</a>
+            </div>
+        </nav>
+
+        
+        <section class="wd-body" id="wd-overview">
+
+            
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">01 · OVERVIEW</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">The Problem</h2>
+                                <p>Renttro spans multiple rental categories (cars, yachts, and water sports), each
+                                    governed by different pricing models, security deposits, license requirements,
+                                    age limits, time slots, and cancellation policies. These rules often overwhelm
+                                    users, especially tourists.</p>
+                                <p>At the same time, rental partners were working with fragmented tools and unclear
+                                    inventory management. The challenge was to simplify complexity without hiding
+                                    critical information.</p>
+
+                                <div class="wd-role-callout">
+                                    <span class="wd-role-callout-label">My Contribution</span>
+                                    <div class="wd-role-callout-items">
+                                        <span class="wd-role-callout-item">End-to-End UX</span>
+                                        <span class="wd-role-callout-item">Design System</span>
+                                        <span class="wd-role-callout-item">Booking Flow Design</span>
+                                        <span class="wd-role-callout-item">Role-Based Dashboards</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">02 · APPROACH</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">How We Solved It</h2>
+                                <p>I designed a clean, intuitive experience that makes renting feel effortless while
+                                    maintaining transparency and trust, built to serve tourists, residents, rental
+                                    partners, and admins equally well through a single, unified design system.</p>
+                                <p>A modular UI adapts across rental categories while staying consistent. Complex
+                                    rental rules are broken into guided steps with smart defaults, and role-based
+                                    dashboards keep partners and admins operationally clear.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        
+        <div class="wd-insights-strip js-fade-up" id="wd-research">
+            <div class="wd-insights-header">
+                <span class="wd-insights-eyebrow">Key Research Findings</span>
+            </div>
+            <div class="wd-insights-grid">
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">01</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Rule Overload</h3>
+                        <p class="wd-insight-text">Different pricing models, deposits, license requirements, age
+                            limits, and cancellation policies across categories left tourists overwhelmed before they
+                            could even book.</p>
+                    </div>
+                </div>
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">02</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Fragmented Partner Tools</h3>
+                        <p class="wd-insight-text">Rental partners managed inventory and availability across
+                            disconnected tools, with no clear operational picture of their own listings.</p>
+                    </div>
+                </div>
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">03</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Four Very Different Users</h3>
+                        <p class="wd-insight-text">Tourists, residents, rental partners, and admins all needed the
+                            platform to work equally well, ruling out a single generic experience for everyone.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <section class="wd-process-strip js-fade-up" id="wd-process">
+            <div class="wd-process-label">UX PROCESS</div>
+            <div class="wd-process-steps">
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">01</span>
+                    <span class="wd-ps-name">Discovery</span>
+                    <span class="wd-ps-detail">Rental-rule mapping across cars, yachts, and water sports categories</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">02</span>
+                    <span class="wd-ps-name">Definition</span>
+                    <span class="wd-ps-detail">User roles (tourist, resident, partner, admin), booking flow structure</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">03</span>
+                    <span class="wd-ps-name">Design</span>
+                    <span class="wd-ps-detail">Modular UI system, guided booking steps, role-based dashboards</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">04</span>
+                    <span class="wd-ps-name">Delivery</span>
+                    <span class="wd-ps-detail">Dev handoff, UAE pilot launch, category-expansion foundation</span>
+                </div>
+            </div>
+        </section>
+
+                
+        <div class="wd-features js-fade-up" id="wd-design">
+            <div class="wd-features-header">
+                <span class="wd-section-label">KEY DESIGN DECISIONS</span>
+            </div>
+            <div class="wd-features-grid">
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Booking Flow</span>
+                    <h3 class="wd-feature-title">Contextual, Guided Steps</h3>
+                    <p>Complex rental rules are presented contextually and broken into guided steps with smart
+                        defaults, replacing the long, manual flows typical of traditional rental platforms.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Trust</span>
+                    <h3 class="wd-feature-title">Verified Partners, Transparent Pricing</h3>
+                    <p>Trust indicators (verified partners, secure payments, and transparent pricing breakdowns) are surfaced early, replacing the hidden add-ons common elsewhere.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Operations</span>
+                    <h3 class="wd-feature-title">Role-Based Dashboards</h3>
+                    <p>Separate, purpose-built dashboards give users, partners, and admins exactly the tools they
+                        need, replacing fragmented spreadsheets and disconnected systems.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">System</span>
+                    <h3 class="wd-feature-title">Modular Category UI</h3>
+                    <p>One design system adapts across cars, yachts, and water sports while staying visually
+                        consistent, giving Renttro a scalable base for adding new rental categories.</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <section class="wd-body" id="wd-results">
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">03 · RESULTS</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">Outcome</h2>
+                                <p>During the pilot phase, Renttro reduced booking drop-offs and let users complete
+                                    rentals significantly faster than traditional flows. Rental partners reported
+                                    improved clarity in managing listings and availability.</p>
+
+                                <div class="wd-outcomes">
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">38%</span>
+                                        <span class="wd-outcome-label">Reduction in booking drop-offs</span>
+                                    </div>
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">2.8×</span>
+                                        <span class="wd-outcome-label">Faster rental completion</span>
+                                    </div>
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">UAE Pilot</span>
+                                        <span class="wd-outcome-label">Scalable foundation for category expansion</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="wd-body" id="wd-reflection">
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">04 · REFLECTION</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">What I Learned</h2>
+                                <p>Designing Renttro reinforced the importance of explaining complexity rather than
+                                    hiding it. High-value rentals depend on trust, clarity, and confidence.</p>
+                                <p>By breaking rules into human-friendly moments, Renttro transforms a traditionally
+                                    stressful process into a seamless, reliable experience for tourists, residents,
+                                    partners, and admins alike.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <div class="work-detail-text-anim-wrap">
+            <ul>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+            </ul>
+        </div>
+
+        
+        <div class="wd-next-projects">
+            <div class="wd-next-label">
+                <span class="wd-section-label">NEXT PROJECTS</span>
+            </div>
+            <div class="featured-work-lists wd-next-grid">
+                {nextSlugs.map((slug) => <ProjectCard project={bySlug[slug]} href={`/work/${slug}/`} />)}
+            </div>
+        </div>
+
+        
+        
+</Base>

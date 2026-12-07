@@ -1,0 +1,367 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { bySlug } from "../../data/projects.js";
+const meta = {
+  "title": "Kazroor - Logistics Company Website Case Study | UX//Raw",
+  "description": "Kazroor: a Dubai logistics company's first website, designed to establish credibility and turn visitors into inquiries.",
+  "ogType": "article",
+  "ogDescription": "How Nadir Shaikh built Kazroor's first-ever website, a Dubai-based logistics company's digital presence, designed to build credibility and drive inquiries from zero.",
+  "ogImage": "/assets/imgs/dark-mode/about.png",
+  "twDescription": "Kazroor's first-ever website, designed and built by Nadir Shaikh to establish credibility for a Dubai-based logistics company with no prior digital presence.",
+  "twImage": "/assets/imgs/dark-mode/about.png",
+  "jsonLd": [
+    "{\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"CreativeWork\",\n          \"@id\": \"https://uxraw.vercel.app/work/kazroor/#project\",\n          \"url\": \"https://uxraw.vercel.app/work/kazroor/\",\n          \"name\": \"Kazroor - Logistics Company Website\",\n          \"description\": \"Design and development of Kazroor's first-ever website, a Dubai-based logistics company with no prior digital presence. Built a conversion-focused site grounded in competitive research.\",\n          \"image\": \"https://uxraw.vercel.app/assets/imgs/dark-mode/about.png\",\n          \"dateCreated\": \"2026\",\n          \"genre\": \"UX/UI Design Case Study\",\n          \"keywords\": \"UI Design, Web Design, Frontend Development, Logistics, Freight, Brand Identity, Website\",\n          \"creator\": {\n            \"@type\": \"Person\",\n            \"@id\": \"https://uxraw.vercel.app/#nadir\",\n            \"name\": \"Nadir Shaikh\",\n            \"url\": \"https://uxraw.vercel.app/\",\n            \"jobTitle\": \"UI/UX & Product Designer\"\n          },\n          \"contributor\": {\n            \"@type\": \"Organization\",\n            \"name\": \"Kazroor\",\n            \"description\": \"Logistics company based in Dubai.\"\n          },\n          \"isPartOf\": {\n            \"@type\": \"CollectionPage\",\n            \"@id\": \"https://uxraw.vercel.app/work/#collectionpage\",\n            \"url\": \"https://uxraw.vercel.app/work/\",\n            \"name\": \"Work - UI/UX Design Portfolio of Nadir Shaikh\"\n          },\n          \"about\": [\n            \"Web Design\",\n            \"Frontend Development\",\n            \"Logistics Industry\",\n            \"Brand-New Digital Presence\",\n            \"Conversion Design\"\n          ]\n        }\n      ]\n    }"
+  ]
+};
+const nextSlugs = ["manningflo", "renttro"];
+const scriptsPre = "";
+const scriptsPost = "<script>\n        (function () {\n            const nav = document.getElementById('wdInpageNav');\n            if (!nav) return;\n            const links = nav.querySelectorAll('.wd-inpage-link');\n            const sectionIds = ['wd-overview', 'wd-research', 'wd-process', 'wd-design', 'wd-results', 'wd-reflection'];\n            const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);\n\n            function onScroll() {\n                const scrollY = window.scrollY + 80;\n                let current = sections[0];\n                sections.forEach(sec => {\n                    if (sec && sec.offsetTop <= scrollY) current = sec;\n                });\n                links.forEach(link => {\n                    link.classList.toggle('is-active', link.getAttribute('href') === '#' + (current && current.id));\n                });\n            }\n\n            window.addEventListener('scroll', onScroll, { passive: true });\n            onScroll();\n        })();\n    </script>";
+---
+<Base {...meta} mainClass="work-detail-page" active="work" scriptsPre={scriptsPre} scriptsPost={scriptsPost}>
+        
+        <Header />
+
+        
+        <section class="wd-hero">
+
+            <div class="wd-hero-grid">
+
+                <div class="wd-hero-left">
+                    <div class="wd-breadcrumb hero-anim-item">
+                        <a href="/work/">WORK</a>
+                        <span>/</span>
+                        <span>KAZROOR</span>
+                    </div>
+                    <div class="wd-hero-title-wrap">
+                        <h1 class="wd-hero-title">
+                            <span class="hero-line"><span class="hero-line-inner">KAZROOR</span></span>
+                        </h1>
+                        <p class="wd-hero-subtitle hero-anim-item">Logistics Company Website</p>
+                    </div>
+                </div>
+
+                <div class="wd-hero-right hero-anim-item">
+                    <p class="wd-hero-summary">The first-ever website for Kazroor, a Dubai-based logistics company,
+                        built from zero digital presence into a credible, inquiry-driven site shaped by research
+                        into how other logistics brands present themselves online.</p>
+                    <div class="wd-hero-tags">
+                        <span class="wd-hero-tag">UI/UX Design</span>
+                        <span class="wd-hero-tag">Web Design</span>
+                        <span class="wd-hero-tag">Frontend Development</span>
+                        <span class="wd-hero-tag">Brand Identity</span>
+                    </div>
+                    <a class="theme-btn wd-hero-cta" href="https://www.kazroor.com/" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
+                </div>
+
+            </div>
+
+            <div class="wd-meta-strip hero-anim-item">
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">CLIENT</span>
+                    <span class="wd-meta-value">Kazroor</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">ROLE</span>
+                    <span class="wd-meta-value">UI/UX Designer & Frontend Developer</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">PLATFORM</span>
+                    <span class="wd-meta-value">Website</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">STATUS</span>
+                    <span class="wd-meta-value"><a href="https://www.kazroor.com/" target="_blank"
+                            rel="noopener noreferrer">Live at kazroor.com</a></span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">YEAR</span>
+                    <span class="wd-meta-value">2026</span>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="wd-hero-rule"></div>
+
+        
+        <div class="wd-cover-wrap">
+            <div class="wd-cover"><div class="logo-cover"><img class="logo-cover-logo" src="/assets/imgs/logos/projects/kazroor.png" alt="Kazroor logo" width="213" height="49" style="--logo-max:320px;--logo-max-hero:320px"></div></div>
+        </div>
+
+        
+        <nav class="wd-inpage-nav" id="wdInpageNav" aria-label="Case study sections">
+            <div class="wd-inpage-nav-inner">
+                <a class="wd-inpage-link is-active" href="#wd-overview">Overview</a>
+                <a class="wd-inpage-link" href="#wd-research">Research</a>
+                <a class="wd-inpage-link" href="#wd-process">Process</a>
+                <a class="wd-inpage-link" href="#wd-design">Design</a>
+                <a class="wd-inpage-link" href="#wd-results">Results</a>
+                <a class="wd-inpage-link" href="#wd-reflection">Reflection</a>
+            </div>
+        </nav>
+
+        
+        <section class="wd-body" id="wd-overview">
+
+            
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">01 · OVERVIEW</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">The Problem</h2>
+                                <p>Kazroor, a Dubai-based logistics company, had no website or online presence
+                                    before this project. Like most businesses in the freight and logistics space,
+                                    the company needed a way for potential clients to actually find and evaluate
+                                    them before ever picking up the phone.</p>
+                                <p>The core challenge was familiar: build credibility from nothing, in an industry
+                                    where clients are trusting a company with real cargo, timelines, and operations,
+                                    not just browsing a catalog.</p>
+
+                                <div class="wd-role-callout">
+                                    <span class="wd-role-callout-label">My Contribution</span>
+                                    <div class="wd-role-callout-items">
+                                        <span class="wd-role-callout-item">UI/UX Design</span>
+                                        <span class="wd-role-callout-item">Frontend Development</span>
+                                        <span class="wd-role-callout-item">Competitive Research</span>
+                                        <span class="wd-role-callout-item">Conversion Funnel Design</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">02 · APPROACH</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">How We Solved It</h2>
+                                <p>As with other logistics projects, I started by looking at how competing freight
+                                    and shipping companies present themselves online, then used that research to
+                                    shape a site that reads as more credible and easier to navigate than the
+                                    category standard.</p>
+                                <p>The site is structured to move a visitor from first impression to inquiry with
+                                    as little friction as possible, with services, credibility signals, and a clear path to contact all reinforcing each other rather than sitting on separate,
+                                    disconnected pages.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        
+        <div class="wd-insights-strip js-fade-up" id="wd-research">
+            <div class="wd-insights-header">
+                <span class="wd-insights-eyebrow">Key Research Findings</span>
+            </div>
+            <div class="wd-insights-grid">
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">01</span>
+                    <div>
+                        <h3 class="wd-insight-heading">No Prior Presence</h3>
+                        <p class="wd-insight-text">Kazroor had no digital footprint at all, meaning the site had to
+                            establish the company's identity from the very first visit.</p>
+                    </div>
+                </div>
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">02</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Trust Comes Before the Quote</h3>
+                        <p class="wd-insight-text">Logistics clients are committing cargo and deadlines to a
+                            company, so credibility had to be established before a service inquiry felt
+                            reasonable.</p>
+                    </div>
+                </div>
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">03</span>
+                    <div>
+                        <h3 class="wd-insight-heading">A Familiar, Generic Category</h3>
+                        <p class="wd-insight-text">Competing logistics sites tended to follow the same
+                            conventions, leaving room for Kazroor to feel more considered and direct.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <section class="wd-process-strip js-fade-up" id="wd-process">
+            <div class="wd-process-label">UX PROCESS</div>
+            <div class="wd-process-steps">
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">01</span>
+                    <span class="wd-ps-name">Discovery</span>
+                    <span class="wd-ps-detail">Competitive research across Dubai-based logistics & freight websites</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">02</span>
+                    <span class="wd-ps-name">Definition</span>
+                    <span class="wd-ps-detail">Service structure, credibility signals, inquiry-focused funnel</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">03</span>
+                    <span class="wd-ps-name">Design</span>
+                    <span class="wd-ps-detail">Visual identity, service pages, conversion-focused layout</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">04</span>
+                    <span class="wd-ps-name">Delivery</span>
+                    <span class="wd-ps-detail">Frontend build, live launch at kazroor.com</span>
+                </div>
+            </div>
+        </section>
+
+                
+        <div class="wd-features js-fade-up" id="wd-design">
+            <div class="wd-features-header">
+                <span class="wd-section-label">KEY DESIGN DECISIONS</span>
+            </div>
+            <div class="wd-features-grid">
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Trust</span>
+                    <h3 class="wd-feature-title">Credibility Woven Throughout</h3>
+                    <p>Rather than isolating trust signals to one section, they're distributed across the site so a
+                        visitor is building confidence at every step, not just on an About page.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Conversion</span>
+                    <h3 class="wd-feature-title">One Continuous Path to Inquiry</h3>
+                    <p>Every section nudges a visitor toward reaching out, keeping the funnel from feeling like a
+                        set of disconnected pages.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Services</span>
+                    <h3 class="wd-feature-title">Direct, No-Jargon Service Descriptions</h3>
+                    <p>Logistics offerings are explained plainly, so a visitor unfamiliar with the industry still
+                        understands exactly what Kazroor does.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Positioning</span>
+                    <h3 class="wd-feature-title">Designed Against the Category Norm</h3>
+                    <p>Built with a direct read of competing logistics sites in mind, aiming to feel more
+                        deliberate than the generic industry template.</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <section class="wd-body" id="wd-results">
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">03 · RESULTS</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">Outcome</h2>
+                                <p>Kazroor's website is newly launched, so there's no performance data to share yet.
+                                    What it does give the company is a real, first-ever digital front door to build
+                                    on.</p>
+
+                                <div class="wd-outcomes">
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">First-Ever</span>
+                                        <span class="wd-outcome-label">Digital presence for Kazroor</span>
+                                    </div>
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">Live</span>
+                                        <span class="wd-outcome-label">Launched at kazroor.com</span>
+                                    </div>
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">Foundation</span>
+                                        <span class="wd-outcome-label">Ready for inquiries and growth going forward</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="wd-body" id="wd-reflection">
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">04 · REFLECTION</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">What I Learned</h2>
+                                <p>Working on a second logistics website so soon after Global Shipping DXB
+                                    reinforced that "trust-first" isn't a one-off decision, it's a pattern this
+                                    entire industry needs, and getting faster at applying it well is its own kind
+                                    of progress.</p>
+                                <p>Every company in this space starts from the same blank page, but the details,
+                                    how clearly services are explained, how naturally the funnel flows, are what
+                                    actually separate one from another.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <div class="work-detail-text-anim-wrap">
+            <ul>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+            </ul>
+        </div>
+
+        
+        <div class="wd-next-projects">
+            <div class="wd-next-label">
+                <span class="wd-section-label">NEXT PROJECTS</span>
+            </div>
+            <div class="featured-work-lists wd-next-grid">
+                {nextSlugs.map((slug) => <ProjectCard project={bySlug[slug]} href={`/work/${slug}/`} />)}
+            </div>
+        </div>
+
+        
+        
+</Base>

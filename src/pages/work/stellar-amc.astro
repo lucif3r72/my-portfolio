@@ -1,0 +1,366 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { bySlug } from "../../data/projects.js";
+const meta = {
+  "title": "Stellar AMC - Wealth Advisory Website Case Study | UX//Raw",
+  "description": "Stellar AMC: a website redesign for a Dubai financial advisory firm, rebuilding trust and clarity for a long-term wealth planning audience.",
+  "ogType": "article",
+  "ogDescription": "How Nadir Shaikh redesigned Stellar AMC's website, a Dubai-based financial advisory firm, rebuilding a trust-first narrative around long-term wealth planning.",
+  "ogImage": "/assets/imgs/dark-mode/about.png",
+  "twDescription": "Stellar AMC's website redesign, designed and built by Nadir Shaikh to finally reflect a Dubai-based financial advisory firm's actual trust-first positioning.",
+  "twImage": "/assets/imgs/dark-mode/about.png",
+  "jsonLd": [
+    "{\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"CreativeWork\",\n          \"@id\": \"https://uxraw.vercel.app/work/stellar-amc/#project\",\n          \"url\": \"https://uxraw.vercel.app/work/stellar-amc/\",\n          \"name\": \"Stellar AMC - Wealth Advisory Website\",\n          \"description\": \"Redesign of Stellar AMC's website, a Dubai-based financial advisory firm. Researched the wealth advisory industry to rebuild a trust-first narrative and funnel that actually represents the company's positioning.\",\n          \"image\": \"https://uxraw.vercel.app/assets/imgs/dark-mode/about.png\",\n          \"dateCreated\": \"2026\",\n          \"genre\": \"UX/UI Design Case Study\",\n          \"keywords\": \"UI Design, Web Design, Frontend Development, Financial Advisory, Wealth Management, Brand Storytelling, Website\",\n          \"creator\": {\n            \"@type\": \"Person\",\n            \"@id\": \"https://uxraw.vercel.app/#nadir\",\n            \"name\": \"Nadir Shaikh\",\n            \"url\": \"https://uxraw.vercel.app/\",\n            \"jobTitle\": \"UI/UX & Product Designer\"\n          },\n          \"contributor\": {\n            \"@type\": \"Organization\",\n            \"name\": \"Stellar AMC\",\n            \"description\": \"Financial advisory firm based in Dubai, specializing in sustainable, long-term wealth planning.\"\n          },\n          \"isPartOf\": {\n            \"@type\": \"CollectionPage\",\n            \"@id\": \"https://uxraw.vercel.app/work/#collectionpage\",\n            \"url\": \"https://uxraw.vercel.app/work/\",\n            \"name\": \"Work - UI/UX Design Portfolio of Nadir Shaikh\"\n          },\n          \"about\": [\n            \"Web Design\",\n            \"Frontend Development\",\n            \"Financial Advisory\",\n            \"Brand Storytelling\",\n            \"Website Redesign\"\n          ]\n        }\n      ]\n    }"
+  ]
+};
+const nextSlugs = ["uberheal", "vaviya-developers"];
+const scriptsPre = "";
+const scriptsPost = "<script>\n        (function () {\n            const nav = document.getElementById('wdInpageNav');\n            if (!nav) return;\n            const links = nav.querySelectorAll('.wd-inpage-link');\n            const sectionIds = ['wd-overview', 'wd-research', 'wd-process', 'wd-design', 'wd-results', 'wd-reflection'];\n            const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);\n\n            function onScroll() {\n                const scrollY = window.scrollY + 80;\n                let current = sections[0];\n                sections.forEach(sec => {\n                    if (sec && sec.offsetTop <= scrollY) current = sec;\n                });\n                links.forEach(link => {\n                    link.classList.toggle('is-active', link.getAttribute('href') === '#' + (current && current.id));\n                });\n            }\n\n            window.addEventListener('scroll', onScroll, { passive: true });\n            onScroll();\n        })();\n    </script>";
+---
+<Base {...meta} mainClass="work-detail-page" active="work" scriptsPre={scriptsPre} scriptsPost={scriptsPost}>
+        
+        <Header />
+
+        
+        <section class="wd-hero">
+
+            <div class="wd-hero-grid">
+
+                <div class="wd-hero-left">
+                    <div class="wd-breadcrumb hero-anim-item">
+                        <a href="/work/">WORK</a>
+                        <span>/</span>
+                        <span>STELLAR AMC</span>
+                    </div>
+                    <div class="wd-hero-title-wrap">
+                        <h1 class="wd-hero-title">
+                            <span class="hero-line"><span class="hero-line-inner">STELLAR AMC</span></span>
+                        </h1>
+                        <p class="wd-hero-subtitle hero-anim-item">Wealth Advisory Website Redesign</p>
+                    </div>
+                </div>
+
+                <div class="wd-hero-right hero-anim-item">
+                    <p class="wd-hero-summary">A full redesign of Stellar AMC's website, a Dubai-based financial
+                        advisory firm, rebuilding a trust-first narrative around long-term wealth planning after the
+                        previous site failed to represent what the company actually stands for.</p>
+                    <div class="wd-hero-tags">
+                        <span class="wd-hero-tag">UI/UX Design</span>
+                        <span class="wd-hero-tag">Web Design</span>
+                        <span class="wd-hero-tag">Frontend Development</span>
+                        <span class="wd-hero-tag">Brand Storytelling</span>
+                    </div>
+                    <a class="theme-btn wd-hero-cta" href="https://stellaramc.ae/" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
+                </div>
+
+            </div>
+
+            <div class="wd-meta-strip hero-anim-item">
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">CLIENT</span>
+                    <span class="wd-meta-value">Stellar AMC</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">ROLE</span>
+                    <span class="wd-meta-value">UI/UX Designer & Frontend Developer</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">PLATFORM</span>
+                    <span class="wd-meta-value">Website</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">STATUS</span>
+                    <span class="wd-meta-value">In Production</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">YEAR</span>
+                    <span class="wd-meta-value">2026</span>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="wd-hero-rule"></div>
+
+        
+        <div class="wd-cover-wrap">
+            <div class="wd-cover"><div class="logo-cover"><img class="logo-cover-logo" src="/assets/imgs/logos/projects/stellar-amc.png" alt="Stellar AMC logo" width="360" height="339"></div></div>
+        </div>
+
+        
+        <nav class="wd-inpage-nav" id="wdInpageNav" aria-label="Case study sections">
+            <div class="wd-inpage-nav-inner">
+                <a class="wd-inpage-link is-active" href="#wd-overview">Overview</a>
+                <a class="wd-inpage-link" href="#wd-research">Research</a>
+                <a class="wd-inpage-link" href="#wd-process">Process</a>
+                <a class="wd-inpage-link" href="#wd-design">Design</a>
+                <a class="wd-inpage-link" href="#wd-results">Results</a>
+                <a class="wd-inpage-link" href="#wd-reflection">Reflection</a>
+            </div>
+        </nav>
+
+        
+        <section class="wd-body" id="wd-overview">
+
+            
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">01 · OVERVIEW</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">The Problem</h2>
+                                <p>Stellar AMC, a Dubai-based financial advisory firm, already had a website, but it
+                                    didn't represent what the company actually stands for: sustainable, personalized,
+                                    long-term financial guidance built on trust and confidentiality. This redesign
+                                    wasn't a cosmetic refresh, it was a rebuild of the narrative itself.</p>
+                                <p>The core challenge was industry research: understanding how wealth advisory
+                                    actually works, identifying the site's primary user, and shaping an overall story
+                                    and funnel that would make sense for someone making a long-term, high-trust
+                                    financial decision.</p>
+
+                                <div class="wd-role-callout">
+                                    <span class="wd-role-callout-label">My Contribution</span>
+                                    <div class="wd-role-callout-items">
+                                        <span class="wd-role-callout-item">UI/UX Design</span>
+                                        <span class="wd-role-callout-item">Frontend Development</span>
+                                        <span class="wd-role-callout-item">Industry Research</span>
+                                        <span class="wd-role-callout-item">Narrative & Funnel Design</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">02 · APPROACH</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">How We Solved It</h2>
+                                <p>Before touching any screens, I researched the wealth advisory industry to
+                                    understand how firms like Stellar AMC actually build trust with clients making
+                                    long-term, high-stakes decisions, and who the site's primary visitor really is.</p>
+                                <p>That research shaped the site's story: philosophy and trust established first,
+                                    services presented once credibility is built, and a clear path to requesting a
+                                    consultation once a visitor is ready, rather than asking for that commitment
+                                    upfront.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        
+        <div class="wd-insights-strip js-fade-up" id="wd-research">
+            <div class="wd-insights-header">
+                <span class="wd-insights-eyebrow">Key Research Findings</span>
+            </div>
+            <div class="wd-insights-grid">
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">01</span>
+                    <div>
+                        <h3 class="wd-insight-heading">The Old Site Misrepresented the Brand</h3>
+                        <p class="wd-insight-text">Stellar AMC's previous website existed, but didn't communicate
+                            the personalized, trust-first approach the company actually takes with clients.</p>
+                    </div>
+                </div>
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">02</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Trust Has to Be Earned Before the Ask</h3>
+                        <p class="wd-insight-text">Wealth advisory clients are making long-term, high-trust
+                            decisions, meaning credibility had to be established before any service or consultation
+                            request.</p>
+                    </div>
+                </div>
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">03</span>
+                    <div>
+                        <h3 class="wd-insight-heading">A Long-Term, Personal Relationship</h3>
+                        <p class="wd-insight-text">Stellar AMC's own positioning centers on relationships that
+                            extend across generations, which the site needed to reflect rather than read as a
+                            generic advisory pitch.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <section class="wd-process-strip js-fade-up" id="wd-process">
+            <div class="wd-process-label">UX PROCESS</div>
+            <div class="wd-process-steps">
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">01</span>
+                    <span class="wd-ps-name">Discovery</span>
+                    <span class="wd-ps-detail">Researching the wealth advisory industry & Stellar AMC's actual positioning</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">02</span>
+                    <span class="wd-ps-name">Definition</span>
+                    <span class="wd-ps-detail">Primary user definition, site narrative and funnel structure</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">03</span>
+                    <span class="wd-ps-name">Design</span>
+                    <span class="wd-ps-detail">Trust-first visual identity, services presentation, consultation flow</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">04</span>
+                    <span class="wd-ps-name">Delivery</span>
+                    <span class="wd-ps-detail">Frontend build, live launch</span>
+                </div>
+            </div>
+        </section>
+
+                
+        <div class="wd-features js-fade-up" id="wd-design">
+            <div class="wd-features-header">
+                <span class="wd-section-label">KEY DESIGN DECISIONS</span>
+            </div>
+            <div class="wd-features-grid">
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Narrative</span>
+                    <h3 class="wd-feature-title">Trust and Philosophy First</h3>
+                    <p>The site opens with Stellar AMC's approach and values before ever presenting services,
+                        establishing credibility before making any ask.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Positioning</span>
+                    <h3 class="wd-feature-title">Built for a Long-Term Relationship</h3>
+                    <p>The narrative reflects Stellar AMC's actual positioning around multi-generational, personal
+                        financial relationships, not a generic advisory pitch.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Funnel</span>
+                    <h3 class="wd-feature-title">A Consultation Ask, Earned Not Assumed</h3>
+                    <p>The path to requesting a consultation comes after trust is established, rather than being
+                        pushed on a visitor immediately.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Research</span>
+                    <h3 class="wd-feature-title">Grounded in the Industry, Not Guesswork</h3>
+                    <p>Every structural decision followed from understanding how wealth advisory actually works and
+                        who the primary visitor is, rather than assumptions.</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <section class="wd-body" id="wd-results">
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">03 · RESULTS</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">Outcome</h2>
+                                <p>Stellar AMC's site is fairly new, so there's no performance data to report yet,
+                                    but it now reflects, for the first time, what the company actually stands for.</p>
+
+                                <div class="wd-outcomes">
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">Rebuilt</span>
+                                        <span class="wd-outcome-label">Brand narrative now matches Stellar AMC's positioning</span>
+                                    </div>
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">Live</span>
+                                        <span class="wd-outcome-label">In production</span>
+                                    </div>
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">Foundation</span>
+                                        <span class="wd-outcome-label">Ready for consultation requests and growth going forward</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="wd-body" id="wd-reflection">
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">04 · REFLECTION</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">What I Learned</h2>
+                                <p>Stellar AMC was a reminder that a redesign isn't always about a site looking
+                                    outdated, sometimes the problem is that it simply doesn't say what the company
+                                    actually is.</p>
+                                <p>Researching an industry as trust-dependent as wealth advisory before touching any
+                                    screens shaped the entire funnel: understanding the primary user's actual
+                                    decision-making process mattered more than any individual page design choice.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <div class="work-detail-text-anim-wrap">
+            <ul>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+            </ul>
+        </div>
+
+        
+        <div class="wd-next-projects">
+            <div class="wd-next-label">
+                <span class="wd-section-label">NEXT PROJECTS</span>
+            </div>
+            <div class="featured-work-lists wd-next-grid">
+                {nextSlugs.map((slug) => <ProjectCard project={bySlug[slug]} href={`/work/${slug}/`} />)}
+            </div>
+        </div>
+
+        
+        
+</Base>

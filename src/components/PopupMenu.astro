@@ -1,0 +1,62 @@
+---
+const { active = "" } = Astro.props;
+const nav = [
+  { key: "home", n: 1, label: "Home", href: "/" },
+  { key: "work", n: 2, label: "Work", href: "/work/" },
+  { key: "contact", n: 3, label: "Contact", href: "/contact/" },
+];
+---
+<div class="popup-menu-wrap">
+            <div class="popup-menu-header">
+                <div class="local-temperature">
+                    <a href="/"><span>Local/</span><span id="coordinates">19° 0' 51.8" N</span></a>
+                </div>
+                <div class="popup-menu-close-btn">
+                    <div class="icon">
+                        <svg width="24px" height="24px" stroke-width="1.5" viewBox="0 0 24 24" fill="none"
+                            xmlns="http://www.w3.org/2000/svg" color="rgba(214,214,215,0.7)">
+                            <path d="M6 12h6m6 0h-6m0 0V6m0 6v6" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="right text-right">
+                    <a href="/contact/" class="theme-btn">Schedule a call</a>
+                </div>
+            </div>
+            <div class="popup-menu">
+                <nav aria-label="Main navigation">
+                    <ul>
+                        {nav.map((item) => (
+                            <li class={active === item.key ? "active" : undefined}><a href={item.href}><span class="count">({item.n})</span><span>{item.label}</span><span>{item.label}</span></a></li>
+                        ))}
+                    </ul>
+                </nav>
+            </div>
+            <div class="popup-menu-footer">
+                <div class="copyright">
+                    <ul class="social-links">
+                        <li><a href="https://www.instagram.com/de_str0yed/" target="_blank"
+                                rel="me noopener noreferrer">Instagram <svg xmlns="http://www.w3.org/2000/svg"
+                                    focusable="false" viewBox="0 0 24 24">
+                                    <path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"></path>
+                                </svg></a></li>
+                        <li><a href="https://www.linkedin.com/in/lucif3r72/" target="_blank"
+                                rel="me noopener noreferrer">LinkedIn <svg xmlns="http://www.w3.org/2000/svg"
+                                    focusable="false" viewBox="0 0 24 24">
+                                    <path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"></path>
+                                </svg></a></li>
+                        <li><a href="https://dribbble.com/Lucif3r72" target="_blank" rel="me noopener noreferrer">Dribbble
+                                <svg xmlns="http://www.w3.org/2000/svg" focusable="false" viewBox="0 0 24 24">
+                                    <path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"></path>
+                                </svg></a></li>
+                        <li><a href="https://in.pinterest.com/Lucif3r72/" target="_blank"
+                                rel="me noopener noreferrer">Pinterest <svg xmlns="http://www.w3.org/2000/svg"
+                                    focusable="false" viewBox="0 0 24 24">
+                                    <path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"></path>
+                                </svg></a></li>
+                    </ul>
+                    <p>&copy;<span class="js-year">2026</span> NADIR SHAIKH. ALL RIGHTS RESERVED.</p>
+                </div>
+            </div>
+        </div>

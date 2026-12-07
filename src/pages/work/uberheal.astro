@@ -1,0 +1,360 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { bySlug } from "../../data/projects.js";
+const meta = {
+  "title": "Uberheal - Unified Healthcare Operations Case Study",
+  "description": "Uberheal: a live healthcare operations platform used by US clinics as a contact center and hub for front desks and referral teams.",
+  "ogType": "article",
+  "ogDescription": "How Nadir Shaikh designed Uberheal, a role-based healthcare operations platform unifying calling, scheduling, referrals, and campaigns for US clinics into a single system.",
+  "ogImage": "/assets/imgs/dark-mode/about.png",
+  "twDescription": "Role-based UX design for Uberheal, a live US healthcare operations platform unifying communication, scheduling, and referrals into one system.",
+  "twImage": "/assets/imgs/dark-mode/about.png",
+  "jsonLd": [
+    "{\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"CreativeWork\",\n          \"@id\": \"https://uxraw.vercel.app/work/uberheal/#project\",\n          \"url\": \"https://uxraw.vercel.app/work/uberheal/\",\n          \"name\": \"Uberheal - Unified Healthcare Operations Platform\",\n          \"description\": \"End-to-end UX design for Uberheal, a live healthcare operations platform used by US clinics as a centralized contact center and operational hub for front desks, coordinators, and referral teams.\",\n          \"image\": \"https://uxraw.vercel.app/assets/imgs/dark-mode/about.png\",\n          \"dateCreated\": \"2025\",\n          \"genre\": \"UX/UI Design Case Study\",\n          \"keywords\": \"UX Design, UI Design, Healthcare SaaS, Operations Platform, Design System, Web Application\",\n          \"creator\": {\n            \"@type\": \"Person\",\n            \"@id\": \"https://uxraw.vercel.app/#nadir\",\n            \"name\": \"Nadir Shaikh\",\n            \"url\": \"https://uxraw.vercel.app/\",\n            \"jobTitle\": \"UI/UX & Product Designer\"\n          },\n          \"contributor\": {\n            \"@type\": \"Organization\",\n            \"name\": \"Uberheal\",\n            \"description\": \"US-based healthcare SaaS platform for clinic and provider operations.\"\n          },\n          \"isPartOf\": {\n            \"@type\": \"CollectionPage\",\n            \"@id\": \"https://uxraw.vercel.app/work/#collectionpage\",\n            \"url\": \"https://uxraw.vercel.app/work/\",\n            \"name\": \"Work - UI/UX Design Portfolio of Nadir Shaikh\"\n          },\n          \"about\": [\n            \"Healthcare SaaS Design\",\n            \"Operations Platform\",\n            \"Role-Based UX\",\n            \"Contact Center Design\"\n          ]\n        }\n      ]\n    }"
+  ]
+};
+const nextSlugs = ["vaviya-developers", "we-care-aesm"];
+const scriptsPre = "";
+const scriptsPost = "<script>\n        (function () {\n            const nav = document.getElementById('wdInpageNav');\n            if (!nav) return;\n            const links = nav.querySelectorAll('.wd-inpage-link');\n            const sectionIds = ['wd-overview', 'wd-research', 'wd-process', 'wd-design', 'wd-results', 'wd-reflection'];\n            const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);\n\n            function onScroll() {\n                const scrollY = window.scrollY + 80;\n                let current = sections[0];\n                sections.forEach(sec => {\n                    if (sec && sec.offsetTop <= scrollY) current = sec;\n                });\n                links.forEach(link => {\n                    link.classList.toggle('is-active', link.getAttribute('href') === '#' + (current && current.id));\n                });\n            }\n\n            window.addEventListener('scroll', onScroll, { passive: true });\n            onScroll();\n        })();\n    </script>";
+---
+<Base {...meta} mainClass="work-detail-page" active="work" scriptsPre={scriptsPre} scriptsPost={scriptsPost}>
+        
+        <Header />
+
+        
+        <section class="wd-hero">
+
+            <div class="wd-hero-grid">
+
+                <div class="wd-hero-left">
+                    <div class="wd-breadcrumb hero-anim-item">
+                        <a href="/work/">WORK</a>
+                        <span>/</span>
+                        <span>UBERHEAL</span>
+                    </div>
+                    <div class="wd-hero-title-wrap">
+                        <h1 class="wd-hero-title">
+                            <span class="hero-line"><span class="hero-line-inner">UBERHEAL</span></span>
+                        </h1>
+                        <p class="wd-hero-subtitle hero-anim-item">Unified Healthcare Operations Platform</p>
+                    </div>
+                </div>
+
+                <div class="wd-hero-right hero-anim-item">
+                    <p class="wd-hero-summary">A live operations platform for US clinics and healthcare providers,
+                        unifying calling, messaging, scheduling, referrals, and campaigns into one internal system
+                        built exclusively for healthcare staff.</p>
+                    <div class="wd-hero-tags">
+                        <span class="wd-hero-tag">UX Design</span>
+                        <span class="wd-hero-tag">UI Design</span>
+                        <span class="wd-hero-tag">Role-Based Dashboards</span>
+                        <span class="wd-hero-tag">Contact Center UX</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="wd-meta-strip hero-anim-item">
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">CLIENT</span>
+                    <span class="wd-meta-value">Healthcare SaaS (US)</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">ROLE</span>
+                    <span class="wd-meta-value">UI/UX Designer</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">PLATFORM</span>
+                    <span class="wd-meta-value">Web Application</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">STATUS</span>
+                    <span class="wd-meta-value">In Production (US)</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">YEAR</span>
+                    <span class="wd-meta-value">2025</span>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="wd-hero-rule"></div>
+
+        
+        <div class="wd-cover-wrap">
+            <div class="wd-cover"><div class="logo-cover"><img class="logo-cover-logo" src="/assets/imgs/logos/projects/uberheal.svg" alt="Uberheal logo" width="1640" height="200" loading="lazy" decoding="async"></div></div>
+        </div>
+
+        
+        <nav class="wd-inpage-nav" id="wdInpageNav" aria-label="Case study sections">
+            <div class="wd-inpage-nav-inner">
+                <a class="wd-inpage-link is-active" href="#wd-overview">Overview</a>
+                <a class="wd-inpage-link" href="#wd-research">Research</a>
+                <a class="wd-inpage-link" href="#wd-process">Process</a>
+                <a class="wd-inpage-link" href="#wd-design">Design</a>
+                <a class="wd-inpage-link" href="#wd-results">Results</a>
+                <a class="wd-inpage-link" href="#wd-reflection">Reflection</a>
+            </div>
+        </nav>
+
+        
+        <section class="wd-body" id="wd-overview">
+
+            
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">01 · OVERVIEW</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">The Problem</h2>
+                                <p>Healthcare teams relied on multiple disconnected tools for calling, messaging,
+                                    appointment scheduling, referrals, and campaigns. This fragmentation increased
+                                    manual work, delayed patient outreach, and reduced operational visibility.</p>
+                                <p>Designing a single platform that could replace multiple systems, without
+                                    overwhelming staff, was the core challenge, for a product used exclusively by
+                                    internal healthcare staff and not patients.</p>
+
+                                <div class="wd-role-callout">
+                                    <span class="wd-role-callout-label">My Contribution</span>
+                                    <div class="wd-role-callout-items">
+                                        <span class="wd-role-callout-item">End-to-End UX</span>
+                                        <span class="wd-role-callout-item">Role-Based Dashboard Design</span>
+                                        <span class="wd-role-callout-item">Contact Center UX</span>
+                                        <span class="wd-role-callout-item">Campaign Tools UX</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">02 · APPROACH</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">How We Solved It</h2>
+                                <p>The goal was to unify healthcare operations into one role-based platform. Front
+                                    desks needed fast scheduling and calling tools, referral teams required
+                                    structured referral workflows, and campaign managers needed targeted outreach
+                                    capabilities.</p>
+                                <p>Uberheal is built around role-based dashboards that surface only relevant tools. A
+                                    unified contact center supports WhatsApp, SMS, AI calling, and manual calls,
+                                    scaling from small clinics to multi-location practices.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        
+        <div class="wd-insights-strip js-fade-up" id="wd-research">
+            <div class="wd-insights-header">
+                <span class="wd-insights-eyebrow">Key Research Findings</span>
+            </div>
+            <div class="wd-insights-grid">
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">01</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Tool Fragmentation</h3>
+                        <p class="wd-insight-text">Staff juggled separate tools for calling, messaging, scheduling,
+                            referrals, and campaigns, with no single system tying the work together.</p>
+                    </div>
+                </div>
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">02</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Lost Operational Visibility</h3>
+                        <p class="wd-insight-text">Fragmentation increased manual work, delayed patient outreach, and
+                            left managers with no clear view of what was actually happening across the clinic.</p>
+                    </div>
+                </div>
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">03</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Divergent Role Needs</h3>
+                        <p class="wd-insight-text">Front desks, referral teams, and campaign managers each needed
+                            fundamentally different tools, ruling out a one-size-fits-all dashboard.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <section class="wd-process-strip js-fade-up" id="wd-process">
+            <div class="wd-process-label">UX PROCESS</div>
+            <div class="wd-process-steps">
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">01</span>
+                    <span class="wd-ps-name">Discovery</span>
+                    <span class="wd-ps-detail">Front desk, coordinator, and campaign manager workflow mapping</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">02</span>
+                    <span class="wd-ps-name">Definition</span>
+                    <span class="wd-ps-detail">Role-based information architecture, unified contact center scope</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">03</span>
+                    <span class="wd-ps-name">Design</span>
+                    <span class="wd-ps-detail">Role-based dashboards, campaign tools, provider schedules & rosters</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">04</span>
+                    <span class="wd-ps-name">Delivery</span>
+                    <span class="wd-ps-detail">Dev handoff, production rollout across US clinics</span>
+                </div>
+            </div>
+        </section>
+
+                
+        <div class="wd-features js-fade-up" id="wd-design">
+            <div class="wd-features-header">
+                <span class="wd-section-label">KEY DESIGN DECISIONS</span>
+            </div>
+            <div class="wd-features-grid">
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Communication</span>
+                    <h3 class="wd-feature-title">Unified Contact Center</h3>
+                    <p>WhatsApp, SMS, AI calling, and manual calls all live in one contact center, replacing the
+                        multiple disconnected tools staff previously switched between.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Permissions</span>
+                    <h3 class="wd-feature-title">Role-Based Dashboards</h3>
+                    <p>Dashboards reduce cognitive load by surfacing only relevant tools per role, so front desks,
+                        coordinators, and managers each see exactly what their job requires.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Outreach</span>
+                    <h3 class="wd-feature-title">Targeted Campaigns</h3>
+                    <p>Campaign managers create targeted outreach for appointments and follow-ups, replacing generic,
+                        one-size-fits-all outreach with role-based targeting.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Providers</span>
+                    <h3 class="wd-feature-title">Schedules & Rosters</h3>
+                    <p>Providers manage schedules and rosters directly in-platform, with patient-facing booking
+                        widgets feeding appointments back into the same internal system.</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <section class="wd-body" id="wd-results">
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">03 · RESULTS</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">Outcome</h2>
+                                <p>Uberheal is actively used by healthcare teams in the US to manage daily operations.
+                                    Internal usage data and feedback indicate faster appointment scheduling, improved
+                                    outreach efficiency, and better visibility into referrals and campaigns.</p>
+
+                                <div class="wd-outcomes">
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">Faster</span>
+                                        <span class="wd-outcome-label">Appointment scheduling for front desks</span>
+                                    </div>
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">Unified</span>
+                                        <span class="wd-outcome-label">Replaced multiple legacy tools</span>
+                                    </div>
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">Live</span>
+                                        <span class="wd-outcome-label">In production across US clinics</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="wd-body" id="wd-reflection">
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">04 · REFLECTION</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">What I Learned</h2>
+                                <p>Uberheal demonstrates how thoughtful UX can simplify complex healthcare
+                                    operations. Designing for internal users (front desks, coordinators, and managers) highlighted the importance of clarity, speed, and role separation.</p>
+                                <p>This project strengthened my experience designing scalable, production-ready
+                                    healthcare platforms that stay usable under real operational pressure.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <div class="work-detail-text-anim-wrap">
+            <ul>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+            </ul>
+        </div>
+
+        
+        <div class="wd-next-projects">
+            <div class="wd-next-label">
+                <span class="wd-section-label">NEXT PROJECTS</span>
+            </div>
+            <div class="featured-work-lists wd-next-grid">
+                {nextSlugs.map((slug) => <ProjectCard project={bySlug[slug]} href={`/work/${slug}/`} />)}
+            </div>
+        </div>
+
+        
+        
+</Base>

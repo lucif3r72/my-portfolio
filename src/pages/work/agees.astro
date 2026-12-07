@@ -1,0 +1,366 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { bySlug } from "../../data/projects.js";
+const meta = {
+  "title": "AGEES - Educational & Career Consulting Website Case Study",
+  "description": "AGEES: a Canada-based consulting firm's first website, designed and built with a booking calendar and a funnel for first-time visitors.",
+  "ogType": "article",
+  "ogDescription": "How Nadir Shaikh designed and built AGEES's first-ever website, a Canada-based educational and career consulting company, from zero digital presence to a booking-driven site.",
+  "ogImage": "/assets/imgs/dark-mode/about.png",
+  "twDescription": "AGEES's first-ever website, designed and built from zero digital presence to a booking-driven site for a Canada-based consulting company, by Nadir Shaikh.",
+  "twImage": "/assets/imgs/dark-mode/about.png",
+  "jsonLd": [
+    "{\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"CreativeWork\",\n          \"@id\": \"https://uxraw.vercel.app/work/agees/#project\",\n          \"url\": \"https://uxraw.vercel.app/work/agees/\",\n          \"name\": \"AGEES - Educational & Career Consulting Website\",\n          \"description\": \"Design and development of AGEES's first-ever website, a Canada-based educational and career consulting company. Built from zero digital presence with an integrated booking calendar and a conversion-focused content funnel.\",\n          \"image\": \"https://uxraw.vercel.app/assets/imgs/dark-mode/about.png\",\n          \"dateCreated\": \"2026\",\n          \"genre\": \"UX/UI Design Case Study\",\n          \"keywords\": \"UI Design, Web Design, Frontend Development, Consulting, Booking Integration, Website\",\n          \"creator\": {\n            \"@type\": \"Person\",\n            \"@id\": \"https://uxraw.vercel.app/#nadir\",\n            \"name\": \"Nadir Shaikh\",\n            \"url\": \"https://uxraw.vercel.app/\",\n            \"jobTitle\": \"UI/UX & Product Designer\"\n          },\n          \"contributor\": {\n            \"@type\": \"Organization\",\n            \"name\": \"AGEES\",\n            \"description\": \"Canada-based educational and career consulting company.\"\n          },\n          \"isPartOf\": {\n            \"@type\": \"CollectionPage\",\n            \"@id\": \"https://uxraw.vercel.app/work/#collectionpage\",\n            \"url\": \"https://uxraw.vercel.app/work/\",\n            \"name\": \"Work - UI/UX Design Portfolio of Nadir Shaikh\"\n          },\n          \"about\": [\n            \"Web Design\",\n            \"Frontend Development\",\n            \"Consulting Industry\",\n            \"Booking Integration\",\n            \"Brand-New Digital Presence\"\n          ]\n        }\n      ]\n    }"
+  ]
+};
+const nextSlugs = ["ai-scribe", "al-tayar"];
+const scriptsPre = "";
+const scriptsPost = "<script>\n        (function () {\n            const nav = document.getElementById('wdInpageNav');\n            if (!nav) return;\n            const links = nav.querySelectorAll('.wd-inpage-link');\n            const sectionIds = ['wd-overview', 'wd-research', 'wd-process', 'wd-design', 'wd-results', 'wd-reflection'];\n            const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);\n\n            function onScroll() {\n                const scrollY = window.scrollY + 80;\n                let current = sections[0];\n                sections.forEach(sec => {\n                    if (sec && sec.offsetTop <= scrollY) current = sec;\n                });\n                links.forEach(link => {\n                    link.classList.toggle('is-active', link.getAttribute('href') === '#' + (current && current.id));\n                });\n            }\n\n            window.addEventListener('scroll', onScroll, { passive: true });\n            onScroll();\n        })();\n    </script>";
+---
+<Base {...meta} mainClass="work-detail-page" active="work" scriptsPre={scriptsPre} scriptsPost={scriptsPost}>
+        
+        <Header />
+
+        
+        <section class="wd-hero">
+
+            <div class="wd-hero-grid">
+
+                <div class="wd-hero-left">
+                    <div class="wd-breadcrumb hero-anim-item">
+                        <a href="/work/">WORK</a>
+                        <span>/</span>
+                        <span>AGEES</span>
+                    </div>
+                    <div class="wd-hero-title-wrap">
+                        <h1 class="wd-hero-title">
+                            <span class="hero-line"><span class="hero-line-inner">AGEES</span></span>
+                        </h1>
+                        <p class="wd-hero-subtitle hero-anim-item">Educational & Career Consulting Website</p>
+                    </div>
+                </div>
+
+                <div class="wd-hero-right hero-anim-item">
+                    <p class="wd-hero-summary">The first-ever website for AGEES, a Canada-based educational and
+                        career consulting company, designed and built from zero digital presence into a trustworthy,
+                        booking-driven site for a largely non-technical, first-time audience.</p>
+                    <div class="wd-hero-tags">
+                        <span class="wd-hero-tag">UI/UX Design</span>
+                        <span class="wd-hero-tag">Web Design</span>
+                        <span class="wd-hero-tag">Frontend Development</span>
+                        <span class="wd-hero-tag">Booking Integration</span>
+                    </div>
+                    <a class="theme-btn wd-hero-cta" href="https://agees.ca/" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
+                </div>
+
+            </div>
+
+            <div class="wd-meta-strip hero-anim-item">
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">CLIENT</span>
+                    <span class="wd-meta-value">AGEES</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">ROLE</span>
+                    <span class="wd-meta-value">UI/UX Designer & Frontend Developer</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">PLATFORM</span>
+                    <span class="wd-meta-value">Website</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">STATUS</span>
+                    <span class="wd-meta-value"><a href="https://agees.ca/" target="_blank"
+                            rel="noopener noreferrer">Live at agees.ca</a></span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">YEAR</span>
+                    <span class="wd-meta-value">2026</span>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="wd-hero-rule"></div>
+
+        
+        <div class="wd-cover-wrap">
+            <div class="wd-cover"><div class="logo-cover"><img class="logo-cover-logo" src="/assets/imgs/logos/projects/agees.svg" alt="AGEES logo" width="1036" height="791"></div></div>
+        </div>
+
+        
+        <nav class="wd-inpage-nav" id="wdInpageNav" aria-label="Case study sections">
+            <div class="wd-inpage-nav-inner">
+                <a class="wd-inpage-link is-active" href="#wd-overview">Overview</a>
+                <a class="wd-inpage-link" href="#wd-research">Research</a>
+                <a class="wd-inpage-link" href="#wd-process">Process</a>
+                <a class="wd-inpage-link" href="#wd-design">Design</a>
+                <a class="wd-inpage-link" href="#wd-results">Results</a>
+                <a class="wd-inpage-link" href="#wd-reflection">Reflection</a>
+            </div>
+        </nav>
+
+        
+        <section class="wd-body" id="wd-overview">
+
+            
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">01 · OVERVIEW</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">The Problem</h2>
+                                <p>AGEES had no website before this project: no digital identity, no online trust
+                                    signals for people researching career and educational consultants. Before
+                                    designing anything, I studied the career-consulting market to understand how
+                                    similar consultants present themselves, so AGEES could be represented properly
+                                    within it.</p>
+                                <p>The core challenge was building a digital identity from zero for a client whose
+                                    own audience often isn't deeply technical. Many visitors researching a consultant
+                                    are doing so for the first time, and anything that felt complicated risked losing
+                                    them before they even reached the services page.</p>
+
+                                <div class="wd-role-callout">
+                                    <span class="wd-role-callout-label">My Contribution</span>
+                                    <div class="wd-role-callout-items">
+                                        <span class="wd-role-callout-item">UI/UX Design</span>
+                                        <span class="wd-role-callout-item">Frontend Development</span>
+                                        <span class="wd-role-callout-item">Market Research</span>
+                                        <span class="wd-role-callout-item">Booking Integration</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">02 · APPROACH</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">How We Solved It</h2>
+                                <p>The site needed to feel trustworthy and modern without ever feeling complicated,
+                                    and it needed a clear path from "just looking" to "booked a consultation." I kept
+                                    the structure deliberately focused: four pages (Home, About, Services, and Contact) built as a funnel rather than a scattering of information.</p>
+                                <p>Each page moves a visitor a step closer to applying for a consultation, and an
+                                    appointment-booking calendar is integrated directly into the site, so scheduling
+                                    never requires a separate email or phone call.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        
+        <div class="wd-insights-strip js-fade-up" id="wd-research">
+            <div class="wd-insights-header">
+                <span class="wd-insights-eyebrow">Key Research Findings</span>
+            </div>
+            <div class="wd-insights-grid">
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">01</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Starting From Zero</h3>
+                        <p class="wd-insight-text">AGEES had no prior website or online trust signals at all,
+                            competing against consultants who already had established web presences and reviews.</p>
+                    </div>
+                </div>
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">02</span>
+                    <div>
+                        <h3 class="wd-insight-heading">First-Time, Non-Technical Visitors</h3>
+                        <p class="wd-insight-text">Many people researching career or educational consulting were
+                            doing so for the first time and needed a site that never felt intimidating or complex.</p>
+                    </div>
+                </div>
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">03</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Two Services, One Identity</h3>
+                        <p class="wd-insight-text">Educational consulting and career consulting needed to read as
+                            one coherent brand, rather than two separate, competing offers on the same site.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <section class="wd-process-strip js-fade-up" id="wd-process">
+            <div class="wd-process-label">UX PROCESS</div>
+            <div class="wd-process-steps">
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">01</span>
+                    <span class="wd-ps-name">Discovery</span>
+                    <span class="wd-ps-detail">Market research on how career & educational consultants build trust online</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">02</span>
+                    <span class="wd-ps-name">Definition</span>
+                    <span class="wd-ps-detail">Four-page information architecture, booking-funnel structure</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">03</span>
+                    <span class="wd-ps-name">Design</span>
+                    <span class="wd-ps-detail">Minimal, modern visual system built for first-time visitors</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">04</span>
+                    <span class="wd-ps-name">Delivery</span>
+                    <span class="wd-ps-detail">Frontend build, booking calendar integration, live launch at agees.ca</span>
+                </div>
+            </div>
+        </section>
+
+                
+        <div class="wd-features js-fade-up" id="wd-design">
+            <div class="wd-features-header">
+                <span class="wd-section-label">KEY DESIGN DECISIONS</span>
+            </div>
+            <div class="wd-features-grid">
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Information Architecture</span>
+                    <h3 class="wd-feature-title">Four Focused Pages</h3>
+                    <p>Deliberately kept to Home, About, Services, and Contact rather than a sprawling site, so a
+                        first-time visitor is never more than a click away from the page they need.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Conversion</span>
+                    <h3 class="wd-feature-title">A Funnel, Not a Brochure</h3>
+                    <p>Every page nudges the visitor a step closer to applying for a consultation, instead of just
+                        describing services in isolation and hoping they find their own way to contact.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Booking</span>
+                    <h3 class="wd-feature-title">Integrated Appointment Calendar</h3>
+                    <p>An appointment-booking calendar lives directly on the site, replacing the friction of
+                        emailing or calling to schedule a consultation.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Visual System</span>
+                    <h3 class="wd-feature-title">Minimal, Modern, Non-Intimidating</h3>
+                    <p>A clean, uncluttered visual language built specifically for visitors who may be researching a
+                        consultant online for the very first time.</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <section class="wd-body" id="wd-results">
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">03 · RESULTS</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">Outcome</h2>
+                                <p>Since launch, AGEES has seen a real increase in consultation activity on what is
+                                    the brand's first-ever website. Every visitor and every booking is entirely
+                                    incremental to a business that previously had no online presence at all.</p>
+
+                                <div class="wd-outcomes">
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">40%</span>
+                                        <span class="wd-outcome-label">Increase in consultation bookings</span>
+                                    </div>
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">~1K</span>
+                                        <span class="wd-outcome-label">Monthly website visitors</span>
+                                    </div>
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">Positive</span>
+                                        <span class="wd-outcome-label">User feedback since launch</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="wd-body" id="wd-reflection">
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">04 · REFLECTION</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">What I Learned</h2>
+                                <p>Building AGEES's first website reinforced how much market research matters before
+                                    any screen gets designed. Understanding how other consultants present themselves
+                                    online shaped nearly every decision that followed, from page structure to tone.</p>
+                                <p>Designing for a genuinely non-technical, first-time audience is a different
+                                    discipline than designing for people already comfortable online. Every choice
+                                    had to earn its place instead of assuming familiarity.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <div class="work-detail-text-anim-wrap">
+            <ul>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+            </ul>
+        </div>
+
+        
+        <div class="wd-next-projects">
+            <div class="wd-next-label">
+                <span class="wd-section-label">NEXT PROJECTS</span>
+            </div>
+            <div class="featured-work-lists wd-next-grid">
+                {nextSlugs.map((slug) => <ProjectCard project={bySlug[slug]} href={`/work/${slug}/`} />)}
+            </div>
+        </div>
+
+        
+        
+</Base>

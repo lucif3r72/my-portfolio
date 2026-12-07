@@ -1,0 +1,362 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { bySlug } from "../../data/projects.js";
+const meta = {
+  "title": "AI Scribe - Intelligent Clinical Documentation Case Study",
+  "description": "AI Scribe: a concept healthcare product that documents consultations and clinical notes in real time, designed end to end for clinics.",
+  "ogType": "article",
+  "ogDescription": "How Nadir Shaikh designed AI Scribe, a concept AI assistant that documents clinical consultations in real time, letting doctors focus on patients instead of screens.",
+  "ogImage": "/assets/imgs/dark-mode/about.png",
+  "twDescription": "A concept AI-powered clinical documentation assistant, designed end-to-end for clinics and hospitals by Nadir Shaikh.",
+  "twImage": "/assets/imgs/dark-mode/about.png",
+  "jsonLd": [
+    "{\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"CreativeWork\",\n          \"@id\": \"https://uxraw.vercel.app/work/ai-scribe/#project\",\n          \"url\": \"https://uxraw.vercel.app/work/ai-scribe/\",\n          \"name\": \"AI Scribe - Intelligent Clinical Documentation Assistant\",\n          \"description\": \"Concept UX/UI design for AI Scribe, a healthcare product that automatically documents consultations, prescriptions, and clinical notes in real time for clinics and hospitals.\",\n          \"image\": \"https://uxraw.vercel.app/assets/imgs/dark-mode/about.png\",\n          \"dateCreated\": \"2025\",\n          \"genre\": \"UX/UI Design Case Study\",\n          \"keywords\": \"UX Design, UI Design, Healthcare, AI Product Design, Clinical Documentation, Concept Project\",\n          \"creator\": {\n            \"@type\": \"Person\",\n            \"@id\": \"https://uxraw.vercel.app/#nadir\",\n            \"name\": \"Nadir Shaikh\",\n            \"url\": \"https://uxraw.vercel.app/\",\n            \"jobTitle\": \"UI/UX & Product Designer\"\n          },\n          \"isPartOf\": {\n            \"@type\": \"CollectionPage\",\n            \"@id\": \"https://uxraw.vercel.app/work/#collectionpage\",\n            \"url\": \"https://uxraw.vercel.app/work/\",\n            \"name\": \"Work - UI/UX Design Portfolio of Nadir Shaikh\"\n          },\n          \"about\": [\n            \"Healthcare UX Design\",\n            \"AI Product Design\",\n            \"Clinical Documentation\",\n            \"Concept Project\"\n          ]\n        }\n      ]\n    }"
+  ]
+};
+const nextSlugs = ["al-tayar", "botxpert"];
+const scriptsPre = "";
+const scriptsPost = "<script>\n        (function () {\n            const nav = document.getElementById('wdInpageNav');\n            if (!nav) return;\n            const links = nav.querySelectorAll('.wd-inpage-link');\n            const sectionIds = ['wd-overview', 'wd-research', 'wd-process', 'wd-design', 'wd-results', 'wd-reflection'];\n            const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);\n\n            function onScroll() {\n                const scrollY = window.scrollY + 80;\n                let current = sections[0];\n                sections.forEach(sec => {\n                    if (sec && sec.offsetTop <= scrollY) current = sec;\n                });\n                links.forEach(link => {\n                    link.classList.toggle('is-active', link.getAttribute('href') === '#' + (current && current.id));\n                });\n            }\n\n            window.addEventListener('scroll', onScroll, { passive: true });\n            onScroll();\n        })();\n    </script>";
+---
+<Base {...meta} mainClass="work-detail-page" active="work" scriptsPre={scriptsPre} scriptsPost={scriptsPost}>
+        
+        <Header />
+
+        
+        <section class="wd-hero">
+
+            <div class="wd-hero-grid">
+
+                <div class="wd-hero-left">
+                    <div class="wd-breadcrumb hero-anim-item">
+                        <a href="/work/">WORK</a>
+                        <span>/</span>
+                        <span>AI SCRIBE</span>
+                    </div>
+                    <div class="wd-hero-title-wrap">
+                        <h1 class="wd-hero-title">
+                            <span class="hero-line"><span class="hero-line-inner">AI SCRIBE</span></span>
+                        </h1>
+                        <p class="wd-hero-subtitle hero-anim-item">Intelligent Clinical Documentation Assistant</p>
+                    </div>
+                </div>
+
+                <div class="wd-hero-right hero-anim-item">
+                    <p class="wd-hero-summary">A conceptual healthcare product that documents consultations,
+                        prescriptions, and clinical notes in real time, eliminating the need for human scribes so
+                        doctors can focus on patients instead of screens.</p>
+                    <div class="wd-hero-tags">
+                        <span class="wd-hero-tag">UX Design</span>
+                        <span class="wd-hero-tag">UI Design</span>
+                        <span class="wd-hero-tag">AI Product Design</span>
+                        <span class="wd-hero-tag">Workflow Design</span>
+                    </div>
+                    <a class="theme-btn wd-hero-cta" href="https://www.figma.com/design/MWD4PZcapU6N6iFEZGATtq/AI-Scribe?t=Hkzv1HJkDHiqcRTs-1" target="_blank" rel="noopener noreferrer">View design in Figma ↗</a>
+                </div>
+
+            </div>
+
+            <div class="wd-meta-strip hero-anim-item">
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">CLIENT</span>
+                    <span class="wd-meta-value">Concept Project</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">ROLE</span>
+                    <span class="wd-meta-value">UI/UX Designer</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">PLATFORM</span>
+                    <span class="wd-meta-value">Web & Tablet (Clinic & Hospital Use)</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">STATUS</span>
+                    <span class="wd-meta-value">Conceptual (End-to-End Designed)</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">YEAR</span>
+                    <span class="wd-meta-value">2025</span>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="wd-hero-rule"></div>
+
+        
+        <div class="wd-cover-wrap">
+            <div class="wd-cover"><div class="logo-cover" role="img" aria-label="AI Scribe"><span class="logo-cover-lockup"><img class="logo-cover-wave" src="/assets/imgs/logos/projects/ai-scribe-wave.svg" alt="" width="179" height="80" loading="lazy" decoding="async"><span class="logo-cover-mark">AI Scribe</span></span></div></div>
+        </div>
+
+        
+        <nav class="wd-inpage-nav" id="wdInpageNav" aria-label="Case study sections">
+            <div class="wd-inpage-nav-inner">
+                <a class="wd-inpage-link is-active" href="#wd-overview">Overview</a>
+                <a class="wd-inpage-link" href="#wd-research">Research</a>
+                <a class="wd-inpage-link" href="#wd-process">Process</a>
+                <a class="wd-inpage-link" href="#wd-design">Design</a>
+                <a class="wd-inpage-link" href="#wd-results">Results</a>
+                <a class="wd-inpage-link" href="#wd-reflection">Reflection</a>
+            </div>
+        </nav>
+
+        
+        <section class="wd-body" id="wd-overview">
+
+            
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">01 · OVERVIEW</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">The Problem</h2>
+                                <p>Doctors spend a significant portion of their time documenting consultations
+                                    rather than interacting with patients. Manual note-taking and human scribes
+                                    introduce delays, errors, and high operational costs.</p>
+                                <p>The challenge was to design an AI-powered system doctors could trust: accurate,
+                                    unobtrusive, compliant, and easy to use during live appointments across clinics
+                                    of all sizes.</p>
+
+                                <div class="wd-role-callout">
+                                    <span class="wd-role-callout-label">My Contribution</span>
+                                    <div class="wd-role-callout-items">
+                                        <span class="wd-role-callout-item">End-to-End UX</span>
+                                        <span class="wd-role-callout-item">UI Design</span>
+                                        <span class="wd-role-callout-item">Clinical Workflow Design</span>
+                                        <span class="wd-role-callout-item">Concept Validation</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">02 · APPROACH</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">How We Solved It</h2>
+                                <p>The goal was to reduce documentation burden while improving clinical accuracy. AI
+                                    Scribe needed to seamlessly capture conversations, generate structured medical
+                                    records, and assist with prescriptions and follow-ups, without disrupting the
+                                    patient conversation.</p>
+                                <p>A calm, minimal interface was designed for high-pressure medical environments.
+                                    Live transcription runs quietly in the background while structured notes are
+                                    auto-generated in real time, and doctors review, edit, and approve outputs with
+                                    minimal interaction.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        
+        <div class="wd-insights-strip js-fade-up" id="wd-research">
+            <div class="wd-insights-header">
+                <span class="wd-insights-eyebrow">Key Research Findings</span>
+            </div>
+            <div class="wd-insights-grid">
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">01</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Documentation Steals Patient Time</h3>
+                        <p class="wd-insight-text">A significant share of consultation time goes to documentation
+                            rather than the patient in front of the doctor, splitting attention at the worst moment.</p>
+                    </div>
+                </div>
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">02</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Costly, Error-Prone Process</h3>
+                        <p class="wd-insight-text">Manual note-taking and human scribes introduce delays, errors,
+                            and high operational costs that scale poorly as clinics grow.</p>
+                    </div>
+                </div>
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">03</span>
+                    <div>
+                        <h3 class="wd-insight-heading">A High Trust Bar</h3>
+                        <p class="wd-insight-text">Any AI system entering the exam room had to be accurate,
+                            unobtrusive, and compliant before doctors would trust it during live appointments.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <section class="wd-process-strip js-fade-up" id="wd-process">
+            <div class="wd-process-label">UX PROCESS</div>
+            <div class="wd-process-steps">
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">01</span>
+                    <span class="wd-ps-name">Discovery</span>
+                    <span class="wd-ps-detail">Clinical workflow research across small clinics & hospital systems</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">02</span>
+                    <span class="wd-ps-name">Definition</span>
+                    <span class="wd-ps-detail">Trust & compliance requirements, documentation structure</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">03</span>
+                    <span class="wd-ps-name">Design</span>
+                    <span class="wd-ps-detail">Minimal live-transcription UI, review & approve interactions</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">04</span>
+                    <span class="wd-ps-name">Delivery</span>
+                    <span class="wd-ps-detail">Concept validation sessions with healthcare professionals</span>
+                </div>
+            </div>
+        </section>
+
+                
+        <div class="wd-features js-fade-up" id="wd-design">
+            <div class="wd-features-header">
+                <span class="wd-section-label">KEY DESIGN DECISIONS</span>
+            </div>
+            <div class="wd-features-grid">
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Capture</span>
+                    <h3 class="wd-feature-title">Quiet Live Transcription</h3>
+                    <p>Transcription runs quietly in the background during the appointment, replacing manual
+                        note-taking or a human scribe with a system that stays out of the conversation.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Output</span>
+                    <h3 class="wd-feature-title">Structured Notes, Auto-Generated</h3>
+                    <p>Structured medical records are generated in real time from the conversation, replacing
+                        error-prone manual documentation with a consistent, structured format.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Control</span>
+                    <h3 class="wd-feature-title">Review & Approve, Not Replace</h3>
+                    <p>Doctors review, edit, and approve every AI-generated output with minimal interaction. The system assists judgment; it doesn't replace it.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Scale</span>
+                    <h3 class="wd-feature-title">Clinic to Hospital Ready</h3>
+                    <p>The same workflow supports appointment context, prescriptions, and follow-up summaries across
+                        single practices and large hospital systems alike.</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <section class="wd-body" id="wd-results">
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">03 · RESULTS</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">Outcome</h2>
+                                <p>Concept validation sessions with healthcare professionals indicated strong
+                                    interest in reducing documentation time and improving focus during patient
+                                    visits. Simulated workflows showed potential time savings per consultation.</p>
+
+                                <div class="wd-outcomes">
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">~40%</span>
+                                        <span class="wd-outcome-label">Simulated time saved per consultation</span>
+                                    </div>
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">Strong</span>
+                                        <span class="wd-outcome-label">Clinician interest in validation sessions</span>
+                                    </div>
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">Scalable</span>
+                                        <span class="wd-outcome-label">Foundation for AI-assisted clinical ops</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="wd-body" id="wd-reflection">
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">04 · REFLECTION</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">What I Learned</h2>
+                                <p>Designing AI Scribe emphasized the importance of trust in healthcare UX. The goal
+                                    was not to replace doctors' judgment, but to remove repetitive administrative
+                                    work.</p>
+                                <p>This project strengthened my approach to designing AI systems that feel
+                                    supportive, transparent, and human-centered in critical environments.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <div class="work-detail-text-anim-wrap">
+            <ul>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+            </ul>
+        </div>
+
+        
+        <div class="wd-next-projects">
+            <div class="wd-next-label">
+                <span class="wd-section-label">NEXT PROJECTS</span>
+            </div>
+            <div class="featured-work-lists wd-next-grid">
+                {nextSlugs.map((slug) => <ProjectCard project={bySlug[slug]} href={`/work/${slug}/`} />)}
+            </div>
+        </div>
+
+        
+        
+</Base>

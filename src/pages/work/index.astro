@@ -1,0 +1,95 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { projects } from "../../data/projects.js";
+const meta = {
+  "title": "Work - UI/UX Design Portfolio of Nadir Shaikh | UX//Raw",
+  "description": "22 UI/UX design case studies by Nadir Shaikh: product design, design systems and web experiences across healthcare, enterprise and real estate.",
+  "ogType": "website",
+  "ogDescription": "22 projects spanning healthcare, enterprise, marketplace, and real estate. End-to-end product design, brand systems, and interactive experiences by Mumbai-based designer Nadir Shaikh.",
+  "ogImage": "/assets/imgs/dark-mode/work-1.png",
+  "twDescription": "22 projects spanning healthcare, enterprise, marketplace, and real estate. End-to-end product design and interactive experiences by Nadir Shaikh.",
+  "twImage": "/assets/imgs/dark-mode/work-1.png",
+  "jsonLd": [
+    "{\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"CollectionPage\",\n          \"@id\": \"https://uxraw.vercel.app/work/#collectionpage\",\n          \"url\": \"https://uxraw.vercel.app/work/\",\n          \"name\": \"Work - UI/UX Design Portfolio of Nadir Shaikh\",\n          \"description\": \"Selected works by Nadir Shaikh, end-to-end product design, brand systems, and interactive experiences across healthcare, enterprise, marketplace, and real estate.\",\n          \"author\": {\n            \"@type\": \"Person\",\n            \"@id\": \"https://uxraw.vercel.app/#nadir\",\n            \"name\": \"Nadir Shaikh\",\n            \"url\": \"https://uxraw.vercel.app/\",\n            \"jobTitle\": \"UI/UX & Product Designer\",\n            \"email\": \"nadiruxdesign@gmail.com\",\n            \"address\": {\n              \"@type\": \"PostalAddress\",\n              \"addressLocality\": \"Mumbai\",\n              \"addressCountry\": \"IN\"\n            }\n          },\n          \"isPartOf\": {\n            \"@type\": \"WebSite\",\n            \"@id\": \"https://uxraw.vercel.app/#website\",\n            \"url\": \"https://uxraw.vercel.app/\",\n            \"name\": \"UX//Raw\",\n            \"inLanguage\": \"en\"\n          },\n          \"mainEntity\": {\n            \"@type\": \"ItemList\",\n            \"name\": \"Selected Works\",\n            \"numberOfItems\": 22,\n            \"itemListElement\": [\n              {\n                \"@type\": \"ListItem\",\n                \"position\": 1,\n                \"name\": \"We Care (Redesign)\",\n                \"description\": \"Healthcare mobile app redesign - UI/UX Design, 2025.\",\n                \"url\": \"https://uxraw.vercel.app/work/we-care-aesm/\"\n              },\n              {\n                \"@type\": \"ListItem\",\n                \"position\": 2,\n                \"name\": \"AESM TAP\",\n                \"description\": \"Enterprise UI/UX design project, 2025.\",\n                \"url\": \"https://uxraw.vercel.app/work/aesm-tap/\"\n              },\n              {\n                \"@type\": \"ListItem\",\n                \"position\": 3,\n                \"name\": \"SIAA\",\n                \"description\": \"AI-powered ATS & candidate portal - UI/UX Design, 2026.\",\n                \"url\": \"https://uxraw.vercel.app/work/siaa/\"\n              },\n              {\n                \"@type\": \"ListItem\",\n                \"position\": 4,\n                \"name\": \"Uberheal\",\n                \"description\": \"Healthcare SaaS operations design, 2025.\",\n                \"url\": \"https://uxraw.vercel.app/work/uberheal/\"\n              },\n              {\n                \"@type\": \"ListItem\",\n                \"position\": 5,\n                \"name\": \"En-Blocs\",\n                \"description\": \"Collective-sale intelligence platform for agents, owners and admins - UI/UX Design, 2026.\",\n                \"url\": \"https://uxraw.vercel.app/work/en-blocs/\"\n              },\n              {\n                \"@type\": \"ListItem\",\n                \"position\": 6,\n                \"name\": \"AGEES\",\n                \"description\": \"Educational and career consulting website - UI/UX Design & Frontend Development, 2026.\",\n                \"url\": \"https://uxraw.vercel.app/work/agees/\"\n              },\n              {\n                \"@type\": \"ListItem\",\n                \"position\": 7,\n                \"name\": \"DayStar Childcare\",\n                \"description\": \"Montessori childcare website and custom admin portal - Full-Stack Development & Admin UX, 2026.\",\n                \"url\": \"https://uxraw.vercel.app/work/daystar-childcare/\"\n              },\n              {\n                \"@type\": \"ListItem\",\n                \"position\": 8,\n                \"name\": \"ManningFlo\",\n                \"description\": \"Seafarer manning applicant tracking system - UI/UX Design & Frontend Development, 2026.\",\n                \"url\": \"https://uxraw.vercel.app/work/manningflo/\"\n              },\n              {\n                \"@type\": \"ListItem\",\n                \"position\": 9,\n                \"name\": \"Ignite\",\n                \"description\": \"Enterprise idea management - branding and UI design, 2024.\",\n                \"url\": \"https://uxraw.vercel.app/work/ignite/\"\n              },\n              {\n                \"@type\": \"ListItem\",\n                \"position\": 10,\n                \"name\": \"BotXpert\",\n                \"description\": \"No-code AI chatbot builder - UI/UX Design & Frontend Development, 2025.\",\n                \"url\": \"https://uxraw.vercel.app/work/botxpert/\"\n              },\n              {\n                \"@type\": \"ListItem\",\n                \"position\": 11,\n                \"name\": \"AI Scribe\",\n                \"description\": \"Healthcare AI product design, 2025.\",\n                \"url\": \"https://uxraw.vercel.app/work/ai-scribe/\"\n              },\n              {\n                \"@type\": \"ListItem\",\n                \"position\": 12,\n                \"name\": \"Welspun Michigan\",\n                \"description\": \"Enterprise 3D web experience design, 2024.\",\n                \"url\": \"https://uxraw.vercel.app/work/welspun-michigan/\"\n              },\n              {\n                \"@type\": \"ListItem\",\n                \"position\": 13,\n                \"name\": \"Renttro\",\n                \"description\": \"Marketplace web and mobile design, 2025.\",\n                \"url\": \"https://uxraw.vercel.app/work/renttro/\"\n              },\n              {\n                \"@type\": \"ListItem\",\n                \"position\": 14,\n                \"name\": \"Werq Labs v3\",\n                \"description\": \"AI-first company website revamp - UI/UX Design & Frontend Development, 2026.\",\n                \"url\": \"https://uxraw.vercel.app/work/werqlabs-v3/\"\n              },\n              {\n                \"@type\": \"ListItem\",\n                \"position\": 15,\n                \"name\": \"Stellar AMC\",\n                \"description\": \"Wealth advisory website redesign - UI/UX Design & Frontend Development, 2026.\",\n                \"url\": \"https://uxraw.vercel.app/work/stellar-amc/\"\n              },\n              {\n                \"@type\": \"ListItem\",\n                \"position\": 16,\n                \"name\": \"Al-Tayar\",\n                \"description\": \"Rubber and plastics manufacturer website - UI/UX Design & Frontend Development, 2025.\",\n                \"url\": \"https://uxraw.vercel.app/work/al-tayar/\"\n              },\n              {\n                \"@type\": \"ListItem\",\n                \"position\": 17,\n                \"name\": \"Finder\",\n                \"description\": \"Consumer food and offers app - UI/UX Design, 2025.\",\n                \"url\": \"https://uxraw.vercel.app/work/finder/\"\n              },\n              {\n                \"@type\": \"ListItem\",\n                \"position\": 18,\n                \"name\": \"Vaviya Developers\",\n                \"description\": \"Real estate website design, 2024.\",\n                \"url\": \"https://uxraw.vercel.app/work/vaviya-developers/\"\n              },\n              {\n                \"@type\": \"ListItem\",\n                \"position\": 19,\n                \"name\": \"Global Shipping DXB\",\n                \"description\": \"Logistics company website - UI/UX Design & Frontend Development, 2026.\",\n                \"url\": \"https://uxraw.vercel.app/work/global-shipping-dxb/\"\n              },\n              {\n                \"@type\": \"ListItem\",\n                \"position\": 20,\n                \"name\": \"Woodland River\",\n                \"description\": \"Villa showcase website - UI/UX Design & Frontend Development, 2026.\",\n                \"url\": \"https://uxraw.vercel.app/work/woodland-river/\"\n              },\n              {\n                \"@type\": \"ListItem\",\n                \"position\": 21,\n                \"name\": \"Kazroor\",\n                \"description\": \"Logistics company website - UI/UX Design & Frontend Development, 2026.\",\n                \"url\": \"https://uxraw.vercel.app/work/kazroor/\"\n              },\n              {\n                \"@type\": \"ListItem\",\n                \"position\": 22,\n                \"name\": \"Hind Janitorial & Maintenance\",\n                \"description\": \"Service business website - UI/UX Design & Frontend Development, 2026.\",\n                \"url\": \"https://uxraw.vercel.app/work/hind-janitorial/\"\n              }\n            ]\n          }\n        }\n      ]\n    }"
+  ]
+};
+const scriptsPre = "";
+const scriptsPost = "";
+---
+<Base {...meta} mainClass="work-page" active="work" scriptsPre={scriptsPre} scriptsPost={scriptsPost}>
+        
+
+        
+        <Header />
+
+        
+        <section class="work-hero-sec">
+            <div class="work-hero-inner">
+
+                
+                <div class="work-hero-left">
+                    <span class="work-eyebrow hero-anim-item">SELECTED WORKS</span>
+                    <h1 class="hero-heading">
+                        <span class="hero-line"><span class="hero-line-inner">MY</span></span>
+                        <span class="hero-line"><span class="hero-line-inner">WORK</span></span>
+                    </h1>
+                </div>
+
+                
+                <div class="work-hero-right hero-anim-item">
+                    <p>End-to-end design work spanning product design, brand systems, and interactive experiences, each project grounded in research, refined through iteration.</p>
+                    <div class="work-hero-meta">
+                        <div class="work-meta-item">
+                            <span class="work-meta-num">22</span>
+                            <span class="work-meta-label">Projects</span>
+                        </div>
+                        <div class="work-meta-divider"></div>
+                        <div class="work-meta-item">
+                            <span class="work-meta-num">3+</span>
+                            <span class="work-meta-label">Industries</span>
+                        </div>
+                        <div class="work-meta-divider"></div>
+                        <div class="work-meta-item">
+                            <span class="work-meta-num">2023–26</span>
+                            <span class="work-meta-label">Timeline</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="work-hero-rule"></div>
+        </section>
+
+        
+        <div class="work-filter-bar hero-anim-item">
+            <span class="work-filter-label">FILTER BY</span>
+            <div class="work-filters">
+                <button class="work-filter active" data-filter="all">ALL <span>22</span></button>
+                <button class="work-filter" data-filter="ui-ux">UI/UX <span>09</span></button>
+                <button class="work-filter" data-filter="web">WEB <span>12</span></button>
+                <button class="work-filter" data-filter="branding">BRANDING <span>01</span></button>
+            </div>
+        </div>
+
+        
+        <section class="work-grid-sec">
+            <div class="featured-work-lists work-grid">
+                {projects.map((p) => <ProjectCard project={p} href={`/work/${p.slug}/`} category />)}
+            </div>
+        </section>
+
+        
+        <div class="work-cta-strip js-fade-up">
+            <div class="work-cta-left">
+                <span class="work-cta-eyebrow">HAVE A PROJECT IN MIND?</span>
+                <p>Let's build something together that actually makes a difference.</p>
+            </div>
+            <a href="/contact/" class="theme-btn">GET IN TOUCH →</a>
+        </div>
+
+        
+        
+</Base>

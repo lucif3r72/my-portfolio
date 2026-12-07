@@ -1,0 +1,363 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { bySlug } from "../../data/projects.js";
+const meta = {
+  "title": "SIAA - AI-Powered ATS & Candidate Portal Case Study",
+  "description": "SIAA: an AI-integrated applicant tracking system for MSMEs to large corporates, with resume parsing, screening and recommendations.",
+  "ogType": "article",
+  "ogDescription": "How Nadir Shaikh designed SIAA, an AI-integrated applicant tracking system used by companies from MSMEs to huge corporates, with AI resume parsing, screening, and recommendations across the hiring lifecycle.",
+  "ogImage": "/assets/imgs/dark-mode/about.png",
+  "twDescription": "SIAA, an AI-integrated applicant tracking system and candidate portal, designed by Nadir Shaikh for companies from MSMEs to large corporates.",
+  "twImage": "/assets/imgs/dark-mode/about.png",
+  "jsonLd": [
+    "{\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"CreativeWork\",\n          \"@id\": \"https://uxraw.vercel.app/work/siaa/#project\",\n          \"url\": \"https://uxraw.vercel.app/work/siaa/\",\n          \"name\": \"SIAA - AI-Powered ATS & Candidate Portal\",\n          \"description\": \"An AI-integrated applicant tracking system SaaS used by companies from MSMEs to huge corporates, with a candidate-facing portal. AI resume parsing, screening, search, and recommendations built into every stage of hiring.\",\n          \"image\": \"https://uxraw.vercel.app/assets/imgs/dark-mode/about.png\",\n          \"dateCreated\": \"2026\",\n          \"genre\": \"UX/UI Design Case Study\",\n          \"keywords\": \"UX Design, UI Design, AI Product Design, Applicant Tracking System, Recruitment Tech, Design System, Web & Mobile\",\n          \"creator\": {\n            \"@type\": \"Person\",\n            \"@id\": \"https://uxraw.vercel.app/#nadir\",\n            \"name\": \"Nadir Shaikh\",\n            \"url\": \"https://uxraw.vercel.app/\",\n            \"jobTitle\": \"UI/UX & Product Designer\"\n          },\n          \"contributor\": {\n            \"@type\": \"Organization\",\n            \"name\": \"SIAA\",\n            \"description\": \"AI-integrated applicant tracking system SaaS for companies of all sizes.\"\n          },\n          \"isPartOf\": {\n            \"@type\": \"CollectionPage\",\n            \"@id\": \"https://uxraw.vercel.app/work/#collectionpage\",\n            \"url\": \"https://uxraw.vercel.app/work/\",\n            \"name\": \"Work - UI/UX Design Portfolio of Nadir Shaikh\"\n          },\n          \"about\": [\n            \"AI Product Design\",\n            \"Applicant Tracking System\",\n            \"Recruitment Technology\",\n            \"Design System\",\n            \"Candidate Experience\"\n          ]\n        }\n      ]\n    }"
+  ]
+};
+const nextSlugs = ["stellar-amc", "uberheal"];
+const scriptsPre = "";
+const scriptsPost = "<script>\n        (function () {\n            const nav = document.getElementById('wdInpageNav');\n            if (!nav) return;\n            const links = nav.querySelectorAll('.wd-inpage-link');\n            const sectionIds = ['wd-overview', 'wd-research', 'wd-process', 'wd-design', 'wd-results', 'wd-reflection'];\n            const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);\n\n            function onScroll() {\n                const scrollY = window.scrollY + 80;\n                let current = sections[0];\n                sections.forEach(sec => {\n                    if (sec && sec.offsetTop <= scrollY) current = sec;\n                });\n                links.forEach(link => {\n                    link.classList.toggle('is-active', link.getAttribute('href') === '#' + (current && current.id));\n                });\n            }\n\n            window.addEventListener('scroll', onScroll, { passive: true });\n            onScroll();\n        })();\n    </script>";
+---
+<Base {...meta} mainClass="work-detail-page" active="work" scriptsPre={scriptsPre} scriptsPost={scriptsPost}>
+        
+        <Header />
+
+        
+        <section class="wd-hero">
+
+            <div class="wd-hero-grid">
+
+                <div class="wd-hero-left">
+                    <div class="wd-breadcrumb hero-anim-item">
+                        <a href="/work/">WORK</a>
+                        <span>/</span>
+                        <span>SIAA</span>
+                    </div>
+                    <div class="wd-hero-title-wrap">
+                        <h1 class="wd-hero-title">
+                            <span class="hero-line"><span class="hero-line-inner">SIAA</span></span>
+                        </h1>
+                        <p class="wd-hero-subtitle hero-anim-item">AI-Powered ATS & Candidate Portal</p>
+                    </div>
+                </div>
+
+                <div class="wd-hero-right hero-anim-item">
+                    <p class="wd-hero-summary">An AI-integrated applicant tracking system used by companies from
+                        MSMEs to huge corporates, with resume parsing, screening, search, and recommendation AI
+                        built into every stage of hiring, alongside a candidate-facing portal on the same platform.</p>
+                    <div class="wd-hero-tags">
+                        <span class="wd-hero-tag">UI/UX Design</span>
+                        <span class="wd-hero-tag">Design System</span>
+                        <span class="wd-hero-tag">AI Product Design</span>
+                        <span class="wd-hero-tag">Web & Mobile</span>
+                    </div>
+                    <a class="theme-btn wd-hero-cta" href="https://siaa.app/" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
+                </div>
+
+            </div>
+
+            <div class="wd-meta-strip hero-anim-item">
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">CLIENT</span>
+                    <span class="wd-meta-value">SIAA</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">ROLE</span>
+                    <span class="wd-meta-value">UI/UX Designer</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">PLATFORM</span>
+                    <span class="wd-meta-value">Web & Mobile</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">STATUS</span>
+                    <span class="wd-meta-value">In Production</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">YEAR</span>
+                    <span class="wd-meta-value">2026</span>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="wd-hero-rule"></div>
+
+        
+        <div class="wd-cover-wrap">
+            <div class="wd-cover"><div class="logo-cover"><img class="logo-cover-logo" src="/assets/imgs/logos/projects/siaa.svg" alt="SIAA logo" width="1405" height="506"></div></div>
+        </div>
+
+        
+        <nav class="wd-inpage-nav" id="wdInpageNav" aria-label="Case study sections">
+            <div class="wd-inpage-nav-inner">
+                <a class="wd-inpage-link is-active" href="#wd-overview">Overview</a>
+                <a class="wd-inpage-link" href="#wd-research">Research</a>
+                <a class="wd-inpage-link" href="#wd-process">Process</a>
+                <a class="wd-inpage-link" href="#wd-design">Design</a>
+                <a class="wd-inpage-link" href="#wd-results">Results</a>
+                <a class="wd-inpage-link" href="#wd-reflection">Reflection</a>
+            </div>
+        </nav>
+
+        
+        <section class="wd-body" id="wd-overview">
+
+            
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">01 · OVERVIEW</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">The Problem</h2>
+                                <p>Hiring, before SIAA, was a manual process at almost every stage: creating a job
+                                    listing, shortlisting applicants, and screening candidates to judge whether they
+                                    were actually a good fit all relied on HR teams doing the work by hand.</p>
+                                <p>The platform also needed to work for a huge range of company sizes, from MSMEs
+                                    hiring a handful of roles to large corporates running high-volume recruitment,
+                                    without becoming either too simple for one end or too complex for the other.</p>
+
+                                <div class="wd-role-callout">
+                                    <span class="wd-role-callout-label">My Contribution</span>
+                                    <div class="wd-role-callout-items">
+                                        <span class="wd-role-callout-item">UI/UX Design</span>
+                                        <span class="wd-role-callout-item">Design System</span>
+                                        <span class="wd-role-callout-item">AI Product Design</span>
+                                        <span class="wd-role-callout-item">Candidate Portal Design</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">02 · APPROACH</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">How We Solved It</h2>
+                                <p>I designed every part of the product (job creation, candidate management, interviews, and the surrounding workflows) with AI woven into the hiring
+                                    lifecycle rather than bolted on as a separate feature. AI resume parsing, AI
+                                    screening, AI search, and AI recommendations sit inside the existing HR workflow
+                                    instead of asking recruiters to learn a new one.</p>
+                                <p>Rather than building separate experiences for small and large companies, I
+                                    designed one consistent system that scales with the size of the hiring team using it: the same interface works whether five roles are open or five
+                                    hundred.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        
+        <div class="wd-insights-strip js-fade-up" id="wd-research">
+            <div class="wd-insights-header">
+                <span class="wd-insights-eyebrow">Key Research Findings</span>
+            </div>
+            <div class="wd-insights-grid">
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">01</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Manual at Every Stage</h3>
+                        <p class="wd-insight-text">Job creation, shortlisting, and screening were all manual,
+                            meaning HR teams spent time on repetitive work instead of actual hiring decisions.</p>
+                    </div>
+                </div>
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">02</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Screening Was Guesswork at Scale</h3>
+                        <p class="wd-insight-text">Judging whether a candidate was a good fit relied entirely on
+                            manual review, which broke down fast once application volume grew.</p>
+                    </div>
+                </div>
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">03</span>
+                    <div>
+                        <h3 class="wd-insight-heading">One Platform, Very Different Teams</h3>
+                        <p class="wd-insight-text">MSMEs and large corporates needed to use the same system, despite
+                            having very different hiring volume and structure.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <section class="wd-process-strip js-fade-up" id="wd-process">
+            <div class="wd-process-label">UX PROCESS</div>
+            <div class="wd-process-steps">
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">01</span>
+                    <span class="wd-ps-name">Discovery</span>
+                    <span class="wd-ps-detail">Mapping the manual hiring lifecycle, from job creation to screening</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">02</span>
+                    <span class="wd-ps-name">Definition</span>
+                    <span class="wd-ps-detail">AI touchpoints across the workflow, scalable information architecture</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">03</span>
+                    <span class="wd-ps-name">Design</span>
+                    <span class="wd-ps-detail">Design system, job/candidate/interview flows, candidate portal</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">04</span>
+                    <span class="wd-ps-name">Delivery</span>
+                    <span class="wd-ps-detail">Dev handoff, production rollout across web & mobile</span>
+                </div>
+            </div>
+        </section>
+
+                
+        <div class="wd-features js-fade-up" id="wd-design">
+            <div class="wd-features-header">
+                <span class="wd-section-label">KEY DESIGN DECISIONS</span>
+            </div>
+            <div class="wd-features-grid">
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">AI</span>
+                    <h3 class="wd-feature-title">AI Woven Into the Workflow</h3>
+                    <p>Resume parsing, screening, search, and recommendations happen inside the existing hiring
+                        flow, so AI assists the decision instead of creating a separate tool to check.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Scale</span>
+                    <h3 class="wd-feature-title">One Design, Every Company Size</h3>
+                    <p>A single consistent interface scales from MSMEs hiring a few roles to large corporates
+                        running high-volume recruitment, without a separate "enterprise" mode.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Candidates</span>
+                    <h3 class="wd-feature-title">A Dedicated Candidate Portal</h3>
+                    <p>Candidates get their own portal into the same platform, keeping the application and
+                        status-tracking experience as considered as the recruiter side.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Workflow</span>
+                    <h3 class="wd-feature-title">Designed for the Full Hiring Lifecycle</h3>
+                    <p>Jobs, candidates, and interviews were designed as one connected system, not as separate
+                        modules bolted together.</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <section class="wd-body" id="wd-results">
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">03 · RESULTS</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">Outcome</h2>
+                                <p>SIAA is live in production, handling real hiring volume with AI-assisted
+                                    screening at the core. Adoption started slow, as the AI-driven workflow was new to HR teams at first, but it has since become a natural part of how they hire.</p>
+
+                                <div class="wd-outcomes">
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">~30%</span>
+                                        <span class="wd-outcome-label">Reduction in hiring time</span>
+                                    </div>
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">~90%</span>
+                                        <span class="wd-outcome-label">AI screening accuracy</span>
+                                    </div>
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">10K+</span>
+                                        <span class="wd-outcome-label">Candidate records handled</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="wd-body" id="wd-reflection">
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">04 · REFLECTION</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">What I Learned</h2>
+                                <p>SIAA reinforced that AI in a product like this works best when it's invisible
+                                    until it's useful: recruiters don't want to "use AI," they want screening and
+                                    search to just be faster and more accurate.</p>
+                                <p>Designing one system that genuinely works for both a five-person MSME team and a
+                                    large corporate hiring department was a real scaling exercise, and the early
+                                    adoption feedback was a reminder that even a well-designed system needs space for
+                                    people to get comfortable before it becomes part of how they actually work.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <div class="work-detail-text-anim-wrap">
+            <ul>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+            </ul>
+        </div>
+
+        
+        <div class="wd-next-projects">
+            <div class="wd-next-label">
+                <span class="wd-section-label">NEXT PROJECTS</span>
+            </div>
+            <div class="featured-work-lists wd-next-grid">
+                {nextSlugs.map((slug) => <ProjectCard project={bySlug[slug]} href={`/work/${slug}/`} />)}
+            </div>
+        </div>
+
+        
+        
+</Base>

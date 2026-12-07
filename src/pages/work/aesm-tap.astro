@@ -1,0 +1,405 @@
+---
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { bySlug } from "../../data/projects.js";
+const meta = {
+  "title": "AESM TAP - Enterprise Talent Acquisition Portal Case Study",
+  "description": "AESM TAP: a hiring portal for Anglo-Eastern, a shipping group with 80,000+ seafarers. Web and mobile UX, RBAC approvals and digital forms.",
+  "ogType": "article",
+  "ogDescription": "How Nadir Shaikh digitised Anglo-Eastern's full talent pipeline (candidate discovery, approval routing, and conditional digital forms) across web and mobile, for a shipping group managing 80,000+ seafarers globally.",
+  "ogImage": "/assets/imgs/dark-mode/work-2.png",
+  "twDescription": "End-to-end UX design for Anglo-Eastern's talent acquisition portal: maritime candidate search, RBAC approvals, and digital form workflows across web and mobile.",
+  "twImage": "/assets/imgs/dark-mode/work-2.png",
+  "jsonLd": [
+    "{\n      \"@context\": \"https://schema.org\",\n      \"@graph\": [\n        {\n          \"@type\": \"CreativeWork\",\n          \"@id\": \"https://uxraw.vercel.app/work/aesm-tap/#project\",\n          \"url\": \"https://uxraw.vercel.app/work/aesm-tap/\",\n          \"name\": \"AESM TAP - Talent Acquisition Portal\",\n          \"description\": \"End-to-end UX design for Anglo-Eastern's enterprise talent acquisition portal. Digitised 10+ paper forms, unified 3 disconnected platforms, and introduced maritime-specific candidate search with RBAC approval routing across web and mobile.\",\n          \"image\": \"https://uxraw.vercel.app/assets/imgs/dark-mode/work-2.png\",\n          \"dateCreated\": \"2025\",\n          \"genre\": \"UX/UI Design Case Study\",\n          \"keywords\": \"UX Design, UI Design, Enterprise Design, Maritime, Talent Acquisition, RBAC, Design System, Prototyping, Web App, Mobile App\",\n          \"creator\": {\n            \"@type\": \"Person\",\n            \"@id\": \"https://uxraw.vercel.app/#nadir\",\n            \"name\": \"Nadir Shaikh\",\n            \"url\": \"https://uxraw.vercel.app/\",\n            \"jobTitle\": \"UI/UX & Product Designer\"\n          },\n          \"contributor\": {\n            \"@type\": \"Organization\",\n            \"name\": \"Anglo-Eastern\",\n            \"description\": \"Global maritime shipping group managing 80,000+ seafarers worldwide.\"\n          },\n          \"isPartOf\": {\n            \"@type\": \"CollectionPage\",\n            \"@id\": \"https://uxraw.vercel.app/work/#collectionpage\",\n            \"url\": \"https://uxraw.vercel.app/work/\",\n            \"name\": \"Work - UI/UX Design Portfolio of Nadir Shaikh\"\n          },\n          \"about\": [\n            \"Enterprise UX Design\",\n            \"Talent Acquisition Platform\",\n            \"Maritime Industry\",\n            \"Role-Based Access Control\",\n            \"Information Architecture\",\n            \"Digital Transformation\"\n          ]\n        }\n      ]\n    }"
+  ],
+  "extraHeadCss": [
+    "https://unpkg.com/img-comparison-slider@8/dist/styles.css"
+  ]
+};
+const nextSlugs = ["agees", "ai-scribe"];
+const scriptsPre = "";
+const scriptsPost = "<script type=\"module\" src=\"https://unpkg.com/img-comparison-slider@8/dist/index.js\"></script>\n<script>\n        (function () {\n            const nav = document.getElementById('wdInpageNav');\n            if (!nav) return;\n            const links = nav.querySelectorAll('.wd-inpage-link');\n            const sectionIds = ['wd-overview', 'wd-research', 'wd-process', 'wd-design', 'wd-results', 'wd-reflection'];\n            const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);\n\n            function onScroll() {\n                const scrollY = window.scrollY + 80; // offset for sticky nav height\n                let current = sections[0];\n                sections.forEach(sec => {\n                    if (sec && sec.offsetTop <= scrollY) current = sec;\n                });\n                links.forEach(link => {\n                    link.classList.toggle('is-active', link.getAttribute('href') === '#' + (current && current.id));\n                });\n            }\n\n            window.addEventListener('scroll', onScroll, { passive: true });\n            onScroll();\n        })();\n    </script>";
+---
+<Base {...meta} mainClass="work-detail-page" active="work" scriptsPre={scriptsPre} scriptsPost={scriptsPost}>
+        
+        <Header />
+
+        
+        <section class="wd-hero">
+
+            <div class="wd-hero-grid">
+
+                
+                <div class="wd-hero-left">
+                    <div class="wd-breadcrumb hero-anim-item">
+                        <a href="/work/">WORK</a>
+                        <span>/</span>
+                        <span>AESM TAP</span>
+                    </div>
+                    <div class="wd-hero-title-wrap">
+                        <h1 class="wd-hero-title">
+                            <span class="hero-line"><span class="hero-line-inner">AESM TAP</span></span>
+                        </h1>
+                        <p class="wd-hero-subtitle hero-anim-item">Talent Acquisition Portal</p>
+                    </div>
+                </div>
+
+                
+                <div class="wd-hero-right hero-anim-item">
+                    <p class="wd-hero-summary">Digitised Anglo-Eastern's full talent pipeline: candidate discovery,
+                        approval routing, and conditional digital forms, across web and mobile, for a shipping group
+                        managing 80,000+ seafarers globally.</p>
+                    <div class="wd-hero-tags">
+                        <span class="wd-hero-tag">UX Research</span>
+                        <span class="wd-hero-tag">UI Design</span>
+                        <span class="wd-hero-tag">Design System</span>
+                        <span class="wd-hero-tag">Prototyping</span>
+                        <span class="wd-hero-tag">Dev Handoff</span>
+                    </div>
+                    <a class="theme-btn wd-hero-cta" href="https://www.figma.com/design/yIILzF1oWDFzsAO6TCdxsg/AESM-TAP---Reskin?node-id=0-1&amp;t=rlt1Y4DrO23uYOc5-1" target="_blank" rel="noopener noreferrer">View design in Figma ↗</a>
+                </div>
+
+            </div>
+
+            
+            <div class="wd-meta-strip hero-anim-item">
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">CLIENT</span>
+                    <span class="wd-meta-value">Anglo-Eastern</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">ROLE</span>
+                    <span class="wd-meta-value">UI/UX Designer</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">PLATFORM</span>
+                    <span class="wd-meta-value">Web + Mobile</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">STATUS</span>
+                    <span class="wd-meta-value">Internal Platform</span>
+                </div>
+                <div class="wd-meta-divider"></div>
+                <div class="wd-meta-item">
+                    <span class="wd-meta-label">YEAR</span>
+                    <span class="wd-meta-value">2025</span>
+                </div>
+            </div>
+
+        </section>
+
+        
+        <div class="wd-hero-rule"></div>
+
+        
+        <div class="wd-cover-wrap">
+            <div class="wd-cover"><div class="logo-cover"><img class="logo-cover-logo" src="/assets/imgs/logos/projects/anglo-eastern.svg" alt="Anglo-Eastern logo" width="303" height="45"></div></div>
+        </div>
+
+        
+        <nav class="wd-inpage-nav" id="wdInpageNav" aria-label="Case study sections">
+            <div class="wd-inpage-nav-inner">
+                <a class="wd-inpage-link is-active" href="#wd-overview">Overview</a>
+                <a class="wd-inpage-link" href="#wd-research">Research</a>
+                <a class="wd-inpage-link" href="#wd-process">Process</a>
+                <a class="wd-inpage-link" href="#wd-design">Design</a>
+                <a class="wd-inpage-link" href="#wd-results">Results</a>
+                <a class="wd-inpage-link" href="#wd-reflection">Reflection</a>
+            </div>
+        </nav>
+
+        
+        <section class="wd-body" id="wd-overview">
+
+            
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">01 · OVERVIEW</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">The Problem</h2>
+                                <p>Anglo-Eastern's recruitment ran on 10+ paper forms and disconnected systems. HR teams
+                                    had no efficient way to search vast candidate databases, and approval hierarchies
+                                    lived in email threads.</p>
+                                <p>The goal was to digitise the entire workflow: intelligent search, RBAC-based
+                                    approvals, and seamless form completion, without breaking from the established
+                                    design language.</p>
+
+                                
+                                <div class="wd-role-callout">
+                                    <span class="wd-role-callout-label">My Contribution</span>
+                                    <div class="wd-role-callout-items">
+                                        <span class="wd-role-callout-item">End-to-End UX</span>
+                                        <span class="wd-role-callout-item">Information Architecture</span>
+                                        <span class="wd-role-callout-item">Design System</span>
+                                        <span class="wd-role-callout-item">Prototyping</span>
+                                        <span class="wd-role-callout-item">Dev Handoff</span>
+                                        <span class="wd-role-callout-item">Stakeholder Presentations</span>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">02 · APPROACH</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">How We Solved It</h2>
+                                <p>The web platform centres on an advanced search architecture with maritime-specific
+                                    filters for precise candidate discovery. Interfaces adapt dynamically based on RBAC
+                                    permissions, with smart approval routing replacing email chains.</p>
+                                <p>Paper forms became progressive, contextual digital experiences. The mobile app
+                                    integrates an AI conversational interview agent via phone, both platforms sharing
+                                    the same visual language throughout.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        
+        <div class="wd-insights-strip js-fade-up" id="wd-research">
+            <div class="wd-insights-header">
+                <span class="wd-insights-eyebrow">Key Research Findings</span>
+            </div>
+            <div class="wd-insights-grid">
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">01</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Duplicate Data Entry</h3>
+                        <p class="wd-insight-text">HR teams re-entered the same candidate data across three disconnected
+                            platforms. No single source of truth existed for the full hiring record.</p>
+                    </div>
+                </div>
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">02</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Invisible Approvals</h3>
+                        <p class="wd-insight-text">Decisions lived entirely in email threads. No audit trail, no
+                            accountability, and no visibility for the candidate or the approving manager.</p>
+                    </div>
+                </div>
+                <div class="wd-insight-card">
+                    <span class="wd-insight-num">03</span>
+                    <div>
+                        <h3 class="wd-insight-heading">Search That Fails Expertise</h3>
+                        <p class="wd-insight-text">Senior seafarers with 15+ years of niche certifications were filtered
+                            out by keyword search. The system had no concept of maritime rank or vessel hierarchy.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <section class="wd-process-strip js-fade-up" id="wd-process">
+            <div class="wd-process-label">UX PROCESS</div>
+            <div class="wd-process-steps">
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">01</span>
+                    <span class="wd-ps-name">Discovery</span>
+                    <span class="wd-ps-detail">Stakeholder interviews, workflow audit, user journey mapping</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">02</span>
+                    <span class="wd-ps-name">Definition</span>
+                    <span class="wd-ps-detail">Information architecture, RBAC permission matrix, IA map</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">03</span>
+                    <span class="wd-ps-name">Design</span>
+                    <span class="wd-ps-detail">Wireframes, high-fidelity UI, component system, prototypes</span>
+                </div>
+                <div class="wd-ps-arrow">→</div>
+                <div class="wd-process-step">
+                    <span class="wd-ps-num">04</span>
+                    <span class="wd-ps-name">Delivery</span>
+                    <span class="wd-ps-detail">Dev handoff, QA collaboration, iterative post-launch refinement</span>
+                </div>
+            </div>
+        </section>
+
+        
+        <div class="wd-img-wrap js-fade-up">
+            <span class="wd-img-label">BEFORE / AFTER: Candidate Search</span>
+            <div class="wd-img wd-img--slider">
+                <img-comparison-slider>
+                    <img slot="first" src="/assets/imgs/dark-mode/work-2-1-before.webp" alt="Before" width="1600" height="847" loading="lazy" decoding="async">
+                    <img slot="second" src="/assets/imgs/dark-mode/work-2-1-after.webp" alt="After" width="1600" height="847" loading="lazy" decoding="async">
+                </img-comparison-slider>
+            </div>
+        </div>
+
+        
+        <div class="wd-features js-fade-up" id="wd-design">
+            <div class="wd-features-header">
+                <span class="wd-section-label">KEY DESIGN DECISIONS</span>
+            </div>
+            <div class="wd-features-grid">
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Search Architecture</span>
+                    <h3 class="wd-feature-title">Maritime-Specific Filters</h3>
+                    <p>Built filter taxonomies around vessel types, rank hierarchies, and certification matrices,
+                        replacing generic keyword search with structured maritime logic that surfaces the right
+                        candidate every time.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Permissions</span>
+                    <h3 class="wd-feature-title">RBAC-Driven Interface</h3>
+                    <p>Interfaces adapt to the logged-in role: recruiters see candidate pools, managers see approval
+                        queues, admins see the full audit trail. No single user is overwhelmed by what is not theirs to
+                        action.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Mobile · AI</span>
+                    <h3 class="wd-feature-title">Conversational Interview Agent</h3>
+                    <p>A phone-based AI handles initial candidate screening, feeding structured data back into the
+                        platform automatically, eliminating the manual transcription step that previously took hours per
+                        candidate.</p>
+                </div>
+                <div class="wd-feature-item">
+                    <span class="wd-feature-tag">Forms</span>
+                    <h3 class="wd-feature-title">Progressive Digitisation</h3>
+                    <p>Ten paper forms rebuilt as contextual, conditional digital experiences, each showing only what
+                        the current role needs at the current stage, cutting form completion time and reducing input
+                        errors.</p>
+                </div>
+            </div>
+        </div>
+
+        
+        <section class="wd-body" id="wd-results">
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">03 · RESULTS</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">Outcome</h2>
+                                <p>The platform eliminated paper-based delays across the full hiring cycle. Advanced
+                                    maritime search filters now let HR teams navigate large candidate pools in seconds.
+                                    RBAC ensures secure, role-appropriate access while automating approval routing.</p>
+
+                                
+                                <div class="wd-outcomes">
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">10+</span>
+                                        <span class="wd-outcome-label">Paper forms digitised</span>
+                                    </div>
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">3</span>
+                                        <span class="wd-outcome-label">Platforms unified</span>
+                                    </div>
+                                    <div class="wd-outcome-item">
+                                        <span class="wd-outcome-num">Phase 3</span>
+                                        <span class="wd-outcome-label">Currently in progress</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <div class="wd-img-wrap js-fade-up">
+            <span class="wd-img-label">BEFORE / AFTER: Approval Workflow</span>
+            <div class="wd-img wd-img--slider">
+                <img-comparison-slider>
+                    <img slot="first" src="/assets/imgs/dark-mode/work-2-2-before.webp" alt="Before" width="1600" height="1065" loading="lazy" decoding="async">
+                    <img slot="second" src="/assets/imgs/dark-mode/work-2-2-after.webp" alt="After" width="1600" height="1065" loading="lazy" decoding="async">
+                </img-comparison-slider>
+            </div>
+        </div>
+
+        
+        <section class="wd-body" id="wd-reflection">
+            <div class="wd-section js-fade-up">
+                <div class="container-fluid px-0">
+                    <div class="row g-0">
+                        <div class="col-lg-4">
+                            <div class="wd-label-col">
+                                <span class="wd-section-label">04 · REFLECTION</span>
+                            </div>
+                        </div>
+                        <div class="col-lg-8">
+                            <div class="wd-content-col">
+                                <h2 class="wd-section-title">What I Learned</h2>
+                                <p>Enterprise UX at this scale taught me that the most impactful design decisions are
+                                    organisational, not visual. Mapping RBAC permission hierarchies before touching a
+                                    wireframe saved weeks of rework. The approval model had to be fully understood
+                                    before any screen could be designed responsibly.</p>
+                                <p>If I were starting over, I would push harder for a unified onboarding flow between
+                                    the web platform and mobile app. The two currently share a visual language but
+                                    diverge in interaction patterns, a tension worth resolving in Phase 4, and a
+                                    reminder that design system parity is a product strategy problem, not just a
+                                    component problem.</p>
+                                <p class="wd-reflection-note">This project is ongoing. Findings and design decisions
+                                    documented here reflect Phases 1–2.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <div class="work-detail-text-anim-wrap">
+            <ul>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+                <li>MORE WORKS <span>·</span></li>
+            </ul>
+        </div>
+
+        
+        <div class="wd-next-projects">
+            <div class="wd-next-label">
+                <span class="wd-section-label">NEXT PROJECTS</span>
+            </div>
+            <div class="featured-work-lists wd-next-grid">
+                {nextSlugs.map((slug) => <ProjectCard project={bySlug[slug]} href={`/work/${slug}/`} />)}
+            </div>
+        </div>
+
+        
+        
+</Base>
