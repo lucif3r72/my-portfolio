@@ -29,6 +29,7 @@ src/
     work/index.astro    Work page (project grid generated from data/projects.js)
     work/<slug>.astro   one file per case study  ->  /work/<slug>/
 vercel.json             security headers + build settings
+resume-src/             source and build script for the resume (see its README)
 ```
 
 ## Common edits
