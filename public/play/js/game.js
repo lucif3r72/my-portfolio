@@ -382,14 +382,30 @@ function blocked(x, y) {
   const m = map();
   return [[x + 4, y + 10], [x + 11, y + 10], [x + 4, y + 15], [x + 11, y + 15]].some(([px, py]) => {
     const i = Math.floor(px / T), j = Math.floor(py / T);
-    return i < 0 || j < 0 || i >= m.w || j >= m.h || m.solid.has(i + ',' + j) || m.npcs.some(n => { if (!awake(n)) return false; const [nx, ny] = Life.pos(n); return Math.abs(nx - x) < 10 && Math.abs(ny - y) < 7 && Math.hypot(nx - x, ny - y) < Math.hypot(nx - S.x, ny - S.y); });
+    return i < 0 || j < 0 || i >= m.w || j >= m.h || m.solid.has(i + ',' + j) || m.npcs.some(n => { if (!awake(n)) return false; const [nx, ny] = Life.pos(n), touching = (px, py) => Math.abs(nx - px) < 10 && Math.abs(ny - py) < 7; return touching(x, y) && !touching(S.x, S.y); });
   });
 }
 const down = (...k) => k.some(x => keys.has(x));
 // A mount is wider than a person: after a road, shuffle to the nearest spot it fits.
 function makeRoom() {
-  for (let r = 0; r <= 48; r += 4) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]])
-    if (!blocked(S.x + dx * r, S.y + dy * r)) { S.x += dx * r; S.y += dy * r; return; }
+  const m = map(), road = (x, y) => m.exits.some(e => { const i = Math.floor((x + 8) / T), j = Math.floor((y + 12) / T); return i >= e.x && i < e.x + e.w && j >= e.y && j < e.y + e.h; });
+  for (let r = 0; r <= 240; r += 4) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) {
+    const x = S.x + dx * r, y = S.y + dy * r;
+    if (!blocked(x, y) && !onVillager(x, y) && !(r && road(x, y))) { S.x = x; S.y = y; return; }
+  }
+}
+const onVillager = (x, y) => map().npcs.some(n => { if (!awake(n)) return false; const [nx, ny] = Life.pos(n); return Math.abs(nx - x) < 10 && Math.abs(ny - y) < 7; });
+// is any villager standing on this tile? nothing may be parked there
+const villagerOn = (i, j) => map().npcs.some(n => { if (!awake(n)) return false; const [nx, ny] = Life.pos(n); return nx + 13 > i * T && nx + 3 < (i + 1) * T && ny + 16 > j * T && ny + 9 < (j + 1) * T; });
+// can you actually get away from where you stand, or are you boxed in?
+function hasWayOut() {
+  const m = map(), seen = new Set(), queue = [[Math.floor((S.x + 8) / T), Math.floor((S.y + 12) / T)]];
+  while (queue.length && seen.size < 24) {
+    const [x, y] = queue.shift(), key = x + ',' + y;
+    if (seen.has(key) || x < 0 || y < 0 || x >= m.w || y >= m.h || m.solid.has(key) || (seen.size && villagerOn(x, y))) continue;
+    seen.add(key); queue.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
+  }
+  return seen.size >= 24;
 }
 function update(dt) {
   if (busy) return;
@@ -399,6 +415,7 @@ function update(dt) {
   shake = Math.max(0, shake - dt); swing = Math.max(0, swing - dt); hurt = Math.max(0, hurt - dt);
   if (fishing) return updateFishing(dt);
   Seasons.update(dt); World.update(); Life.update(dt); if (busy) return;
+  if (blocked(S.x, S.y)) makeRoom();
   let dx = (down('arrowright', 'd') ? 1 : 0) - (down('arrowleft', 'a') ? 1 : 0), dy = (down('arrowdown', 's') ? 1 : 0) - (down('arrowup', 'w') ? 1 : 0);
   if (dx || dy) {
     S.dir = dx < 0 ? 'left' : dx > 0 ? 'right' : dy < 0 ? 'up' : 'down';

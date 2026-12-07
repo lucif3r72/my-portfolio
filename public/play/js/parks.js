@@ -91,7 +91,7 @@ const Parks = (() => {
     if (!PLANS[season]) return;
     if (season === 'spring') {                      // round off the square pond
       rect(m, 15, 9, 6, 3, 'grass');
-      ovalPond(m, { x: 15, y: 9, w: 6, h: 4 });
+      ovalPond(m, { x: 15, y: 9, w: 6, h: 3 });
     }
     PLANS[season].forEach(item => place(m, season, item));
   }

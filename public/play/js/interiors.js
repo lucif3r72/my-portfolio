@@ -72,7 +72,7 @@ function dressInteriors() {
     [Inside.window, 4, 2, 2],
     [RoomArt.pinboard, 9, 2, 2, 'Pinboard', 'Ticket stubs, paint chips and a note: "watch people before you draw".'],
     [() => Inside.poster('#e8871e'), 6, 2, 1, 'Poster', 'A hand-lettered poster. Your first attempt at hierarchy.'],
-    [RoomArt.nightstand, 4, 3, 1, 'Lamp', 'The bulb that has seen every late night.'],
+    [RoomArt.nightstand, 5, 3, 1, 'Lamp', 'The bulb that has seen every late night.'],
     [Inside.shelf, 9, 3, 1, 'Bookshelf', 'Engineering textbooks, slowly being outnumbered by design books.'],
     [RoomArt.wardrobe, 10, 3, 1, 'Wardrobe', 'Mostly one outfit, in several copies.'],
     [Inside.plant, 1, 7, 1], [Inside.plant, 10, 7, 1],

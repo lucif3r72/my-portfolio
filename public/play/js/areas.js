@@ -216,7 +216,9 @@ const Corners = (() => {
   // Houses and shops around the market and creek, a boardwalk along the whole
   // bank, and more mango trees. Nothing is placed over a road, person or pickup.
   function village() {
-    const spots = [...Object.values(BRIEFS).flatMap(b => b.spots), ...NOTES, ...FIRES, ...LEAVES];
+    // people who only arrive in a later season need their ground kept clear too
+    const later = [...Object.values(CLIENTS), ...Object.values(PERSONAS)].map(p => ['town', p.x, p.y]);
+    const spots = [...Object.values(BRIEFS).flatMap(b => b.spots), ...NOTES, ...FIRES, ...LEAVES, ...later];
     const fits = (key, x, y, w) => {
       const m = MAPS[key];
       if (x < 2 || x + w > m.w - 2 || y < 3 || y > m.h - 3) return false;

@@ -92,12 +92,16 @@ const Ride = (() => {
   }
   function stop() {
     const m = map(), tx = Math.round((S.x - 8) / T), ty = Math.floor((S.y + 12) / T);
-    const free = (x, y) => x >= 0 && y >= 0 && x < m.w && y < m.h && !m.solid.has(x + ',' + y) && !m.exits.some(e => x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h);
+    const free = (x, y) => x >= 0 && y >= 0 && x < m.w && y < m.h && !m.solid.has(x + ',' + y) && !villagerOn(x, y) && !m.exits.some(e => x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h);
     if (!free(tx, ty) || !free(tx + 1, ty)) return toast('No room to park here.');
     const out = [[tx, ty + 1], [tx + 1, ty + 1], [tx, ty - 1], [tx - 1, ty], [tx + 2, ty]].find(([x, y]) => free(x, y));
     if (!out) return toast('No room to step out here.');
+    const was = [S.x, S.y], ride = fare;
     park(tx, ty); on = false; fare = null;
-    S.x = out[0] * T; S.y = out[1] * T - 4; Sound.play('pick'); save();
+    S.x = out[0] * T; S.y = out[1] * T - 4;
+    if (blocked(S.x, S.y) || onVillager(S.x, S.y)) makeRoom();
+    if (blocked(S.x, S.y) || !hasWayOut()) { remove(parked()); on = true; fare = ride; [S.x, S.y] = was; return toast('No room to park here.'); }
+    Sound.play('pick'); save();
   }
   // going home to bed puts the auto back at its stand
   function reset() {

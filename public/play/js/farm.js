@@ -223,11 +223,17 @@ const Horse = (() => {
   }
   function stop() {
     const m = map(), tx = Math.floor((S.x + 8) / T), ty = Math.floor((S.y + 12) / T);
-    const free = (x, y) => x >= 0 && y >= 0 && x < m.w && y < m.h && !m.solid.has(x + ',' + y) && !m.exits.some(e => x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h);
-    // the horse stands beside you, on whichever side has room
-    const spot = [[tx + 1, ty], [tx - 2, ty], [tx - 1, ty - 1], [tx, ty - 1]].find(([x, y]) => free(x, y) && free(x + 1, y));
-    if (!spot) return toast('No room to get down here.');
-    park(...spot); on = false; Sound.play('pick'); save();
+    const free = (x, y) => x >= 0 && y >= 0 && x < m.w && y < m.h && !m.solid.has(x + ',' + y) && !villagerOn(x, y) && !m.exits.some(e => x >= e.x && x < e.x + e.w && y >= e.y && y < e.y + e.h);
+    // the horse stands beside you, on whichever side has room and leaves you a way out
+    const was = [S.x, S.y];
+    for (const [x, y] of [[tx + 1, ty], [tx - 2, ty], [tx - 1, ty - 1], [tx, ty - 1], [tx - 1, ty + 1], [tx, ty + 1]]) {
+      if (!free(x, y) || !free(x + 1, y)) continue;
+      park(x, y); on = false;
+      if (blocked(S.x, S.y) || onVillager(S.x, S.y)) makeRoom();
+      if (!blocked(S.x, S.y) && hasWayOut()) { Sound.play('pick'); return save(); }
+      lift(); on = true; [S.x, S.y] = was;
+    }
+    toast('No room to get down here.');
   }
   function reset() {
     on = false;
