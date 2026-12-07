@@ -205,7 +205,7 @@ function tidyCard(step) {
 function select(i) { S.sel = i; hud(); toast(NAMES[HOT[i]]); }
 function clockHud() {
   const h = Math.floor(S.time / 60) % 24, m = Math.floor(S.time % 60 / 10) * 10;
-  const html = `<b>${SEASONS[S.season].name} ${S.day}</b><br>${(h % 12) || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}<br>₹ ${S.coins}`;
+  const html = `<b>${dayLabel()}</b><br>${(h % 12) || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}<br>₹ ${S.coins}`;
   const key = html + S.energy;
   if (key === shownClock) return;
   shownClock = key;
@@ -283,7 +283,8 @@ function shop() {
   modal(`<h2>Raju Kaka's Stall</h2><p>You have ₹ ${S.coins}. Seeds: ${S.inv.seed} · Chai: ${S.inv.chai}</p>`, [['Idea Seed ₹20', buy('seed', 20), 'choice'], ['Cutting Chai ₹10', buy('chai', 10), 'choice'], ['Done', closeModal]]);
 }
 // ---------- days ----------
-function askSleep() { say(null, ['Call it a day?'], [['Sleep', () => sleep(false)], ['Not yet', null]]); }
+const dayLabel = () => `${SEASONS[S.season].name} - Day ${S.day}`;
+function askSleep() { say(null, ['Call it a day?'], [['Sleep', () => Bedtime.start(false)], ['Not yet', null]]); }
 function sleep(fainted) {
   let grew = 0;
   Object.values(S.plots).forEach(p => { if (p.wet && p.stage !== null && p.stage < 4) { p.stage++; grew++; } p.wet = false; });
@@ -291,7 +292,7 @@ function sleep(fainted) {
   const lost = fainted ? Math.min(S.coins, 30) : 0; S.coins -= lost;
   S.day++; S.time = 360; S.energy = fainted ? 60 : 100; fishing = null;
   enter('room', 3, 5); hud(); save();
-  modal(`<h2>${fainted ? 'You burnt out…' : 'Good night'}</h2><p>${fainted ? `Rest matters. Chai and medicine cost ₹${lost}.` : 'You slept well.'}</p><p>Ideas that grew: ${grew}<br>Deliveries paid: ₹ ${earned}</p>`, [[`Start ${SEASONS[S.season].name} ${S.day}`, closeModal, 'primary']], false);
+  modal(`<h2>${fainted ? 'You burnt out…' : 'Good morning'}</h2><p>${fainted ? `Rest matters. Chai and medicine cost ₹${lost}.` : 'You slept well.'}</p><p>Ideas that grew: ${grew}<br>Deliveries paid: ₹ ${earned}</p>`, [[`Start ${dayLabel()}`, () => { closeModal(); FX.fadeIn(); }, 'primary']], false);
 }
 function useBox() {
   const item = HOT[S.sel] === 'insight' && S.inv.insight ? 'insight' : S.inv.project ? 'project' : S.inv.insight ? 'insight' : null;
@@ -322,11 +323,12 @@ function target() {
 }
 function spend(n) {
   S.energy = Math.max(0, S.energy - n);
-  if (S.energy <= 0) { sleep(true); return false; }
+  if (S.energy <= 0) { Bedtime.start(true); return false; }
   return true;
 }
 function act() {
   if (!running) return;
+  if (Bedtime.active()) return Bedtime.skip();
   if (dlg) return advance();
   if (busy || fishing) return;
   const t = target(); if (t) return t.run();
@@ -411,7 +413,7 @@ function update(dt) {
   if (busy) return;
   checkEnd(); if (busy) return;
   S.time += dt * OPT.pace;
-  if (S.time >= 1440) return sleep(true);
+  if (S.time >= 1440) return Bedtime.start(true);
   shake = Math.max(0, shake - dt); swing = Math.max(0, swing - dt); hurt = Math.max(0, hurt - dt);
   if (fishing) return updateFishing(dt);
   Seasons.update(dt); World.update(); Life.update(dt); if (busy) return;
@@ -583,6 +585,7 @@ function draw() {
   } });
   bugs.forEach(b => list.push({ z: b.y + 15, f: () => cx.drawImage(Art.bug(last / 200 & 1), Math.round(b.x), Math.round(b.y)) }));
   if (running) list.push({ z: S.y + 16, f: () => {
+    if (Bedtime.active()) return;
     if (Ride.active()) return Ride.draw();
     if (Horse.active()) return Horse.draw();
     const x = Math.round(S.x), y = Math.round(S.y);
@@ -591,7 +594,7 @@ function draw() {
     if (swing > 0) { const [dx, dy] = DIRS[S.dir]; cx.drawImage(Art.icon(tool), x + dx * 13, y + dy * 13 - Math.round(swing * 20)); }
   } });
   NOTES.forEach(([name, x, y], i) => { if (name === S.map && !S.notes[i]) list.push({ z: y * T + 8, f: () => cx.drawImage(Art.prop('note'), x * T, y * T - 2 + Math.round(Math.sin(last / 250 + i) * 2)) }); });
-  Seasons.actors(list); World.actors(list); beachSigns(list); quayLife(list); diners(list); garlandPosts(list); Juhu.surf(list); Juhu.actors(list); BeachDay.actors(list); Castle.actors(list); Ride.actors(list); if (S.map === 'home') farmSigns(list); Daily.actors(list); Corners.actors(list); Explore.actors(list); if (running) Life.actors(list);
+  Seasons.actors(list); World.actors(list); beachSigns(list); quayLife(list); diners(list); garlandPosts(list); Juhu.surf(list); Juhu.actors(list); BeachDay.actors(list); Castle.actors(list); Ride.actors(list); if (S.map === 'home') farmSigns(list); Daily.actors(list); Corners.actors(list); Explore.actors(list); Bedtime.actors(list); if (running) Life.actors(list);
   pickups().forEach(p => list.push({ z: p.y * T + 8, f: () => {
     // hidden things only glint when you are close
     if (MODES[p.id] === 'hidden' && Math.hypot(p.x * T - S.x, p.y * T - S.y) > 52) return;
@@ -631,6 +634,7 @@ function draw() {
   deckLights(camX, camY);
   Juhu.sky(camX, camY);
   BeachDay.sky(camX, camY);
+  Bedtime.overlay(camX, camY);
   if (running && !busy && !fishing && OPT.arrow) FX.guide(cx, camX, camY, last);
   if (fishing && fishing.wait <= 0) {
     const f = fishing, x = Math.round(VW / 2 + 40), y = Math.round(VH / 2 - 60);

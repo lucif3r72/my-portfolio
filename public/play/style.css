@@ -324,3 +324,6 @@ html,body,.btn,.swatch,.pick,#act{font-size-adjust:.53;font-weight:400}
 .meter span{position:absolute;top:0;bottom:0}
 .meter .zone{background:#5aa843}
 .meter .needle{width:.45em;margin-left:-.22em;top:-.35em;bottom:-.35em;background:#fff;border:.1em solid #2a1208}
+
+/* the bedtime scene has the screen to itself */
+body.asleep #hud,body.asleep #touch,body.asleep #toast,body.asleep #prompt{visibility:hidden}
