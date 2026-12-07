@@ -18,7 +18,7 @@ const meta = {
 };
 const scriptsPre = "<script src=\"/assets/js/ajaxform.js\"></script>";
 const scriptsPost = "";
-const pageCss = ['/assets/css/hero-lens.css', '/assets/css/expertise.css', '/assets/css/stack.css', '/assets/css/process.css'];
+const pageCss = ['/assets/css/hero-lens.css', '/assets/css/expertise.css', '/assets/css/stack.css', '/assets/css/process.css', '/assets/css/play-band.css'];
 const pageScripts = ['/assets/js/hero-lens.js', '/assets/js/expertise.js', '/assets/js/stack.js', '/assets/js/process.js'];
 ---
 <Base {...meta} mainClass="home-page" active="home" pageCss={pageCss} pageScripts={pageScripts} scriptsPre={scriptsPre} scriptsPost={scriptsPost}>
@@ -600,6 +600,16 @@ const pageScripts = ['/assets/js/hero-lens.js', '/assets/js/expertise.js', '/ass
         </section>
 
         
+        <section class="play-band" aria-labelledby="play-title">
+            <div class="play-band-text">
+                <p class="play-eyebrow">Take a break</p>
+                <h2 id="play-title">PLAY MY STORY</h2>
+                <p>Pixel Valley is a small farming-life game about a designer's journey. Plant ideas, meet the villagers and
+                    unlock real case studies along the way.</p>
+            </div>
+            <a class="theme-btn play-btn" href="/play/">Play the game →</a>
+        </section>
+
         <section class="cta-sec">
             <div class="section-header2">
                 <h2 class="title js-split-reveal">

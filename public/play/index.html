@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#17121f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Pixel Valley: The UX//RAW Story</title>
+<meta name="description" content="A small farming-life game about a designer's journey: a playable portfolio by Nadir Shaikh.">
+<link rel="canonical" href="https://uxraw.vercel.app/play/">
+<link rel="manifest" href="/play/manifest.webmanifest">
+<link rel="icon" href="/play/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+15&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/play/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" aria-label="Pixel Valley game screen"></canvas>
+  <div id="ui">
+    <div id="hud" class="hidden">
+      <div id="tracker" class="panel"></div>
+      <div id="topright">
+        <div id="clock" class="panel"></div>
+        <div id="menu-buttons">
+          <button class="btn" id="btn-pause">Menu</button>
+          <button class="btn" id="btn-journal">Journal</button>
+          <button class="btn" id="btn-map">Map</button>
+          <button class="btn" id="btn-full">Fullscreen</button>
+        </div>
+      </div>
+      <div id="energy" class="panel" title="Energy"><span>E</span><div><i></i></div></div>
+      <div id="hotbar" class="panel"></div>
+    </div>
+    <div id="touch" class="hidden">
+      <div id="stick" aria-label="Move joystick"><i></i></div>
+      <button id="act">USE</button>
+    </div>
+    <div id="toast"></div>
+    <div id="prompt" class="panel hidden"></div>
+    <div id="dialog" class="panel hidden"><div id="talk"><p id="line"></p><div id="choices"></div></div><figure><img id="portrait" alt=""><b id="speaker"></b><small id="rank"></small></figure></div>
+    <div id="modal" class="hidden"><div class="panel" id="modal-box"></div></div>
+  </div>
+</div>
+<script src="/play/js/art.js"></script>
+<script src="/play/js/pixfont.js"></script>
+<script src="/play/js/chars.js"></script>
+<script src="/play/js/sprites.js"></script>
+<script src="/play/js/assets.js"></script>
+<script src="/play/js/pack.js"></script>
+  <script src="/play/js/craftdata.js"></script>
+  <script src="/play/js/craft.js"></script>
+  <script src="/play/js/grass.js"></script>
+  <script src="/play/js/buildings.js"></script>
+  <script src="/play/js/interiors.js"></script>
+<script src="/play/js/audio.js"></script>
+<script src="/play/js/data.js"></script>
+<script src="/play/js/guide.js"></script>
+<script src="/play/js/fx.js"></script>
+<script src="/play/js/game.js"></script>
+<script src="/play/js/quests.js"></script>
+<script src="/play/js/summer.js"></script>
+<script src="/play/js/fall.js"></script>
+<script src="/play/js/winter.js"></script>
+<script src="/play/js/seasons.js"></script>
+<script src="/play/js/world.js"></script>
+<script src="/play/js/life.js"></script>
+<script src="/play/js/beach.js"></script>
+<script src="/play/js/creek.js"></script>
+<script src="/play/js/daytime.js"></script>
+<script src="/play/js/evening.js"></script>
+<script src="/play/js/beachday.js"></script>
+<script src="/play/js/play.js"></script>
+  <script src="/play/js/farm.js"></script>
+  <script src="/play/js/valleymap.js"></script>
+  <script src="/play/js/daily.js"></script>
+  <script src="/play/js/areas.js"></script>
+  <script src="/play/js/shore.js"></script>
+  <script src="/play/js/parks.js"></script>
+  <script src="/play/js/explore.js"></script>
+<script src="/play/js/start.js"></script>
+  <script src="/play/js/ui.js"></script>
+</body>
+</html>

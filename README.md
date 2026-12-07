@@ -18,6 +18,7 @@ public/                 served as-is at the site root
   assets/               CSS, JS, images, logos (same URLs as before: /assets/...)
   resume/               Nadir-Shaikh-Resume.pdf / .docx / .txt
   robots.txt, llms.txt, sitemap.xml, favicon.ico, 404.html
+  play/                 Pixel Valley game, served at /play/ (plain HTML/JS, no build; copy of portfolio-game-og)
 src/
   layouts/Base.astro    <head> (SEO, social cards, JSON-LD, fonts, CSS), preloader, menu, footer, scripts
   components/           Header, PopupMenu, Footer, Preloader, ProjectCard

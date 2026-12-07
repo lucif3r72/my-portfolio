@@ -1,0 +1,9 @@
+{
+  "name": "Pixel Valley: The UX//RAW Story",
+  "short_name": "Pixel Valley",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "background_color": "#17121f",
+  "theme_color": "#17121f",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

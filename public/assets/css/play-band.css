@@ -1,0 +1,42 @@
+/* Home: invitation to the Pixel Valley game at /play/ */
+.play-band {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    width: 100%;
+    padding: clamp(40px, 6vw, 72px) clamp(16px, 2.8vw, 40px);
+    border-bottom: 1.5px solid var(--dark);
+    background: var(--dark);
+    color: var(--bg-default);
+}
+
+.play-band-text {
+    flex: 1 1 320px;
+    max-width: 640px;
+}
+
+.play-band .play-eyebrow {
+    margin: 0 0 10px;
+    font: 700 11px/1.5 var(--font_instrument);
+    letter-spacing: .24em;
+    text-transform: uppercase;
+    color: #EF9DFC;
+}
+
+.play-band h2 {
+    margin: 0 0 14px;
+    font: 400 clamp(44px, 6vw, 84px)/1 var(--font_bebas);
+    color: var(--bg-default);
+}
+
+.play-band p {
+    margin: 0;
+    font: 400 16px/1.7 var(--font_instrument);
+    color: var(--bg-default);
+}
+
+.play-band .play-btn {
+    flex: none;
+}
