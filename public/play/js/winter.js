@@ -116,7 +116,7 @@ function startWinter() {
   Object.assign(S, { season: 'winter', day: 1, time: 360, energy: 100, plots: {}, ended: false, walked: true, thanked: {}, fires: {} });
   S.inv.chai += 1; S.coins = Math.max(S.coins, 200);
   applySeason(); enter('room', 6, 6); hud(); save();
-  say(null, ['Winter. Five products are nearly ready, and real people are waiting for each one.', 'Find the people in the market. Every launch lights a lantern.', 'Old friends have come back for it. The creek has frozen, and the east road climbs to Frost Hill.']);
+  Story.play('winterOpen');
 }
 
 function winterStep(s, done) {

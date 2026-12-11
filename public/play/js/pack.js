@@ -35,11 +35,13 @@ const Pack = (() => {
       '8a9db8': t(L.eyes, .25),
     };
   }
-  function recolour(g, w, h, L) {
+  function recolour(g, w, h, L, bareFrom = 999) {
     const map = palette(L), data = g.getImageData(0, 0, w, h), d = data.data;
+    const bare = { '1a3473': Art.tint(L.skin, -.05), '1f1f38': Art.tint(L.skin, -.15), '0e0e1d': Art.tint(L.skin, -.25) };
     for (let i = 0; i < d.length; i += 4) {
       if (!d[i + 3]) continue;
-      const to = map[((1 << 24) | (d[i] << 16) | (d[i + 1] << 8) | d[i + 2]).toString(16).slice(1)];
+      const key = ((1 << 24) | (d[i] << 16) | (d[i + 1] << 8) | d[i + 2]).toString(16).slice(1);
+      const to = (i >> 2) / w >= bareFrom && L.outfit === 'shorts' && bare[key] || map[key];
       if (to) [d[i], d[i + 1], d[i + 2]] = rgb(to);
     }
     g.putImageData(data, 0, 0);
@@ -81,7 +83,16 @@ const Pack = (() => {
     }
     if (L.style === 'bun') { blob(g, 16, 5 + dy, 3, 2, hair, edge); }
     if (L.style === 'pony') blob(g, side ? 10 : 22, 14 + dy, 2, 4, hair, edge);
-    if (L.style === 'spiky') { put([[4, 13, 13, 17, 17], [5, 12, 14, 16, 18, 20, 20]], edge); put([[5, 13, 13, 17, 17]], hair); }
+    if (L.style === 'spiky') { (side ? [[14, 2], [18, 3]] : [[13, 3], [16, 1], [19, 3]]).forEach(([x, top]) => { for (let y = top; y <= 4; y++) put([[y, x - ((y - top) >> 1), x + ((y - top) >> 1)]], hair); }); put([[5, 12, 20]], hair); }
+    if (L.style === 'curly') { [[12, 5], [16, 4], [20, 5], [10, 9], [22, 9]].forEach(([x, y]) => { if (!(side && x === 22) && !(side && x === 20)) blob(g, x, y + dy, 2, 2, hair, edge); }); put([[4, 16, 16], [4, 12, 12]], Art.tint(hair, .3)); }
+    if (L.style === 'afro') { behind(g, () => blob(g, 16, 8 + dy, 8, 7, hair, edge)); blob(g, 16, 4 + dy, 6, 2, hair, edge); }
+    if (L.style === 'quiff') { put(side ? [[3, 16, 21], [4, 14, 21], [5, 13, 20]] : [[3, 14, 20], [4, 12, 21], [5, 12, 20]], hair); put([[3, 16, 18]], Art.tint(hair, .3)); }
+    if (L.style === 'twin') [side ? [9] : [8, 24]][0].forEach(x => { blob(g, x, 15 + dy, 2, 5, hair, edge); });
+    if (L.style === 'braid') {
+      const bx = back ? [15, 16, 17] : side ? [9, 10] : [11, 12];
+      for (let y = 12; y <= 22; y++) put([[y, bx[0], bx[bx.length - 1]]], y % 3 === 0 ? Art.tint(hair, .25) : hair);
+      put([[23, bx[0], bx[bx.length - 1]]], '#d9483b');
+    }
 
     if (!back) {
       if (L.beard === 'full') put(side ? [[15, 15, 19], [16, 16, 18]] : [[14, 13, 13, 19, 19], [15, 14, 18], [16, 15, 17]], hair);
@@ -108,6 +119,23 @@ const Pack = (() => {
     if (L.outfit === 'apron' && !back) put([[18, 15, 17], [19, 14, 18], [20, 14, 18], [21, 14, 18], [22, 15, 17]], '#f4efe2');
     if (L.outfit === 'scarf') put(back ? [[17, 13, 19]] : side ? [[17, 14, 18], [18, 17, 18], [19, 18, 18]] : [[17, 13, 19], [18, 17, 18], [19, 18, 19], [20, 18, 19]], '#ffcf4a');
     if (L.outfit === 'hoodie') put([[16, 13, 13, 19, 19], [17, 13, 14, 18, 19]], Art.tint(L.shirt, -.3));
+    const sh = L.shirt, dk = Art.tint(sh, -.3), lt = Art.tint(sh, .25);
+    if (L.outfit === 'kurta') {
+      put([[22, 13, 19], [23, 13, 19], [24, 13, 19]], sh); put([[25, 13, 19]], dk);
+      if (!back) { put([[16, 15, 17]], '#f4efe2'); put([[17, 16, 16], [18, 16, 16], [19, 16, 16], [20, 16, 16], [21, 16, 16]], dk); }
+    }
+    if (L.outfit === 'jacket') {
+      if (!back) { put([[17, 13, 14, 18, 19], [18, 13, 14, 18, 19], [19, 13, 14, 18, 19], [20, 13, 14, 18, 19], [21, 13, 14, 18, 19], [22, 13, 14, 18, 19]], dk); put([[17, 15, 17], [18, 15, 17], [19, 15, 17], [20, 15, 17], [21, 15, 17], [22, 15, 17]], '#f1ead8'); }
+      put([[16, 13, 19]], dk);
+    }
+    if (L.outfit === 'blazer') {
+      put([[16, 13, 19]], dk);
+      if (!back) { put([[17, 15, 17], [18, 16, 16]], '#f6f3ea'); put([[19, 16, 16], [20, 16, 16], [21, 16, 16]], '#c43a3a'); put([[17, 14, 14, 18, 18], [18, 14, 15, 17, 18], [19, 14, 15, 17, 18]], dk); }
+    }
+    if (L.outfit === 'sweater') { put([[16, 13, 19]], lt); put([[19, 13, 19]], lt); put([[22, 13, 19]], dk); if (!back) put([[17, 14, 14, 18, 18]], lt); }
+    if (L.outfit === 'shorts') {
+      put([[16, 13, 19]], lt); put([[17, 13, 13, 19, 19]], lt);
+    }
   }
 
   // 32x32 frames: rows are down, up, right. Left is the mirror image of right.
@@ -135,7 +163,7 @@ const Pack = (() => {
       g.drawImage(img[moving ? 'walk' : 'idle'], n * 32, row * 32, 32, 32, 0, 0, 32, 32);
       const alpha = g.getImageData(0, 0, 32, 32).data;
       let top = 0; while (top < 31 && ![...Array(32).keys()].some(x => alpha[(top * 32 + x) * 4 + 3] === 255)) top++;
-      recolour(g, 32, 32, L);
+      recolour(g, 32, 32, L, top + 18);
       dress(g, L, row === 2 ? 'right' : dir, top);
       standOut(g);
       let out = c;
@@ -170,9 +198,17 @@ const Pack = (() => {
       }
       if (L.style === 'bun') { behind(g, () => blob(g, 32, 12, 9, 8, hair, edge)); put([[8, 28, 33], [9, 27, 29]], light); }
       if (L.style === 'pony') behind(g, () => blob(g, 50, 40, 7, 15, hair, edge));
-      if (L.style === 'spiky') behind(g, () => [[18, 14], [26, 7], [35, 8], [44, 13]].forEach(([x, y]) => {
-        for (let i = 0; i < 9; i++) { put([[y + i, x - (i >> 1), x + (i >> 1)]], hair); put([[y + i, x - (i >> 1) - 1, x - (i >> 1) - 1, x + (i >> 1) + 1, x + (i >> 1) + 1]], edge); }
-      }));
+      if (L.style === 'spiky') {
+        [[21, 9], [27, 5], [32, 2], [37, 5], [43, 9]].forEach(([x, top]) => { for (let y = top; y <= 14; y++) { const half = Math.round((y - top) * 4 / (14 - top + 1)); put([[y, x - half - 1, x - half - 1, x + half + 1, x + half + 1]], edge); put([[y, x - half, x + half]], hair); } });
+      }
+      if (L.style === 'curly') {
+        behind(g, () => [[17, 19], [23, 12], [32, 9], [41, 12], [47, 19], [14, 30], [50, 30]].forEach(([x, y]) => blob(g, x, y, 6, 6, hair, edge)));
+        [[24, 13], [32, 10], [40, 13]].forEach(([x, y]) => blob(g, x, y, 5, 4, hair, edge)); put([[10, 29, 31], [13, 21, 22], [13, 41, 42]], light);
+      }
+      if (L.style === 'afro') { behind(g, () => blob(g, 32, 26, 23, 20, hair, edge)); blob(g, 32, 10, 15, 6, hair, edge); put([[8, 24, 28], [9, 22, 24]], light); }
+      if (L.style === 'quiff') { blob(g, 36, 9, 12, 5, hair, edge); blob(g, 26, 12, 9, 4, hair, edge); put([[6, 33, 40]], light); }
+      if (L.style === 'braid') behind(g, () => { for (let y = 34; y <= 60; y++) { put([[y, 45, 51]], y % 6 < 3 ? hair : light); put([[y, 44, 44, 52, 52]], edge); } put([[61, 44, 52]], '#d9483b'); });
+      if (L.style === 'twin') behind(g, () => { [10, 54].forEach(x => { blob(g, x, 44, 6, 14, hair, edge); put([[30, x - 5, x + 5]], '#d9483b'); }); });
 
       // softer features: lashes, lips and a touch of blush
       if (L.gender === 'female') {
@@ -223,6 +259,12 @@ const Pack = (() => {
       if (L.outfit === 'apron') put([[54, 27, 35], ...[55, 56, 57, 58, 59, 60, 61, 62, 63].map(y => [y, 25, 37])], '#f4efe2');
       if (L.outfit === 'scarf') { put([[47, 25, 36], [48, 24, 37], [49, 25, 36]], '#ffcf4a'); for (let y = 50; y < 64; y++) put([[y, 34 + ((y - 50) >> 2), 38 + ((y - 50) >> 2)]], '#ffcf4a'); }
       if (L.outfit === 'hoodie') put([[47, 22, 25, 36, 39], [48, 21, 26, 35, 40], [49, 21, 27, 34, 40], [50, 22, 26, 35, 39]], Art.tint(L.shirt, -.3));
+      // collars and fronts that tell the outfits apart
+      const sh = L.shirt, dk = Art.tint(sh, -.3), lt = Art.tint(sh, .25);
+      if (L.outfit === 'kurta') { put([[48, 25, 38], [49, 26, 37]], '#f4efe2'); for (let y = 50; y < 64; y++) put([[y, 31, 32]], dk); }
+      if (L.outfit === 'jacket') { for (let y = 48; y < 64; y++) { put([[y, 20, 24, 40, 44]], dk); put([[y, 27, 37]], '#f1ead8'); } }
+      if (L.outfit === 'blazer') { for (let y = 48; y < 64; y++) { const w = 6 - Math.min(5, (y - 48) >> 1); put([[y, 20, 25, 39, 44]], dk); put([[y, 32 - w, 32 + w]], '#f6f3ea'); } for (let y = 52; y < 64; y++) put([[y, 31, 33]], '#c43a3a'); }
+      if (L.outfit === 'sweater') { put([[47, 24, 39], [48, 23, 40], [49, 24, 39]], lt); for (let x = 24; x < 40; x += 3) put([[48, x, x]], dk); put([[56, 18, 46]], lt); put([[60, 16, 48]], dk); }
       return c.toDataURL();
     });
   }

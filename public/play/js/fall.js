@@ -165,7 +165,7 @@ function startFall() {
   Object.assign(S, { season: 'fall', day: 1, time: 360, energy: 100, plots: {}, ended: false, walked: true, bundles: {}, fallBugs: 0, swept: {} });
   S.inv.seed += 6; S.coins = Math.max(S.coins, 200);
   applySeason(); enter('room', 6, 6); hud(); save();
-  say(null, ['Fall, 2023. The studio in the market finally has its lights on: Werq Labs.', 'This time you are not working alone. Walk in through the studio door.', 'Meera is back, and the east road now leads into Banyan Grove.']);
+  Story.play('fallOpen');
 }
 
 // What the guide card says in Fall. Returns null to fall back to the farming steps.

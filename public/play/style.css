@@ -327,3 +327,50 @@ html,body,.btn,.swatch,.pick,#act{font-size-adjust:.53;font-weight:400}
 
 /* the bedtime scene has the screen to itself */
 body.asleep #hud,body.asleep #touch,body.asleep #toast,body.asleep #prompt{visibility:hidden}
+
+/* cutscenes: bars, caption box, title cards */
+#cine{position:fixed;inset:0;z-index:30;cursor:pointer;font-family:'Jersey 15',monospace}
+#cine[hidden]{display:none}
+.cine-bar{position:absolute;left:0;right:0;height:0;background:#0a0610;transition:height .9s ease;z-index:2}
+.cine-bar.top{top:0}.cine-bar.bottom{bottom:0}
+body.letterbox .cine-bar{height:11vh}
+.cine-skip{position:absolute;top:1vh;right:1vw;z-index:5;font-size:1em;opacity:.8}
+.cine-box{position:absolute;left:50%;bottom:12.5vh;width:min(46em,94vw);transform:translate(-50%,2em);opacity:0;transition:opacity .25s,transform .25s;z-index:4;display:flex;gap:.8em;align-items:flex-start;padding:.9em 1.1em;border:14px solid transparent;border-image:var(--cine-frame) 8 fill/14px;image-rendering:pixelated;color:var(--ink);min-height:6.2em;font-size:1.25em}
+.cine-box.shown{opacity:1;transform:translate(-50%,0)}
+.cine-box:not(.talk){background:none;font-style:italic;text-align:center;justify-content:center}
+.cine-face{width:5.2em;height:5.2em;image-rendering:pixelated;background:#ffeec4;border:.15em solid var(--wood-d);flex:none}
+.cine-text{flex:1;position:relative;min-height:3.6em}
+.cine-text b{display:block;color:#7a2f12;margin-bottom:.15em}
+.cine-text p{margin:0;line-height:1.25}
+.cine-text i{position:absolute;right:0;bottom:-.2em;animation:cine-hint .7s steps(2) infinite}
+@keyframes cine-hint{to{transform:translateX(.25em)}}
+.cine-card{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4em;text-align:center;opacity:0;transition:opacity .5s;pointer-events:none;background:#0a0610}
+.cine-card.shown{opacity:1}
+.cine-card b{font-size:clamp(3em,11vw,6.5em);font-weight:400;color:#ffd98a;text-shadow:.06em .06em 0 #7a2f12,.12em .12em 0 #2a1208;line-height:1}
+.cine-card span{font-size:clamp(1.2em,3.4vw,2em);color:#fff}
+.cine-fade{position:absolute;inset:0;background:#0a0610;opacity:1;pointer-events:none;z-index:3}
+body.cinema #hud,body.cinema #touch,body.cinema #toast,body.cinema #prompt{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.cine-bar,.cine-box{transition:none}}
+
+#cine{--cine-frame:url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAoCAYAAAC4h3lxAAAA7ElEQVR42u3ZsWqDUBjF8b+iXZqA2KUUROjoFPIAziHFR/DpfIS8QZ+gU8dACJQsCXdIlgQ0g1XQtnT9hHO2y/2G87vj/TyAPE0aJpj33d4L8jRpltkcgPgp5GFWmy59PfucjrfvU9IEAM7VRFF7EROaBnTlnWsfOhgPvK1XpgFVtRmcB4CyLAB4XmQmyx8+PinLYoDwx0NWy//VzWfiEUAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBCA9gvban7r5uVp0ry+PAIQRX6/I7Caqtr025nt12W44HCu/rEBsZaufJfgvwHr8WDaa9Y7/qxB4s/u5vEAAAAASUVORK5CYII=")}
+
+.cine-skip{font-size:1.15em;padding:.45em .9em;opacity:1;box-shadow:0 .2em 0 #0008}
+.cine-card{z-index:4}.cine-box{z-index:6}.cine-skip{z-index:7}
+
+/* the laptop screen shown in a scene: a plain page, then a designed one */
+.cine-screen{position:absolute;left:50%;top:15vh;transform:translateX(-50%);width:min(19em,70vw);height:12em;z-index:5;padding:.6em;background:#f4f4f6;border:.35em solid #2b2b38;border-radius:.3em;box-shadow:0 .5em 0 #0008;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1.4em 4em 1fr;gap:.45em;font-size:1em;transition:background .6s}
+.cine-screen[hidden]{display:none}
+.cine-screen b{grid-column:1/3;font-weight:400;font-size:.8em;color:#4a4a58;white-space:nowrap;overflow:hidden}
+.cine-screen i,.cine-screen u,.cine-screen s{display:block;background:#c8c8d0;transition:all .6s}
+.cine-screen u{grid-column:1/2}
+.cine-screen s{grid-column:2/3}
+.cine-screen i:nth-of-type(1){grid-column:1/3}
+.cine-screen.plain{background:#e8e8ec;font-family:Georgia,serif}
+.cine-screen.plain i,.cine-screen.plain u,.cine-screen.plain s{border-radius:0}
+.cine-screen.design{background:#fff6e4}
+.cine-screen.design b{color:#7a2f12}
+.cine-screen.design i:nth-of-type(1){background:linear-gradient(90deg,#7b61ff,#ff7aa8);border-radius:.6em}
+.cine-screen.design i:nth-of-type(2){grid-column:1/2;background:#ffd23f;border-radius:.6em}
+.cine-screen.design i:nth-of-type(3){grid-column:2/3;background:#4ab8e8;border-radius:.6em}
+.cine-screen.design u{background:#5aa843;border-radius:2em;grid-column:1/3;height:1.6em;align-self:end}
+.cine-screen.design s{display:none}

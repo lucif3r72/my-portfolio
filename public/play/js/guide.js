@@ -95,6 +95,6 @@ const Guide = {
       if (dry || needSeeds || !plots.some(p => p.stage !== null)) return plant() || buySeeds();
       return s('Sleep so your ideas grow', `Go to your bed and ${USE}. Water again each morning. Four watered nights ripens an idea.`, ['room', 3, 4]);
     }
-    return s('Explore freely', 'Take quests from villagers with a purple <b>?</b>, find the hidden design notes and make friends.');
+    return s('Explore freely', 'Take quests from villagers with a purple speech bubble, find the hidden design notes and make friends.');
   },
 };

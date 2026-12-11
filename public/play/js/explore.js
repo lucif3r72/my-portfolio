@@ -111,26 +111,7 @@ const Explore = (() => {
   function play() {
     const g = GAMES[S.season], e = (today(), S.explore);
     if (e.played) return say(null, ['One go a day. The stall keeper is firm about it.']);
-    let shot = 0, hits = 0, at = 0, dir = 1;
-    const zone = () => 40 + roll(800 + shot) * 18 - 9, width = () => 24 - shot * 5;
-    const box = modal(`<h2 class="center">${g.name}</h2><p class="center">${g.line}<br>Press <b>${g.verb}</b> when the marker is in the green. Three tries.</p><div class="meter"><span class="zone"></span><span class="needle"></span></div><p class="center" id="g-score">Try 1 of 3</p>`,
-      [['Leave', () => stop()], [g.verb, () => fire(), 'primary']], false);
-    const needle = box.querySelector('.needle'), green = box.querySelector('.zone');
-    const place = () => { green.style.left = zone() - width() / 2 + '%'; green.style.width = width() + '%'; };
-    place();
-    const timer = setInterval(() => {
-      if (!needle.isConnected) return clearInterval(timer);
-      at += dir * (1.5 + shot * .45); if (at >= 100 || at <= 0) { dir = -dir; at = Math.max(0, Math.min(100, at)); }
-      needle.style.left = at + '%';
-    }, 24);
-    const stop = () => { clearInterval(timer); closeModal(); };
-    const fire = () => {
-      const hit = Math.abs(at - zone()) <= width() / 2;
-      hits += hit; shot++; Sound.play(hit ? 'pick' : 'bad');
-      if (shot < 3) { box.querySelector('#g-score').textContent = `${hit ? 'Hit!' : 'Missed.'} Try ${shot + 1} of 3 · ${hits} so far`; return place(); }
-      stop(); e.played = true;
-      reward(10 + hits * 30, `${hits} of 3. ${g.lesson}`);
-    };
+    Arcade.play(g, S.season, score => { e.played = true; reward(10 + Math.min(110, Math.round(score * .9)), `${score} points. ${g.lesson}`); });
   }
   const gameArt = () => sprite('x-game-' + S.season, 34, 34, g => {
     const c = { spring: '#ff7aa8', summer: '#3f9ae0', fall: '#e8791e', winter: '#7b9ae0' }[S.season];

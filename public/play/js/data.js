@@ -49,7 +49,7 @@ const pairs = (...v) => v.map(x => Array.isArray(x) ? x : [x, x]);
 const LOOKS = {
   skin: pairs(['#f0c7a0', 'Fair'], ['#e8b48a', 'Light'], ['#d99a6c', 'Wheat'], ['#b97a50', 'Tan'], ['#8d5a3b', 'Brown'], ['#6a4029', 'Deep']),
   eyes: pairs(['#2a1a24', 'Black'], ['#6b3f1d', 'Brown'], ['#2f78c4', 'Blue'], ['#3f8a4e', 'Green'], ['#7b61ff', 'Violet']),
-  style: pairs(['short', 'Tousled'], ['spiky', 'Spiky'], ['bob', 'Bob'], ['long', 'Long'], ['bun', 'Bun'], ['pony', 'Ponytail']),
+  style: pairs(['short', 'Tousled'], ['spiky', 'Spiky'], ['curly', 'Curly'], ['afro', 'Afro'], ['quiff', 'Quiff'], ['bob', 'Bob'], ['long', 'Long'], ['bun', 'Bun'], ['pony', 'Ponytail'], ['braid', 'Braid'], ['twin', 'Pigtails']),
   hair: pairs(['#17121f', 'Black'], ['#3a2318', 'Dark brown'], ['#7a3d1d', 'Auburn'], ['#c98a3a', 'Blonde'], ['#8a8a92', 'Silver'], ['#2f6fb0', 'Blue'], ['#a03a8c', 'Plum']),
   beard: pairs(['none', 'None'], ['stubble', 'Stubble'], ['mustache', 'Mustache'], ['goatee', 'Goatee'], ['full', 'Full']),
   top: pairs(['tee', 'T-shirt'], ['shirt', 'Shirt'], ['hoodie', 'Hoodie'], ['kurta', 'Kurta']),
@@ -61,13 +61,13 @@ const LOOKS = {
   bag: pairs(['none', 'None'], ['#a8683a', 'Tan'], ['#35566b', 'Teal'], ['#b3392f', 'Red']),
 };
 
-LOOKS.outfit = pairs(['overalls', 'Overalls'], ['hoodie', 'Hoodie'], ['skirt', 'Skirt'], ['scarf', 'Scarf']);
+LOOKS.outfit = pairs(['overalls', 'Overalls'], ['hoodie', 'Hoodie'], ['skirt', 'Skirt'], ['scarf', 'Scarf'], ['kurta', 'Kurta'], ['jacket', 'Jacket'], ['blazer', 'Blazer'], ['sweater', 'Sweater'], ['shorts', 'Tee and shorts']);
 
 // Which choices suit each gender, and where a new character of that gender starts.
 const GENDERS = {
-  male: { allow: { style: ['short', 'spiky'], beard: ['none', 'stubble', 'mustache', 'goatee', 'full'], outfit: ['overalls', 'hoodie'] },
+  male: { allow: { style: ['short', 'spiky', 'curly', 'afro', 'quiff'], beard: ['none', 'stubble', 'mustache', 'goatee', 'full'], outfit: ['overalls', 'hoodie', 'kurta', 'jacket', 'blazer', 'sweater', 'shorts'] },
     start: { style: 'short', beard: 'full', outfit: 'overalls' } },
-  female: { allow: { style: ['long', 'bob', 'bun', 'pony', 'short'], beard: ['none'], outfit: ['skirt', 'overalls', 'scarf', 'hoodie'] },
+  female: { allow: { style: ['long', 'bob', 'bun', 'pony', 'braid', 'twin', 'curly', 'afro', 'short'], beard: ['none'], outfit: ['skirt', 'overalls', 'scarf', 'hoodie', 'kurta', 'jacket', 'blazer', 'sweater', 'shorts'] },
     start: { style: 'long', beard: 'none', outfit: 'skirt' } },
 };
 const choicesFor = (key, gender) => LOOKS[key].filter(([value]) => !GENDERS[gender].allow[key] || GENDERS[gender].allow[key].includes(value));

@@ -95,8 +95,10 @@ const AREA = { college: 'where it started', studio: 'lead the team', home: 'grow
 function enter(name, tx, ty) {
   if (name === 'room') { Ride.reset(); Horse.reset(); }
   if (name === 'studio') setTimeout(() => progress('f_join'), 0);
+  S.told = S.told || {};
+  if (name === 'studio' && S.season === 'fall' && !S.told.studio) { S.told.studio = true; setTimeout(() => Story.play('studioWelcome'), 700); }
   S.map = name; S.x = tx * T; S.y = ty * T; bugs = [];
-  if (name === 'cave') bugs = [[4, 4], [19, 4], [9, 6], [15, 9], [4, 12], [20, 12]].map(([x, y]) => ({ x: x * T, y: y * T, hp: 2, vx: 0, vy: 0, wait: 0 }));
+  if (name === 'cave') bugs = Bugs.spawn();
   FX.fadeIn(); toast(MAPS[name].name + (AREA[name] ? ' · ' + AREA[name] : '')); save();
 }
 
@@ -165,7 +167,7 @@ addEventListener('resize', () => requestAnimationFrame(fitModal));
 function closeModal() { $('modal').classList.add('hidden'); busy = false; }
 
 const HOT = ['pen', 'bottle', 'rod', 'swatter', 'seed', 'chai', 'insight', 'project'];
-const NAMES = { pen: 'Pen Tool (prepare soil)', bottle: 'Water Bottle', rod: 'Insight Rod', swatter: 'Debugger', seed: 'Idea Seed', chai: 'Cutting Chai (drink or gift)', insight: 'User Insight (eat for energy or sell)', project: 'Shipped Project' };
+const NAMES = { goods: 'Farm goods (sell)', pen: 'Pen Tool (prepare soil)', bottle: 'Water Bottle', rod: 'Insight Rod', swatter: 'Debugger', seed: 'Idea Seed', chai: 'Cutting Chai (drink or gift)', insight: 'User Insight (eat for energy or sell)', project: 'Shipped Project' };
 function hud() {
   const bar = $('hotbar'); bar.innerHTML = '';
   HOT.forEach((n, i) => {
@@ -202,7 +204,7 @@ function tidyCard(step) {
     || m.objs.some(o => o.fw >= 3 && under(o.x * T, (o.y - 2) * T, o.fw * T, 3 * T));
   card.classList.toggle('see-through', hiding);
 }
-function select(i) { S.sel = i; hud(); toast(NAMES[HOT[i]]); }
+function select(i) { if (i === S.sel && HOT[i] === 'seed') return Crops.cycle(); S.sel = i; hud(); toast(NAMES[HOT[i]] + (HOT[i] === 'seed' ? ' - press again to switch seed type' : '')); }
 function clockHud() {
   const h = Math.floor(S.time / 60) % 24, m = Math.floor(S.time % 60 / 10) * 10;
   const html = `<b>${dayLabel()}</b><br>${(h % 12) || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}<br>₹ ${S.coins}`;
@@ -226,12 +228,15 @@ function progress(id, n = 1) {
 function checkEnd() {
   if (S.ended || busy || !QUESTS.every(q => (S.q[q.id] || 0) >= q.goal)) return;
   S.ended = true; save(); Sound.play('win');
+  Story.play({ spring: 'springEnd', summer: 'summerEnd', fall: 'fallEnd', winter: 'ending' }[S.season], chapterEnd);
+}
+function chapterEnd() {
   const links = [['Visit UX//RAW', () => window.open(SITE, '_blank', 'noopener')], ['Say hello', mail], ['Keep playing', closeModal]];
-  if (S.season === 'winter') return modal(`<h1>Thank you for playing</h1><p class="center">Four seasons: engineer, freelancer, team lead, and five launches.</p><p class="center">That is the story so far. The next chapter could be one with you.</p><p class="note center">UX//RAW · Nadir Shaikh, UI/UX and product designer, Mumbai</p>`, links);
-  if (S.season === 'fall') return modal(`<h1>Fall Complete</h1><p>The studio is alive again. Your three designers can run a critique, shape navigation and finish a component, and engineering knows exactly what to build.</p><p><b>Next: Winter, the big launches.</b></p>`, [...links, ['Start Winter', startWinter, 'primary']]);
-  if (S.season === 'spring') return modal(`<h1>Spring Complete</h1><p>You came in as an engineering student. You leave knowing how to listen, grow an idea and ship it.</p><p><b>Next: Summer, the freelance days.</b></p>`,
+  if (S.season === 'winter') return modal(`<h1>Thank you for playing</h1><p class="center">Four seasons: engineer, freelancer, team lead, and five launches.</p><p class="center"><b>UX is a journey, not a destination.</b> There is always something new to learn and put to use.</p><p class="note center">UX//RAW · Nadir Shaikh, UI/UX and product designer, Mumbai</p>`, links);
+  if (S.season === 'fall') return modal(`<h1>Fall Complete</h1><p>The studio is alive again. Your three designers can run a critique, shape navigation and finish a component, and you have seen how real industry projects are made.</p><p><b>Next: Winter, 2025: the big launches.</b></p>`, [...links, ['Start Winter', startWinter, 'primary']]);
+  if (S.season === 'spring') return modal(`<h1>Spring Complete</h1><p>Four years of engineering taught you to build. You leave knowing how to listen, grow an idea and ship it.</p><p><b>Next: Summer, the freelance days.</b></p>`,
     [...links, ['Start Summer', startSummer, 'primary']]);
-  modal(`<h1>Summer Complete</h1><p>Three clients, a stack of revisions and your first projects delivered on your own. You can run a job from first call to handoff.</p><p><b>Next: Fall, joining Werq Labs.</b></p>`, [...links, ['Start Fall', startFall, 'primary']]);
+  modal(`<h1>Summer Complete</h1><p>Three clients, a stack of revisions and your first projects delivered on your own. Then covid shut the work off, and you kept learning.</p><p><b>Next: Fall, 2023: joining Werq Labs.</b></p>`, [...links, ['Start Fall', startFall, 'primary']]);
 }
 
 function journal(tab = 'Quests') {
@@ -239,6 +244,8 @@ function journal(tab = 'Quests') {
   const pages = {
     Quests: () => `<p><b>Next:</b> ${Guide.step().title}</p><div class="journal">${QUESTS.map(q => `<div class="${done(q) ? 'done' : ''}">${q.text} (${S.q[q.id] || 0}/${q.goal})</div>`).join('')}</div><p>Hidden design notes: ${Object.keys(S.notes).length}/${NOTES.length}<br>${World.journalLine()}</p>`,
     'Side quests': () => `<div class="journal">${Object.entries(SIDE).filter(([k]) => !BRIEFS[k].season || BRIEFS[k].season === S.season).map(([k, v]) => `<div class="${S.side[k] ? 'done' : ''}"><b>${BRIEFS[k].title}</b><br><small>${v}${S.side[k] ? '' : S.run[k] ? ` · ${gathered(k)}/3 found` : ' · not accepted'}</small></div>`).join('')}</div>`,
+    Skills: Skills.page,
+    Collections: Collections.page,
     Activities: Daily.page,
     Explore: Explore.page,
     Skillbook: () => `<div class="journal">${Object.entries(PEOPLE).filter(([id, p]) => p.local || p.season ? S.met[id] && (!p.season || p.season === S.season) : true).map(([k, p]) => S.met[k] ? `<div><b>${p.name}, ${p.skill}</b> ${'♥'.repeat(S.hearts[k] || 0)}${'♡'.repeat(5 - (S.hearts[k] || 0))}<br><small>${p.bio}</small></div>` : '<div>??? Not met yet</div>').join('')}</div>`,
@@ -274,20 +281,21 @@ function talk(id) {
   if (VENDORS.includes(id)) choices.push(['Snack ₹15', () => buySnack(id)]);
   if (id === 'raju' && S.season === 'summer' && (S.q.s_rush || 0) < 5 && !Seasons.rushSpot()) choices.push(['Chai rush', Seasons.startRush]);
   choices.push(...Explore.choices(id));
+  if (first && id === 'meera' && S.season === 'spring') return Story.play('meeraMeet', () => say(id, [p.lines[0]], choices.length ? [...choices, ['Bye', null]] : null));
   say(id, lines, choices.length ? [...choices, ['Bye', null]] : null);
 }
 const heart = (id, n) => S.hearts[id] = Math.min(5, (S.hearts[id] || 0) + n);
 function shop() {
   if (!S.inv.seed && S.coins < 20 && !Object.values(S.plots).some(p => p.stage !== null)) { S.inv.seed++; hud(); toast('Raju Kaka slips you a free seed.'); }
-  const buy = (item, cost) => () => { if (S.coins < cost) { Sound.play('bad'); return toast('Not enough coins'); } S.coins -= cost; S.inv[item]++; Sound.play('pick'); hud(); shop(); };
-  modal(`<h2>Raju Kaka's Stall</h2><p>You have ₹ ${S.coins}. Seeds: ${S.inv.seed} · Chai: ${S.inv.chai}</p>`, [['Idea Seed ₹20', buy('seed', 20), 'choice'], ['Cutting Chai ₹10', buy('chai', 10), 'choice'], ['Done', closeModal]]);
+  const buy = (item, cost) => () => { if (S.coins < cost) { Sound.play('bad'); return toast('Not enough coins'); } S.coins -= cost; S.inv[item] = (S.inv[item] || 0) + 1; Sound.play('pick'); hud(); shop(); };
+  modal(`<h2>Raju Kaka's Stall</h2><p>You have ₹ ${S.coins}. Seeds: ${S.inv.seed} · Chai: ${S.inv.chai}</p>`, [['Idea Seed ₹20', buy('seed', 20), 'choice'], ['Cutting Chai ₹10', buy('chai', 10), 'choice'], ...Crops.shopRows(buy), ['Tool upgrades', Upgrades.menu, 'choice'], ['Done', closeModal]]);
 }
 // ---------- days ----------
 const dayLabel = () => `${SEASONS[S.season].name} - Day ${S.day}`;
 function askSleep() { say(null, ['Call it a day?'], [['Sleep', () => Bedtime.start(false)], ['Not yet', null]]); }
 function sleep(fainted) {
   let grew = 0;
-  Object.values(S.plots).forEach(p => { if (p.wet && p.stage !== null && p.stage < 4) { p.stage++; grew++; } p.wet = false; });
+  Object.values(S.plots).forEach(p => { if (p.wet && p.stage !== null && p.stage < 4) { Crops.grow(p); grew++; } p.wet = false; });
   const earned = S.box; S.coins += earned; S.box = 0;
   const lost = fainted ? Math.min(S.coins, 30) : 0; S.coins -= lost;
   S.day++; S.time = 360; S.energy = fainted ? 60 : 100; fishing = null;
@@ -295,9 +303,9 @@ function sleep(fainted) {
   modal(`<h2>${fainted ? 'You burnt out…' : 'Good morning'}</h2><p>${fainted ? `Rest matters. Chai and medicine cost ₹${lost}.` : 'You slept well.'}</p><p>Ideas that grew: ${grew}<br>Deliveries paid: ₹ ${earned}</p>`, [[`Start ${dayLabel()}`, () => { closeModal(); FX.fadeIn(); }, 'primary']], false);
 }
 function useBox() {
-  const item = HOT[S.sel] === 'insight' && S.inv.insight ? 'insight' : S.inv.project ? 'project' : S.inv.insight ? 'insight' : null;
+  const item = HOT[S.sel] === 'insight' && S.inv.insight ? 'insight' : S.inv.project ? 'project' : S.inv.insight ? 'insight' : S.inv.goods ? 'goods' : null;
   if (!item) return toast('Nothing to deliver yet. Grow a project or catch an insight.');
-  S.inv[item]--; S.box += item === 'project' ? 150 : 35; Sound.play('pick'); FX.text(11 * T + 8, 9 * T, '+₹' + (item === 'project' ? 150 : 35), '#ffd23f');
+  const price = { project: 150, goods: 45 }[item] || 35; S.inv[item]--; S.box += price; Sound.play('pick'); FX.text(11 * T + 8, 9 * T, '+₹' + price, '#ffd23f');
   if (item === 'project') progress('ship');
   hud(); toast(`${NAMES[item].split(' (')[0]} boxed. Paid tonight.`); checkEnd();
 }
@@ -322,7 +330,7 @@ function target() {
   return null;
 }
 function spend(n) {
-  S.energy = Math.max(0, S.energy - n);
+  S.energy = Math.max(0, S.energy - Workspace.energy(n));
   if (S.energy <= 0) { Bedtime.start(true); return false; }
   return true;
 }
@@ -331,11 +339,13 @@ function act() {
   if (Bedtime.active()) return Bedtime.skip();
   if (dlg) return advance();
   if (busy || fishing) return;
-  const t = target(); if (t) return t.run();
+  const fighting = HOT[S.sel] === 'swatter' && bugs.some(b => Math.hypot(b.x - S.x, b.y - S.y) < 34);   // a bug beside you comes before anything else
+  const t = fighting ? null : target(); if (t) return t.run();
   const item = HOT[S.sel], [fx, fy] = front(), m = map(), k = fx + ',' + fy, plot = S.plots[k];
   const soil = S.map === 'home' && m.t[fy]?.[fx] === 'soil';
+  if (soil && plot && plot.stage === 4 && plot.crop === 'sprout') return Crops.harvestSprout(k, fx, fy);
   if (soil && plot && plot.stage === 4) {
-    delete S.plots[k]; S.inv.project++; FX.burst(fx * T + 8, fy * T + 6, '#ffd23f', 24); Sound.play('win'); hud();
+    const kind = plot.crop || 'idea'; S.harv = S.harv || {}; S.harv[kind] = (S.harv[kind] || 0) + 1; delete S.plots[k]; S.inv.project += kind === 'golden' ? 3 : 1; Skills.gain('farm', kind === 'golden' ? 12 : 6); if (Skills.bonusHarvest()) { S.inv.project++; toast('Bonus harvest! Your farming skill paid off.'); } FX.burst(fx * T + 8, fy * T + 6, '#ffd23f', 24); Sound.play('win'); hud();
     const [name, slug, text] = FUTURE[S.delivered++ % FUTURE.length]; save();
     return modal(`<h2>Harvest! A glimpse of the future: ${name}</h2><p>${text}</p><p><a class="btn" href="${SITE}/work/${slug}/" target="_blank" rel="noopener">Read the case study</a></p>`, [['Back to the plot', closeModal]]);
   }
@@ -343,34 +353,35 @@ function act() {
     if (!spend(1)) return;
     swing = .25; tool = 'swatter'; Sound.play('hit');
     const [dx, dy] = DIRS[S.dir];
-    bugs.forEach(b => { if (Math.hypot(b.x - (S.x + dx * 14), b.y - (S.y + 4 + dy * 14)) < 20) { b.hp--; shake = .12; FX.burst(b.x + 8, b.y + 8, '#ee6a98', 8); const px = b.x + dx * 14, py = b.y + dy * 14; if (!map().solid.has(Math.floor((px + 8) / T) + ',' + Math.floor((py + 10) / T))) { b.x = px; b.y = py; } b.wait = .4; } });
-    const dead = bugs.filter(b => b.hp <= 0).length;
-    if (dead) { bugs = bugs.filter(b => b.hp > 0); S.coins += dead * 15; progress('bugs', dead); FX.text(S.x + 8, S.y - 8, '+₹' + dead * 15, '#ffd23f'); toast('Bug squashed! +₹15'); checkEnd(); }
+    bugs.forEach(b => { if (Math.hypot(b.x - (S.x + dx * 14), b.y - (S.y + 4 + dy * 14)) < 20) { Bugs.hit(b, dx, dy, Skills.level('bugs') >= 3 && Math.random() < .35 ? 2 : 1); shake = .12; } });
+    const killed = bugs.filter(b => b.hp <= 0);
+    if (killed.length) { bugs = bugs.filter(b => b.hp > 0); Bugs.reward(killed); progress('bugs', killed.length); checkEnd(); }
     return;
   }
   if (item === 'rod') {
     if (m.t[fy]?.[fx] !== 'water') return toast('Face the water at Thane Creek to cast.');
-    if (!spend(5)) return;
-    keys.clear(); Sound.play('water');
-    fishing = { wait: 1 + Math.random() * 2, bar: 30, vel: 0, fish: 50, goal: 50, prog: 35, t: 0 };
-    return toast('Line cast… hold USE to lift the green bar when it bites.');
+    return Fishing.start(fx, fy);
   }
   if (item === 'pen' && S.map === 'home' && m.t[fy]?.[fx] === 'soil' && !plot) {
-    if (!spend(2)) return;
-    S.plots[k] = { stage: null, wet: false }; swing = .25; tool = 'pen'; FX.burst(fx * T + 8, fy * T + 10, '#c49555'); Sound.play('dig'); return save();
+    if (!spend(Upgrades.cost('pen', Skills.cost(2, 'farm')))) return;
+    Upgrades.reach('pen', fx, fy).forEach(([x, y]) => { if (m.t[y]?.[x] === 'soil' && !S.plots[x + ',' + y]) { S.plots[x + ',' + y] = { stage: null, wet: false }; FX.burst(x * T + 8, y * T + 10, '#c49555'); } });
+    swing = .25; tool = 'pen'; Skills.gain('farm', 1); Sound.play('dig'); return save();
   }
   if (item === 'seed' && soil) {
     if (!plot) return toast('Prepare this soil with the Pen Tool first.');
     if (plot.stage !== null) return toast('An idea is already planted here.');
-    if (!S.inv.seed) return toast('Out of seeds. Visit Raju Kaka.');
-    S.inv.seed--; plot.stage = 0; FX.burst(fx * T + 8, fy * T + 8, '#ffe9a8', 6); Sound.play('pick'); hud(); return save();
+    return Crops.plant(plot, fx, fy);
   }
   if (item === 'bottle' && soil && plot) {
     if (plot.wet) return toast('Already watered today.');
-    if (!spend(2)) return;
-    plot.wet = true; swing = .25; tool = 'bottle'; FX.burst(fx * T + 8, fy * T + 6, '#8fd3ff', 14); Sound.play('water');
-    if (plot.stage !== null && !plot.counted) { plot.counted = true; progress('plant'); checkEnd(); }
-    return save();
+    if (!spend(Upgrades.cost('bottle', Skills.cost(2, 'farm')))) return;
+    swing = .25; tool = 'bottle'; Sound.play('water'); Skills.gain('farm', 1);
+    Upgrades.reach('bottle', fx, fy).forEach(([x, y]) => {
+      const p = S.plots[x + ',' + y]; if (!p || p.wet) return;
+      p.wet = true; FX.burst(x * T + 8, y * T + 6, '#8fd3ff', 14);
+      if (p.stage !== null && !p.counted) { p.counted = true; progress('plant'); }
+    });
+    checkEnd(); return save();
   }
   if ((item === 'chai' || item === 'insight') && S.inv[item] > 0) {
     if (S.energy >= 100) return toast('Energy is already full.');
@@ -449,29 +460,14 @@ function update(dt) {
   } else if (e) { enter(e.to, e.tx, e.ty); if (riding) makeRoom(); return; }
   Ride.update(dt, !!(dx || dy)); Horse.update(dt, !!(dx || dy)); Daily.update(dt); Corners.update(); Explore.update(); if (busy) return;
   for (const b of bugs) {
-    b.wait -= dt; if (b.wait > .0 && hurt > 0) continue;
     const d = Math.hypot(S.x - b.x, S.y - b.y);
-    if (b.wait <= 0) { b.wait = .6; const chase = d < 70; const a = chase ? Math.atan2(S.y - b.y, S.x - b.x) : Math.random() * 7; b.vx = Math.cos(a) * (chase ? 30 : 16); b.vy = Math.sin(a) * (chase ? 30 : 16); }
-    const nx = b.x + b.vx * dt, ny = b.y + b.vy * dt;
-    if (!map().solid.has(Math.floor((nx + 8) / T) + ',' + Math.floor((ny + 10) / T))) { b.x = nx; b.y = ny; }
+    if (hurt > 0 && b.wait > 0) { b.wait -= dt; continue; }
+    Bugs.move(b, dt, d);
     if (d < 11 && hurt <= 0) { hurt = 1; shake = .25; Sound.play('bad'); if (!spend(8)) return; }
   }
+  Bugs.tick(dt);
 }
-function updateFishing(dt) {
-  const f = fishing;
-  if (f.wait > 0) { f.wait -= dt; if (f.wait <= 0) Sound.play('pick'); return; }
-  f.t -= dt; if (f.t <= 0) { f.t = .4 + Math.random() * .8; f.goal = Math.random() * 90; }
-  f.fish += (f.goal - f.fish) * dt * 2;
-  f.vel += (down('e', ' ') ? 220 : -180) * dt; f.vel *= .96;
-  f.bar += f.vel * dt;
-  if (f.bar < 0) { f.bar = 0; f.vel = 0; } if (f.bar > 70) { f.bar = 70; f.vel = 0; }
-  f.prog += (f.fish + 5 > f.bar && f.fish + 5 < f.bar + 30 ? 28 : -14) * dt;
-  if (f.prog >= 100) {
-    fishing = null; keys.clear(); S.inv.insight++; Sound.play('win'); progress('fish');
-    const notes = ['"I never find the save button."', '"I only use it on my commute."', '"Too many forms ask the same thing."', '"I need bigger text at night."'];
-    toast('Insight caught: ' + notes[Math.random() * notes.length | 0]); hud(); save(); checkEnd();
-  } else if (f.prog <= 0) { fishing = null; keys.clear(); Sound.play('bad'); toast('The insight slipped away.'); }
-}
+function updateFishing(dt) { Fishing.update(dt); }
 
 // ---------- draw ----------
 const camera = (size, view, p) => size < view ? (size - view) / 2 : Math.max(0, Math.min(size - view, p - view / 2));
@@ -558,7 +554,7 @@ function draw() {
   if (S.map === 'home') for (const key in S.plots) {
     const p = S.plots[key], [x, y] = key.split(',').map(Number);
     cx.drawImage(Art.tile(p.wet ? 'wet' : 'soil'), x * T, y * T);
-    if (p.stage !== null) { const crop = Art.crop(p.stage); cx.drawImage(crop, x * T + 8 - (crop.width >> 1), y * T + 15 - crop.height); }
+    if (p.stage !== null) { const crop = Crops.art(p); cx.drawImage(crop, x * T + 8 - (crop.width >> 1), y * T + 15 - crop.height); }
   }
   waterLife(camX, camY);
   const list = m.objs.filter(o => seen(o.x * T, (o.y + 1) * T)).map(o => { const img = o.img(); const x = o.x * T + (o.fw * T - img.width) / 2 + (o.jx || o.img.drift || 0), y = (o.y + 1) * T - img.height + (o.jy || 0); return { z: (o.y + 1) * T, f: () => img.height >= 40 && (o.wood || Craft.isTree(img)) ? drawSwaying(img, Math.round(x), y, o.x * .8 + o.y) : cx.drawImage(img, x, y) }; });
@@ -583,9 +579,9 @@ function draw() {
     cx.fillStyle = '#00000030'; cx.fillRect(FROG.x * T + 3, FROG.y * T + 13, 10, 2);
     cx.drawImage(Art.frog(hop ? 2 : croak ? 1 : 0), FROG.x * T, FROG.y * T - lift);
   } });
-  bugs.forEach(b => list.push({ z: b.y + 15, f: () => cx.drawImage(Art.bug(last / 200 & 1), Math.round(b.x), Math.round(b.y)) }));
+  Bugs.draw(list);
   if (running) list.push({ z: S.y + 16, f: () => {
-    if (Bedtime.active()) return;
+    if (Bedtime.active() || Story.active()) return;
     if (Ride.active()) return Ride.draw();
     if (Horse.active()) return Horse.draw();
     const x = Math.round(S.x), y = Math.round(S.y);
@@ -594,7 +590,7 @@ function draw() {
     if (swing > 0) { const [dx, dy] = DIRS[S.dir]; cx.drawImage(Art.icon(tool), x + dx * 13, y + dy * 13 - Math.round(swing * 20)); }
   } });
   NOTES.forEach(([name, x, y], i) => { if (name === S.map && !S.notes[i]) list.push({ z: y * T + 8, f: () => cx.drawImage(Art.prop('note'), x * T, y * T - 2 + Math.round(Math.sin(last / 250 + i) * 2)) }); });
-  Seasons.actors(list); World.actors(list); beachSigns(list); quayLife(list); diners(list); garlandPosts(list); Juhu.surf(list); Juhu.actors(list); BeachDay.actors(list); Castle.actors(list); Ride.actors(list); if (S.map === 'home') farmSigns(list); Daily.actors(list); Corners.actors(list); Explore.actors(list); Bedtime.actors(list); if (running) Life.actors(list);
+  CaveLife.actors(list); Workspace.actors(list); Festival.actors(list); Fishing.actors(list); Seasons.actors(list); World.actors(list); beachSigns(list); quayLife(list); diners(list); garlandPosts(list); Juhu.surf(list); Juhu.actors(list); BeachDay.actors(list); Castle.actors(list); Ride.actors(list); if (S.map === 'home') farmSigns(list); Daily.actors(list); Corners.actors(list); Explore.actors(list); Bedtime.actors(list); Story.actors(list); if (running) Life.actors(list);
   pickups().forEach(p => list.push({ z: p.y * T + 8, f: () => {
     // hidden things only glint when you are close
     if (MODES[p.id] === 'hidden' && Math.hypot(p.x * T - S.x, p.y * T - S.y) > 52) return;
@@ -615,12 +611,6 @@ function draw() {
   list.sort((a, b) => a.z - b.z).forEach(i => i.f());
   const t = running && !busy && !fishing && target();
   if (S.map === 'home') { const [fx, fy] = front(); if (m.t[fy]?.[fx] === 'soil') { cx.strokeStyle = '#fff'; cx.strokeRect(fx * T + .5, fy * T + .5, 15, 15); } }
-  if (fishing) {
-    const [dx, dy] = DIRS[S.dir], bx = S.x + 8 + dx * 22, by = S.y + 10 + dy * 22 + Math.sin(last / 200) * 1.5;
-    cx.strokeStyle = '#eee'; cx.beginPath(); cx.moveTo(S.x + 8, S.y + 4); cx.lineTo(bx, by); cx.stroke();
-    cx.fillStyle = '#d9483b'; cx.fillRect(bx - 2, by - 2, 4, 4);
-    if (fishing.wait <= 0) { cx.fillStyle = '#ffd23f'; cx.fillRect(S.x + 7, S.y - 22, 3, 7); cx.fillRect(S.x + 7, S.y - 13, 3, 3); }
-  }
   if (running) exitLabels(m);
   Chat.flush(cx);
   FX.world(cx);
@@ -630,20 +620,14 @@ function draw() {
   if (!indoor(S.map) && S.map !== 'cave') { cx.fillStyle = `rgba(25,20,80,${night * .55})`; cx.fillRect(0, 0, VW, VH); }
   if (S.map !== 'cave' && !indoor(S.map) && !lite()) Seasons.weather(night);
   if (S.map === 'cave') darkness(S.x + 8 - camX, S.y + 8 - camY);
+  CaveLife.overlay(camX, camY);
   FX.lights(cx, camX, camY, indoor(S.map) || S.map === 'cave' ? 0 : night);
   deckLights(camX, camY);
   Juhu.sky(camX, camY);
   BeachDay.sky(camX, camY);
-  Bedtime.overlay(camX, camY);
+  Bedtime.overlay(camX, camY); Story.overlay(camX, camY);
   if (running && !busy && !fishing && OPT.arrow) FX.guide(cx, camX, camY, last);
-  if (fishing && fishing.wait <= 0) {
-    const f = fishing, x = Math.round(VW / 2 + 40), y = Math.round(VH / 2 - 60);
-    cx.fillStyle = '#4a2512'; cx.fillRect(x - 3, y - 3, 30, 106);
-    cx.fillStyle = '#7cc4ee'; cx.fillRect(x, y, 16, 100);
-    cx.fillStyle = '#5fd35a'; cx.fillRect(x, y + 100 - f.bar - 30, 16, 30);
-    cx.drawImage(Art.icon('insight'), x, y + 100 - f.fish - 13);
-    cx.fillStyle = '#ffd23f'; cx.fillRect(x + 19, y + 100 - f.prog, 5, f.prog);
-  }
+  Fishing.drawUI();
   FX.overlay(cx);
   const label = t ? t.label : '';
   if (label !== shownPrompt) {
@@ -680,7 +664,7 @@ function loop(now) {
 }
 
 // ---------- save, title, input ----------
-function save() { if (running) try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
+function save() { if (running && !Story.active()) try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} }
 const loadSave = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
 function begin(intro) {
   closeModal(); applySeason(); running = true; $('hud').classList.remove('hidden'); $('touch').classList.toggle('hidden', !TOUCH);
@@ -689,7 +673,7 @@ function begin(intro) {
   else if (S.map === 'town' && blocked(S.x, S.y)) enter('town', TX(16), TY(11));
   else if ((S.map === 'home' || S.map === 'studio') && blocked(S.x, S.y)) enter(S.map, S.map === 'home' ? 7 : 8, S.map === 'home' ? 8 : 10);
   FX.fadeIn(); hud(); Sound.start(); last = performance.now(); requestAnimationFrame(loop);
-  if (intro) say(null, [`Welcome, ${S.name}.`, 'Mumbai. A computer engineering degree is nearly done.', 'You can make software work. But you keep asking: why is it so hard to use?', 'Spring begins. Time to find out.'], [['Show me how to play', () => howTo(0, closeModal)], ['Skip tutorial', null]]);
+  if (intro) Story.play('prologue', () => say(null, ['You can learn the controls now, or just start playing.'], [['Show me how to play', () => howTo(0, closeModal)], ['Skip tutorial', null]]));
 }
 addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT') return;

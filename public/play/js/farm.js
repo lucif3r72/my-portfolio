@@ -77,17 +77,67 @@ const FarmArt = {
     [[6, 6], [10, 6], [8, 4], [5, 8], [11, 8], [8, 9]].forEach(([x, y]) => g.oval(x, y, 3, 3, '#f6f2ea'));
     g.oval(15, 6 + f, 2, 3, '#4a3a44').r(14, 3 + f, 3, 2, '#f6f2ea').r(17, 5 + f, 2, 2, '#4a3a44').r(16, 5 + f, 1, 1, '#ffffff').r(5, 11, 2, 3, '#4a3a44').r(10, 11, 2, 3, '#4a3a44');
   }),
-  horse: step => sprite('horse-' + step, 36, 30, g => {
-    const coat = '#a8622e', dark = '#7a421c', mane = '#3a2214';
-    const legs = step === 1 ? [[9, 0], [13, -2], [22, -2], [26, 0]] : step === 2 ? [[9, -2], [13, 0], [22, 0], [26, -2]] : [[9, 0], [13, 0], [22, 0], [26, 0]];
-    legs.forEach(([x, up], i) => g.r(x, 20, 3, 8 + up, i % 2 ? dark : coat).r(x, 27 + up, 3, 2, '#2a1a14'));
-    g.oval(17, 17, 11, 6, coat).r(10, 12, 14, 2, '#c47c40');
-    g.r(25, 8, 5, 10, coat).r(26, 5, 6, 6, coat).r(30, 8, 5, 5, coat).r(33, 10, 2, 3, '#d9a878').r(29, 7, 1, 2, '#1a1024').r(26, 2, 2, 4, dark).r(30, 3, 2, 3, dark);
-    g.r(23, 6, 3, 10, mane).r(25, 4, 3, 3, mane).r(4, 13, 3, 4, mane).r(3, 16, 3, 7, mane);
-    g.r(13, 11, 9, 4, '#c0483c').r(13, 11, 9, 1, '#f27a5a').r(16, 15, 2, 5, '#5a2a1c');
-  }),
+  // The horse is painted pixel by pixel, in the same soft shaded style as the farm animals.
+  horse: step => FarmArt.horses[step] || (FarmArt.horses[step] = paintHorse(step)),
+  horses: {},
   hurdle: () => sprite('hurdle', 18, 12, g => g.r(2, 2, 2, 10, '#f4f0e8').r(14, 2, 2, 10, '#f4f0e8').r(4, 3, 10, 2, '#e8483a').r(4, 7, 10, 2, '#f4f0e8')),
 };
+
+// The horse is pixel art in the style of the supplied reference: flat colours, a heavy black outline and a trot.
+// One letter per pixel; the walking frames swing the legs and bob the head.
+const HORSE_ART = [
+  '......................................',
+  '.............................bbb......',
+  '........................bbbbbldb......',
+  '......................bbeddba#ebb.....',
+  '.....................bdeddbacccab.....',
+  '....................bdebdbac###ca.....',
+  '....................bbbddbc#####cb....',
+  '......................bdba####ae#bb...',
+  '.....................bbdb########gb...',
+  '....................bdedb##b######gb..',
+  '...................beedba##ada####ggb.',
+  '....bbbbb..........bddbac##aabbba.bgb.',
+  '...beeeedbbbbbbb....bbec####abb.b.bgbb',
+  '..beeddda#cccccabbbbaa######abb..bbb..',
+  '.beeddbb#cc####ccccccc######bb........',
+  'beeddb.b#c##################bb........',
+  'beedb..b#c##################bb........',
+  'beddb..ba#c################cbb........',
+  '.bbdb...ba#####c#####c#####abb........',
+  '...bb....bl###cb#####c#####b..........',
+  '.........bl##cbaa####a#####b..........',
+  '........bl##cbeeaaaaad####dabb........',
+  '.......b##cceabbbbbbbb####dabb........',
+  '......ba#cdbaab.......bc##aabb........',
+  '.....baaabbbaab.......bcccaabb........',
+  '.....baab..baab.....bbeaabaaadb.......',
+  '.....baab..baab....baaaab.baadb.......',
+  '.....b##b...baab...bladb...baadb......',
+  '.....b##b....bab...bl#e....baadb......',
+  '.....b###bb..baab..bl#e....baadb......',
+  '......b##b...baab..bbbb....baaadb.....',
+  '......bbbb....bbb...........baadb.....',
+  '......................................',
+];
+const HORSE_COLOURS = { '#': '#c68557', a: '#8c5a3f', b: '#0a0808', c: '#e49a51', d: '#432726', e: '#693a32', g: '#ecebe9', l: '#a38261' };
+function paintHorse(step) {
+  const W = 38, H = 35, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'), rows = HORSE_ART.map(r => r.split(''));
+  const grid = rows.map(r => r.slice());
+  // legs swing about the hip: shift the rows below the belly sideways, by leg
+  const LEGS = [[5, 10, step === 1 ? -.35 : step === 2 ? .3 : 0], [11, 16, step === 1 ? .3 : step === 2 ? -.35 : 0], [19, 25, step === 1 ? -.3 : step === 2 ? .35 : 0], [26, 34, step === 1 ? .4 : step === 2 ? -.35 : 0]];
+  if (step) for (let y = 22; y < rows.length; y++) for (const [x0, x1] of LEGS) for (let x = x0; x <= x1; x++) grid[y][x] = '.';
+  if (step) LEGS.forEach(([x0, x1, k], n) => { for (let y = 22; y < rows.length; y++) { const shift = Math.round((y - 21) * k); for (let x = x0; x <= x1; x++) { const ch = rows[y] && rows[y][x]; if (ch && ch !== '.' && x + shift >= 0 && x + shift < W) grid[y][x + shift] = ch; } } });
+  const bob = 0;
+  grid.forEach((row, y) => row.forEach((ch, x) => { const col = HORSE_COLOURS[ch]; if (!col) return; g.fillStyle = col; g.fillRect(x, y + (y < 13 && x > 19 ? bob : 0), 1, 1); }));
+  // a red blanket on its back so the rider has somewhere to sit
+  g.fillStyle = '#c0483c'; g.fillRect(13, 12, 8, 3); g.fillStyle = '#f27a5a'; g.fillRect(13, 12, 8, 1); g.fillStyle = '#8e2f2a'; g.fillRect(13, 14, 8, 1);
+  const out = document.createElement('canvas'); out.width = W; out.height = H; const o = out.getContext('2d');
+  o.fillStyle = 'rgba(20,10,20,.28)'; o.beginPath(); o.ellipse(19, 33, 14, 1.8, 0, 0, Math.PI * 2); o.fill();
+  o.drawImage(c, 0, 0);
+  return out;
+}
 
 function stretchHome() {
   const m = MAPS.home;
@@ -250,14 +300,14 @@ const Horse = (() => {
     over = at;
   }
   function draw() {
-    const img = FarmArt.horse(walk ? 1 + ((walk | 0) % 2) : 0), x = Math.round(S.x) - 10, up = Math.round(Math.sin(air / .45 * Math.PI) * 9);
-    const y = Math.round(S.y) + 17 - img.height - up;
-    cx.fillStyle = '#00000040'; cx.fillRect(x + 6, Math.round(S.y) + 14, 22, 3);
+    const img = FarmArt.horse(walk ? 1 + ((walk | 0) % 2) : 0), x = Math.round(S.x) - 9, up = Math.round(Math.sin(air / .45 * Math.PI) * 9);
+    const y = Math.round(S.y) + 16 - 33 - up;
+    if (up) { cx.fillStyle = '#00000040'; cx.fillRect(x + 8, Math.round(S.y) + 14, 28, 3); }
     cx.save();
     if (face === 'left') { cx.translate(x * 2 + img.width, 0); cx.scale(-1, 1); }
     cx.drawImage(img, x, y);
     // your head and body in the saddle
-    cx.drawImage(Art.person('you', S.look, 'right', 0), 6, 4, 20, 19, x + 8, y - 6, 20, 19);
+    cx.drawImage(Art.person('you', S.look, 'right', 0), 6, 4, 20, 19, x + 5, y - 4, 20, 19);
     cx.restore();
   }
   const at = () => { const name = Object.keys(MAPS).find(n => MAPS[n].objs.some(o => o.horse)), o = name && MAPS[name].objs.find(o => o.horse); return o ? [name, o.x, o.y] : null; };

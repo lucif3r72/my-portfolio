@@ -122,8 +122,7 @@ function startSummer() {
   Object.assign(S, { season: 'summer', day: 1, time: 360, energy: 100, plots: {}, ended: false, walked: true });
   S.inv.seed += 6; S.inv.chai += 2;
   applySeason(); enter('room', 6, 6); hud(); save();
-  say(null, ['Summer, 2019. No office and no manager: just your desk, your laptop and a decision to freelance.',
-    'Clients will not come looking for you yet. Set up your desk, then go and find them.', 'Your Spring neighbours are away. The east road now leads to Juhu Beach.']);
+  Story.play('summerOpen');
 }
 function deskSetup() {
   say(null, ['You clear the desk, open a blank file and write your offer: research, wireframes, prototypes, identity.', 'Open for work. Now check the job board in the market.']);
